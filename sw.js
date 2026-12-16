@@ -12,6 +12,8 @@ const NETWORK_TIMEOUT_MS = 3000;
 const MAX_OWN_FILES = 20;   // safety net: the app is a handful of files, so this is never reached in normal use
 
 self.addEventListener("install", () => self.skipWaiting());
+// The page can ask a waiting copy of this file to take over (the "Update now" button).
+self.addEventListener("message", event => { if(event.data && event.data.type === "SKIP_WAITING") self.skipWaiting(); });
 self.addEventListener("activate", event => event.waitUntil(tidyOldCopies().catch(() => {}).then(() => self.clients.claim())));
 
 function isFirebaseLibrary(url){
@@ -23,6 +25,31 @@ function cacheKey(request){
   if(request.mode !== "navigate") return request;
   const url = new URL(request.url);
   return url.origin + url.pathname;
+}
+
+// A request that asks for the newest copy (the app's own "check for updates", or a reload) waits for the network
+// (up to FRESH_TIMEOUT_MS) instead of settling for the saved copy after 3 seconds. The answer is still saved,
+// and the saved copy is the fallback when there is no signal. Nothing else about the saved copies changes.
+const FRESH_TIMEOUT_MS = 15000;
+function wantsFresh(request){
+  return request.cache === "no-store" || request.cache === "reload" || (request.mode === "navigate" && request.cache === "no-cache");
+}
+async function freshFirst(event){
+  const request = event.request;
+  const key = cacheKey(request);
+  const cache = await caches.open(CACHE);
+  try{
+    const response = await Promise.race([
+      fetch(request),
+      new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), FRESH_TIMEOUT_MS))
+    ]);
+    if(response.ok){ event.waitUntil(save(cache, key, response.clone())); return response; }
+    return await cache.match(key) || (request.mode === "navigate" ? await mainPage(cache) : undefined) || response;
+  }catch(e){
+    const cached = await cache.match(key) || (request.mode === "navigate" ? await mainPage(cache) : undefined);
+    if(cached) return cached;
+    throw e;
+  }
 }
 
 async function cacheFirst(request){
@@ -102,5 +129,5 @@ self.addEventListener("fetch", event => {
   if(event.request.method !== "GET") return;
   const url = new URL(event.request.url);
   if(isFirebaseLibrary(url)) event.respondWith(cacheFirst(event.request));
-  else if(url.origin === self.location.origin) event.respondWith(networkFirst(event));
+  else if(url.origin === self.location.origin) event.respondWith(wantsFresh(event.request) ? freshFirst(event) : networkFirst(event));
 });

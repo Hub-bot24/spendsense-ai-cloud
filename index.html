@@ -5435,6 +5435,296 @@ button.mcSortBar b{font-family:var(--ds-num);letter-spacing:-.02em}
 #home.hx-on #heroCard.hx-hero .heroMain #hxHeroNote{margin-top:4px}
 #home.hx-on #heroCard.hx-hero .heroMain{margin-top:6px;padding-top:8px}
 
+/* ===== ax (v14.17 stream A): one joint account + who made each purchase ===== */
+/* Joint mode: the per-person account pieces are tucked away (nothing is deleted; switching off brings them all back) */
+body.axJoint #acHomeTile,
+body.axJoint #wDock,
+body.axJoint #cardsList .acOwn,
+body.axJoint [id^="acFrom-"],
+body.axJoint .acChip,
+body.axJoint .mbNeeds{display:none!important}
+body.axNoDup #insHomeCard{display:none!important}
+/* the quiet switch card (App Status and Acama's account screen) */
+.axSet{margin:14px 0 6px;padding:14px 0 2px;border-top:1px solid var(--hairline)}
+.axSetRow{display:flex;align-items:center;gap:14px;min-height:44px;padding:6px 0}
+.axSetRow + .axSetRow{border-top:1px solid var(--hairline)}
+.axSetTx{flex:1;min-width:0}
+.axSetTx b{display:block;font-size:var(--fs-body);font-weight:650;color:var(--text);line-height:1.3}
+.axSetTx small{display:block;margin-top:2px;font-size:var(--fs-foot);line-height:1.4;color:var(--text-3)}
+.axSw{position:relative;flex:0 0 auto;width:56px;height:44px;margin:0;padding:0;border:0;border-radius:var(--r-pill);background:transparent;box-shadow:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.axSw::before{content:"";position:absolute;left:0;top:6px;width:56px;height:32px;border-radius:99px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1.5px var(--hairline-2);transition:background-color .2s var(--ds-out,ease)}
+.axSw i{position:absolute;left:4px;top:10px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.45);transition:transform .22s var(--ds-spring,ease)}
+.axSw[aria-checked="true"]::before{background:linear-gradient(135deg,#34E0A1,#38BDF8);box-shadow:none}
+.axSw[aria-checked="true"] i{transform:translateX(24px)}
+.axSw:focus-visible{outline:2px solid rgba(255,255,255,.8);outline-offset:2px}
+.axOffer{margin:0 0 14px}
+.axOffer h3{margin:0 0 4px;font-size:var(--fs-lg);line-height:1.25}
+.axOffer p{margin:0 0 12px;font-size:var(--fs-foot);line-height:1.45;color:var(--text-2)}
+.axOffer button{width:100%;min-height:48px}
+body.axJoint .axOffer .axOfferOn{display:none}
+.axOffer .axOfferDone{display:none;font-size:var(--fs-foot);color:var(--text-2)}
+body.axJoint .axOffer .axOfferDone{display:block}
+/* Who spent what (Home) */
+.axJoinRow{margin:-4px 0 14px}.axJoinBtn{display:block;width:100%;min-height:44px;height:auto;padding:10px 14px;border-radius:var(--r-md);font-size:var(--fs-foot);font-weight:600;line-height:1.35;text-align:center;color:var(--text-2);background:transparent;box-shadow:inset 0 0 0 1px var(--hairline-2)}
+#axWhoCard{padding-bottom:12px}
+#axWhoCard .axB{margin-top:16px}
+#axWhoCard .axBTop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+#axWhoCard .axBName{display:inline-flex;align-items:center;gap:8px;font-size:var(--fs-body);font-weight:650;color:var(--text)}
+#axWhoCard .axBName i{display:block;width:10px;height:10px;border-radius:3px}
+#axWhoCard .axB.food .axBName i{background:var(--c-food)}
+#axWhoCard .axB.spend .axBName i{background:var(--c-spend)}
+#axWhoCard .axBTop b{font-size:var(--fs-body);font-weight:700;font-variant-numeric:tabular-nums;color:var(--text)}
+.axBar{display:flex;gap:2px;height:14px;border-radius:var(--r-pill);overflow:hidden;background:rgba(255,255,255,.07);box-shadow:inset 0 1px 2px rgba(0,0,0,.5)}
+.axBar i{display:block;flex:1 1 0;min-width:4px;height:100%;background:linear-gradient(90deg,var(--ins-c),var(--ins-hi));box-shadow:inset 0 1px 0 rgba(255,255,255,.28)}
+.axBar.axNil{height:14px}
+.axBar.axIn{transform-origin:0 50%;animation:axGrow .8s var(--ds-out,ease) both}
+@keyframes axGrow{from{transform:scaleX(.02);opacity:.4}to{transform:scaleX(1);opacity:1}}
+.axRows{display:grid;gap:2px;margin-top:8px}
+.axRow{display:flex;align-items:center;gap:9px;min-width:0;min-height:28px;font-size:var(--fs-foot);color:var(--text-2)}
+.axRow .axNm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.axRow em{flex:0 0 auto;min-width:3em;text-align:right;font-style:normal;color:var(--text-3);font-variant-numeric:tabular-nums}
+.axRow b{flex:0 0 auto;min-width:5.6em;text-align:right;color:var(--text);font-weight:650;font-variant-numeric:tabular-nums}
+.axRow.refund .whDot{background:transparent;box-shadow:inset 0 0 0 2px var(--ins-c)}
+.axFix{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;height:auto;margin:16px 0 0;padding:8px 14px;border-radius:var(--r-md);text-align:left;font-size:var(--fs-foot);font-weight:600;letter-spacing:0;color:var(--text);
+  background:rgba(var(--ins-none-rgb),.16);box-shadow:inset 0 0 0 1px rgba(var(--ins-none-rgb),.45)}
+.axFix .ic{flex:0 0 auto;width:16px;height:16px;color:var(--text-3)}
+.axFix span{flex:1;min-width:0}
+.axFoot{margin-top:12px;font-size:var(--fs-foot);color:var(--text-3);line-height:1.4}
+/* person chip on a purchase row (Entries) */
+.axWho{display:inline-flex;align-items:center;gap:5px;max-width:100%;height:22px;padding:0 9px 0 7px;margin:0 6px 0 0;vertical-align:1px;border:0;border-radius:var(--r-pill);font-size:12px;font-weight:700;line-height:1;letter-spacing:0;white-space:nowrap;position:relative;
+  color:var(--text);background:rgba(var(--ins-rgb),.18);box-shadow:inset 0 0 0 1px rgba(var(--ins-rgb),.45)}
+.axWho .whDot{flex:0 0 7px;width:7px;height:7px;box-shadow:0 0 6px rgba(var(--ins-rgb),.8)}
+button.axWho{width:auto;min-height:0;font-family:inherit;cursor:pointer}
+button.axWho::after{content:"";position:absolute;left:-6px;right:-6px;top:-11px;bottom:-11px}   /* a 44px tap, still a small chip */
+.axWho.insP-none{color:var(--text-2);background:rgba(255,255,255,.05);border-style:dashed;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.28)}
+button.axWho:active{transform:scale(.95)}
+.axWho:focus-visible{outline:2px solid rgba(255,255,255,.8);outline-offset:2px}
+.axLine{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin-top:6px;min-height:22px}
+.axLine .axWho{margin:0}
+.axSrc{font-size:12px;color:var(--text-3);white-space:nowrap}
+.axPick{width:100%;box-sizing:border-box;margin:8px 0 2px;padding:10px;border-radius:var(--r-md);background:rgba(255,255,255,.045);box-shadow:inset 0 0 0 1px var(--hairline-2)}
+.axPickHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;font-size:var(--fs-foot);color:var(--text-2)}
+button.axCancel{width:auto;min-height:44px;height:44px;margin:-8px -6px -8px 0;padding:0 10px;border-radius:var(--r-pill);font-size:var(--fs-foot);font-weight:600;letter-spacing:0;color:var(--text-3);background:transparent;box-shadow:none}
+.axPickBtns,.axSortBtns{display:flex;gap:8px}
+.axPickBtns button,.axSortBtns button{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:1 1 0;min-width:0;min-height:44px;height:44px;margin:0;padding:0 6px;border-radius:var(--r-pill);font-size:14px;font-weight:650;letter-spacing:0;color:var(--text);
+  background:rgba(var(--ins-rgb),.2);box-shadow:inset 0 0 0 1.5px rgba(var(--ins-rgb),.5)}
+.axPickBtns button span,.axSortBtns button span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.axPickBtns button:active,.axSortBtns button:active{transform:scale(.96)}
+.axPickBtns .whDot,.axSortBtns .whDot{flex:0 0 9px;width:9px;height:9px}
+/* the person filter */
+#axEntFilter{margin:2px -4px 8px}
+#axEntFilter .whFilter{margin:6px 0 2px;padding:0 4px}
+#axEntFilter .axFSum{margin:6px 4px 4px;font-size:var(--fs-foot);color:var(--text-2);line-height:1.4}
+#axEntFilter .axFSum b{color:var(--text);font-weight:700;font-variant-numeric:tabular-nums}
+#axEntFilter .whFilter button .axN{flex:0 0 auto;font-size:12px;font-weight:650;color:var(--text-3);font-variant-numeric:tabular-nums}
+#entriesList .axHide{display:none!important}
+#entriesList.axFiltered .dayTotal{display:none}
+.axNoneMsg{padding:18px 4px;text-align:center;font-size:var(--fs-foot);color:var(--text-3)}
+/* the "Who was it?" screen */
+#axwho .axSortRow{padding:12px 0}
+#axwho .axSortRow + .axSortRow{border-top:1px solid var(--hairline)}
+#axwho .axSortTop{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+#axwho .axSortTop b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--fs-body);font-weight:650}
+#axwho .axSortTop strong{flex:0 0 auto;font-variant-numeric:tabular-nums}
+#axwho .axSortMeta{margin:2px 0 10px;font-size:var(--fs-foot);color:var(--text-3)}
+#axwho .axLead{margin:0 0 10px;font-size:var(--fs-foot);line-height:1.45;color:var(--text-2)}
+@media (max-width:374px){.axRow b{min-width:5em}.axPickBtns button,.axSortBtns button{padding:0 4px;font-size:13px}.axPickBtns .whDot{display:none}}
+@media (prefers-reduced-motion:reduce){.axBar.axIn{animation:none}.axSw i,.axSw::before{transition:none}}
+.axGo{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:44px;height:44px;margin:14px 0 0;border-radius:var(--r-md);font-size:var(--fs-body);background:rgba(255,255,255,.045);box-shadow:inset 0 0 0 1px var(--hairline-2)}
+.axGo .ic{width:16px;height:16px;color:var(--text-3)}
+.axSw:disabled{opacity:.6;background:transparent;box-shadow:none;cursor:default}
+#entriesList .axPick,#entriesList .axLine{grid-column:1/-1}
+
+/* ===== v14.17 stream b (bx): wow layer. transform + opacity only; motion only when allowed ===== */
+#bxTour,#bxPay{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;justify-content:center;padding:0 12px calc(14px + env(safe-area-inset-bottom));background:rgba(3,5,12,.66);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#bxTour.hidden,#bxPay.hidden{display:none}
+.bxCard{position:relative;width:100%;max-width:420px;overflow:hidden;border-radius:var(--r-xl);padding:20px 20px 16px;color:var(--text);background:radial-gradient(90% 60% at 50% 0%,rgba(var(--ok-rgb),.14),transparent 70%),linear-gradient(180deg,rgba(34,38,50,.98),rgba(20,23,32,.99));border:1px solid var(--hairline-3,rgba(255,255,255,.14));box-shadow:0 30px 80px -20px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.03) inset}
+.bxCard h2{margin:6px 0 6px;font-size:22px;line-height:1.15;letter-spacing:-.02em;font-weight:760}
+.bxCard p{margin:0;font-size:15px;line-height:1.45;color:var(--text-2)}
+.bxArt{display:block;width:100%;max-width:240px;height:auto;margin:0 auto 4px;color:var(--text-2)}
+.bxArt .a{fill:rgba(var(--ok-rgb),.9)} .bxArt .b{fill:rgba(var(--food-rgb),.95)} .bxArt .c{fill:rgba(var(--spend-rgb),.95)} .bxArt .d{fill:rgba(var(--savings-rgb),.95)}
+.bxArt .ln{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+.bxArt .gl{fill:none;stroke:rgb(var(--ok-rgb));stroke-width:7;stroke-linecap:round}
+.bxArt .tr{fill:none;stroke:rgba(255,255,255,.12);stroke-width:7;stroke-linecap:round}
+.bxArt .pn{fill:rgba(255,255,255,.06);stroke:rgba(255,255,255,.2);stroke-width:1.5}
+.bxArt text{font:700 13px -apple-system,system-ui,sans-serif;fill:#0b0f1a}
+.bxDots{display:flex;gap:7px;justify-content:center;margin:14px 0 12px}
+.bxDots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.2);transition:transform .25s var(--ease),background-color .25s}
+.bxDots i.on{background:rgb(var(--ok-rgb));transform:scale(1.35)}
+.bxRow{display:flex;gap:10px;align-items:center}
+.bxRow button{flex:1 1 0;width:auto;margin:0;min-height:48px}
+.bxRow .bxSkip{flex:0 0 auto;min-width:88px}
+.bxStep{display:none}
+.bxStep.on{display:block}
+.bxEye{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgb(var(--ok-rgb))}
+/* payday glow burst */
+#bxPay{align-items:center}
+#bxPay .bxGlow{position:absolute;left:50%;top:50%;width:150vmax;height:150vmax;margin:-75vmax 0 0 -75vmax;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(var(--ok-rgb),.38) 0,rgba(var(--ok-rgb),.12) 14%,transparent 34%);opacity:.9}
+#bxPay .bxCard{text-align:center;padding:28px 22px 18px}
+#bxPay .bxSpark{display:grid;place-items:center;width:76px;height:76px;margin:0 auto 6px;border-radius:50%;color:rgb(var(--ok-rgb));background:linear-gradient(145deg,rgba(var(--ok-rgb),.3),rgba(var(--ok-rgb),.08));box-shadow:inset 0 0 0 1px rgba(var(--ok-rgb),.4),0 0 44px -6px rgba(var(--ok-rgb),.65)}
+#bxPay .bxSpark svg{width:38px;height:38px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#bxPay .bxBtns{display:grid;gap:10px;margin-top:18px}
+#bxPay .bxBtns button{width:100%;margin:0;min-height:48px}
+/* success check-pop */
+.bxCheck{position:fixed;left:50%;top:42%;z-index:79;width:92px;height:92px;margin:-46px 0 0 -46px;pointer-events:none;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,rgba(var(--ok-rgb),.28),rgba(var(--ok-rgb),.1) 60%,transparent 72%);opacity:0}
+.bxCheck svg{width:54px;height:54px;fill:none;stroke:rgb(var(--ok-rgb));stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 10px rgba(var(--ok-rgb),.7))}
+.bxGlowPulse{position:relative}
+.bxGlowPulse::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(70% 70% at 50% 50%,rgba(var(--ok-rgb),.22),transparent 70%);opacity:0}
+/* header chip: Spent today */
+#bxToday{display:none;flex:0 0 auto;align-items:center;gap:6px;margin-left:auto;min-height:30px;padding:0 11px;border-radius:var(--r-pill);font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--text-2);background:rgba(var(--ink-rgb,255,255,255),.06);box-shadow:inset 0 0 0 1px var(--hairline,rgba(255,255,255,.1));transition:opacity .22s var(--ease),transform .22s var(--ease)}
+#bxToday b{color:var(--text);font-weight:760}
+#bxToday i{width:7px;height:7px;border-radius:50%;background:rgb(var(--ok-rgb));box-shadow:0 0 8px rgba(var(--ok-rgb),.8)}
+body[data-screen="home"] #bxToday.on,body:not([data-screen]) #bxToday.on{display:inline-flex}
+body.bxScrolled #bxToday{opacity:0;transform:translate3d(0,-6px,0) scale(.92);pointer-events:none}
+@media (max-width:370px){#bxToday{padding:0 9px;font-size:12px}#bxToday i{display:none}}
+/* pull to check */
+#bxPtr{position:fixed;left:50%;top:calc(8px + env(safe-area-inset-top));z-index:40;display:flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border-radius:var(--r-pill);font-size:13px;font-weight:700;color:var(--text);background:rgba(32,35,44,.96);box-shadow:0 8px 30px -8px rgba(0,0,0,.6),inset 0 0 0 1px var(--hairline-3,rgba(255,255,255,.14));opacity:0;transform:translate3d(-50%,-40px,0);pointer-events:none;white-space:nowrap}
+#bxPtr.on{opacity:1;transform:translate3d(-50%,var(--bxpy,0px),0)}
+#bxPtr.snap{transition:transform .25s var(--ease),opacity .25s}
+#bxPtr .bxSpin{width:14px;height:14px;border-radius:50%;border:2px solid rgba(var(--ok-rgb),.3);border-top-color:rgb(var(--ok));border-top-color:rgb(var(--ok-rgb))}
+/* loading shimmer while the first cloud copy arrives */
+body.bxLoading #heroCard,body.bxLoading .bucketCard{position:relative;overflow:hidden}
+body.bxLoading #heroCard>*,body.bxLoading .bucketCard>*{opacity:.55}
+body.bxLoading #heroCard::after,body.bxLoading .bucketCard::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.09) 50%,transparent 70%);transform:translate3d(-100%,0,0)}
+/* friendlier empty states */
+.bxEmptyArt{display:block;width:132px;height:auto;margin:0 auto 6px;color:rgb(var(--tone-rgb,61,220,151))}
+.bxEmptyArt .ln{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.bxEmptyArt .fl{fill:currentColor;opacity:.16}
+.bxEmptyArt .dt{fill:currentColor}
+@media (prefers-reduced-motion:no-preference){
+  #bxTour:not(.hidden),#bxPay:not(.hidden){animation:bxFade .22s var(--ease) both}
+  #bxTour:not(.hidden) .bxCard,#bxPay:not(.hidden) .bxCard{animation:bxSpring .5s var(--ease-spring) both}
+  .bxStep.on{animation:bxStepIn .34s var(--ease) both}
+  #bxPay:not(.hidden) .bxGlow{animation:bxBurst 1.5s var(--ease) both}
+  #bxPay:not(.hidden) .bxSpark{animation:bxPop .7s var(--ease-spring) .15s both}
+  .bxCheck.go{animation:bxCheck .95s var(--ease) both}
+  .bxCheck.go svg path{stroke-dasharray:30;stroke-dashoffset:30;animation:bxDraw .5s var(--ease) .15s forwards}
+  .bxGlowPulse.go::after{animation:bxGlow .9s var(--ease) both}
+  .bxTick{animation:bxTick .55s var(--ease-spring) both}
+  #bxPtr .bxSpin.go{animation:bxSpin .8s linear infinite}
+  body.bxLoading #heroCard::after,body.bxLoading .bucketCard::after{animation:bxShim 1.3s ease-in-out infinite}
+  body[data-bx-dir="fwd"] #mainApp>section:not(.hidden){animation:bxInFwd .3s var(--ease) both}
+  body[data-bx-dir="back"] #mainApp>section:not(.hidden){animation:bxInBack .28s var(--ease) both}
+  .sheet{animation:bxSheet .42s var(--ease-spring) both}
+  .bxArt .gl{stroke-dasharray:140;stroke-dashoffset:140;animation:bxDraw .9s var(--ease) .1s forwards}
+}
+@keyframes bxFade{from{opacity:0}to{opacity:1}}
+@keyframes bxSpring{from{opacity:0;transform:translate3d(0,40px,0) scale(.96)}to{opacity:1;transform:none}}
+@keyframes bxStepIn{from{opacity:0;transform:translate3d(14px,0,0)}to{opacity:1;transform:none}}
+@keyframes bxBurst{0%{opacity:0;transform:scale(.1)}35%{opacity:1}100%{opacity:.55;transform:scale(1)}}
+@keyframes bxPop{0%{transform:scale(.4);opacity:0}100%{transform:none;opacity:1}}
+@keyframes bxCheck{0%{opacity:0;transform:scale(.5)}25%{opacity:1;transform:scale(1.08)}70%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.15)}}
+@keyframes bxDraw{to{stroke-dashoffset:0}}
+@keyframes bxGlow{0%{opacity:0}30%{opacity:1}100%{opacity:0}}
+@keyframes bxTick{0%{opacity:.4;transform:translate3d(0,6px,0) scale(.97)}60%{opacity:1;transform:scale(1.045)}100%{opacity:1;transform:none}}
+@keyframes bxSpin{to{transform:rotate(360deg)}}
+@keyframes bxShim{to{transform:translate3d(100%,0,0)}}
+@keyframes bxInFwd{from{opacity:0;transform:translate3d(12px,0,0)}to{opacity:1;transform:none}}
+@keyframes bxInBack{from{opacity:0;transform:translate3d(-10px,0,0)}to{opacity:1;transform:none}}
+@keyframes bxSheet{from{opacity:.3;transform:translate3d(0,34px,0) scale(.985)}to{opacity:1;transform:none}}
+
+/* ================= Stream C (cx): updates, resilience, accessibility ================= */
+/* Large text: the app's text sizes are tokens, so one switch moves them all. Layout stays inside 360px. */
+html.xcLarge{--fs-micro:12px;--fs-cap:13px;--fs-foot:15px;--fs-body:17px;--fs-lg:19px;--fs-h:24px;-webkit-text-size-adjust:112%;text-size-adjust:112%}
+html.xcLarge .small{line-height:1.45}
+
+/* Floating notices (update ready, something went wrong). Never over the keyboard-safe bottom dock. */
+#cxStack{position:fixed;z-index:72;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 8px);display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 12px;pointer-events:none}
+#cxStack > *{pointer-events:auto}
+.cxNote{position:relative;display:flex;align-items:center;gap:12px;width:100%;max-width:420px;padding:10px 10px 10px 12px;border-radius:var(--r-md);color:var(--text);
+  background:linear-gradient(135deg,rgba(61,220,151,.16),rgba(90,169,255,.16)),var(--surface-2);
+  box-shadow:inset 0 0 0 1px rgba(var(--brand-2-rgb),.38),0 14px 32px -12px rgba(0,0,0,.75)}
+.cxNote.hidden{display:none}
+.cxNote .cxIc{flex:0 0 auto;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;color:#05140E;background:linear-gradient(135deg,var(--food),var(--spend))}
+.cxNote .cxIc svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.cxNote .cxTx{flex:1 1 auto;min-width:0;line-height:1.3}
+.cxNote .cxTx b{display:block;font-size:var(--fs-body);font-weight:700;letter-spacing:-.01em}
+.cxNote .cxTx span{display:block;font-size:var(--fs-foot);color:var(--text-2)}
+.cxNote button{flex:0 0 auto;margin:0;width:auto;min-height:44px;height:44px;padding:0 16px;border-radius:var(--r-sm);font-size:var(--fs-body);font-weight:700}
+.cxNote button.cxGo{color:var(--on-accent);background:linear-gradient(180deg,#5BE6A8,#34C98A)}
+.cxNote button.cxX{min-width:44px;padding:0 10px;color:var(--text-2);background:transparent;box-shadow:none}
+.cxNote.cxWarn{background:linear-gradient(135deg,rgba(255,200,87,.16),rgba(255,111,145,.12)),var(--surface-2);box-shadow:inset 0 0 0 1px rgba(255,200,87,.4),0 14px 32px -12px rgba(0,0,0,.75)}
+.cxNote.cxWarn .cxIc{background:linear-gradient(135deg,#FFC857,#FF9A4D)}
+@media (prefers-reduced-motion:no-preference){
+  .cxNote{animation:cxIn .38s var(--ease) both}
+  @keyframes cxIn{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+  .cxSpin{animation:cxSpin 1s linear infinite}
+  @keyframes cxSpin{to{transform:rotate(360deg)}}
+}
+
+/* Offline strip, sits under the header and scrolls with the page */
+.cxOff{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:10px 14px;border-radius:var(--r-md);font-size:var(--fs-foot);line-height:1.35;color:var(--text-2);
+  background:rgba(var(--warn-rgb,255,200,87),.1);box-shadow:inset 0 0 0 1px rgba(var(--warn-rgb,255,200,87),.32)}
+.cxOff.hidden{display:none}
+.cxOff b{color:#FCD267;font-weight:700}
+.cxOff i{flex:0 0 auto;width:9px;height:9px;border-radius:50%;background:#FCD267;box-shadow:0 0 0 4px rgba(252,210,103,.18)}
+
+/* App Status: version card */
+.cxVer{margin:14px 0 4px;padding:16px;border-radius:var(--r-md);background:radial-gradient(120% 140% at 0% -20%,rgba(var(--brand-2-rgb),.2),transparent 60%),radial-gradient(90% 120% at 110% 120%,rgba(var(--brand-1-rgb),.14),transparent 60%),var(--surface-2);box-shadow:inset 0 0 0 1px var(--hairline-2)}
+.cxVerTop{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.cxVerLbl{font-size:var(--fs-cap);font-weight:650;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3)}
+.cxVerBig{font-size:clamp(30px,9vw,38px);line-height:1.05;font-weight:750;letter-spacing:-.035em;font-variant-numeric:tabular-nums;color:var(--text)}
+.cxVerStat{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 12px 0 10px;border-radius:var(--r-pill);font-size:var(--fs-foot);font-weight:700;color:var(--food);background:rgba(var(--food-rgb),.12);box-shadow:inset 0 0 0 1px rgba(var(--food-rgb),.3)}
+.cxVerStat::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.cxVerStat.isNew{color:#FFC857;background:rgba(255,200,87,.12);box-shadow:inset 0 0 0 1px rgba(255,200,87,.34)}
+.cxVerStat.isOff{color:var(--text-2);background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px var(--hairline-2)}
+.cxVerMsg{margin:10px 0 12px;color:var(--text-2);line-height:1.4}
+.cxBtns{display:flex;gap:10px;flex-wrap:wrap}
+.cxBtns button{flex:1 1 140px;margin:0;min-height:48px}
+.cxBtns button .ic{width:18px;height:18px}
+.cxSwRow{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:14px;padding-top:12px;border-top:1px solid var(--hairline)}
+.cxSwRow b{display:block;font-size:var(--fs-body)}
+.cxSwRow .small{margin:2px 0 0;color:var(--text-3)}
+button.cxSw{flex:0 0 auto;position:relative;width:64px;min-width:64px;height:44px;min-height:44px;margin:0;padding:0;border-radius:var(--r-pill);background:transparent;box-shadow:none}
+button.cxSw::before{content:"";position:absolute;left:7px;right:7px;top:8px;bottom:8px;border-radius:var(--r-pill);background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px var(--hairline-3)}
+button.cxSw::after{content:"";position:absolute;top:11px;left:10px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.5);transition:transform .22s var(--ease)}
+button.cxSw[aria-checked="true"]::before{background:linear-gradient(90deg,var(--food),var(--spend));box-shadow:none}
+button.cxSw[aria-checked="true"]::after{transform:translateX(22px)}
+@media (prefers-reduced-motion:reduce){button.cxSw::after{transition:none}}
+
+/* Diagnostics screen */
+#cxdiag .cxCard{margin:0 0 14px;padding:16px;border-radius:var(--r-md);background:var(--surface);box-shadow:inset 0 0 0 1px var(--hairline-2)}
+#cxdiag h3{margin:0 0 6px;font-size:var(--fs-lg)}
+.cxHero{display:flex;align-items:center;gap:14px}
+.cxHero .cxHi{flex:0 0 auto;display:grid;place-items:center;width:52px;height:52px;border-radius:16px;color:#05140E;background:linear-gradient(135deg,var(--food),var(--spend))}
+.cxHero .cxHi.warn{background:linear-gradient(135deg,#FFC857,#FF9A4D)}
+.cxHero .cxHi svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.cxHero b{display:block;font-size:var(--fs-lg);letter-spacing:-.01em}
+.cxHero .small{color:var(--text-2);margin:2px 0 0}
+.cxKv{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:11px 0;border-bottom:1px solid var(--hairline);font-size:var(--fs-body)}
+.cxKv:last-child{border-bottom:0}
+.cxKv span{color:var(--text-2);min-width:0}
+.cxKv b{font-weight:650;text-align:right;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.cxKv b.isOk{color:var(--food)}.cxKv b.isWarn{color:#FFC857}
+.cxErrRow{padding:10px 0;border-bottom:1px solid var(--hairline);font-size:var(--fs-foot);line-height:1.4;overflow-wrap:anywhere}
+.cxErrRow:last-child{border-bottom:0}
+.cxErrRow time{display:block;color:var(--text-3);font-size:var(--fs-cap);margin-bottom:2px}
+.cxEmpty{color:var(--text-2);font-size:var(--fs-body);line-height:1.4}
+.cxDiagBtns{display:grid;gap:10px;margin:0 0 14px}
+.cxDiagBtns button{margin:0;min-height:48px;width:100%}
+.cxDiagBtns button.isArmed{background:linear-gradient(180deg,#FFD27A,#FFB347);color:#2A1A00}
+
+/* Entries: long lists show in chunks */
+.cxMore{display:flex;flex-direction:column;align-items:center;gap:10px;margin:14px 0 6px;text-align:center}
+.cxMore .small{color:var(--text-2)}
+.cxMore button{margin:0;min-height:48px;padding:0 22px}
+
+/* Tap targets under 44px: keep the look, grow the touch area */
+button.budgetEdit::after{inset:-11px}
+.appTitleWrap h1 .whMe{min-height:44px}
+button.tiny.ghost,button.tiny,#home .setupRow button.tiny.ghost,#inboxList button.tiny.ghost{min-height:44px;height:44px}
+.itemActions button.tiny,.itemActions button.tiny.ghost{min-height:40px;height:40px}
+.ds-chip--filter{min-height:44px}
+#recap .recapNav button{width:44px;min-width:44px;height:44px;min-height:44px}
+.toast button{min-height:44px;height:44px}
+
+/* Keyboard and VoiceOver: a ring on everything you can reach, including fields and tappable cards */
+a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[role="switch"]:focus-visible,[role="button"][tabindex]:focus-visible,[onclick][tabindex]:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.cxNote button:focus-visible,#cxdiag button:focus-visible,.cxVer button:focus-visible,.cxMore button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+
+/* Safety net: anything of ours that moves stops moving */
+@media (prefers-reduced-motion:reduce){.cxNote,.cxSpin{animation:none!important}}
+
 /* @@V14-CSS */
 </style>
 </head>
@@ -5680,6 +5970,7 @@ button.mcSortBar b{font-family:var(--ds-num);letter-spacing:-.02em}
       </div>
       <div class="bBad hidden" id="bBadAmt" role="status"></div>
       <div class="mcHome hidden" id="mcHome" aria-live="polite"></div>
+      <div class="card hidden" id="axWhoCard"><div id="axWhoBody"></div></div>
       <!-- @@V14-HOME -->
       <div class="card hidden" id="activityCard">
         <div class="label">Recent activity</div>
@@ -5722,6 +6013,12 @@ button.mcSortBar b{font-family:var(--ds-num);letter-spacing:-.02em}
           <button type="button" class="ghost wbOpenBtn" id="wbOpenBtn" onclick="wbOpen()">Bring back what's missing</button>
         </div>
         <div class="small bNote hidden" id="bNoCache" role="status">This phone can't keep a saved copy; the app needs signal.</div>
+        <div class="cxVer" id="cxVer">
+          <div class="cxVerTop"><div><div class="cxVerLbl">Version</div><div class="cxVerBig" id="cxVerBig"></div></div><span class="cxVerStat" id="cxVerStat">Installed</span></div>
+          <div class="small cxVerMsg" id="cxVerMsg" role="status" aria-live="polite">The app checks for updates each time you open it.</div>
+          <div class="cxBtns"><button type="button" id="cxCheckBtn" onclick="cxCheckUpdates(true)">Check for updates</button><button type="button" class="ghost" id="cxDiagBtn" onclick="showScreen('cxdiag')">Diagnostics</button></div>
+          <div class="cxSwRow"><div><b id="cxLargeLbl">Large text</b><div class="small">Bigger writing across the app. Only on this phone.</div></div><button type="button" class="cxSw ghost" id="cxLargeBtn" role="switch" aria-checked="false" aria-labelledby="cxLargeLbl" onclick="cxToggleLarge()"></button></div>
+        </div>
         <!-- @@V14-APPSTATUS -->
         <div class="small">App version <span id="appVersion"></span></div>
       </details>
@@ -6143,6 +6440,8 @@ button.mcSortBar b{font-family:var(--ds-num);letter-spacing:-.02em}
     <section id="who" class="hidden"><div id="wBody"></div></section>
     <section id="mbpay" class="hidden"><div id="mbPayBody"></div></section>
     <section id="mbfc" class="hidden"><div id="mbFcBody"></div></section>
+    <section id="axwho" class="hidden"><div id="axSortBody"></div></section>
+    <section id="cxdiag" class="hidden"><div id="cxDiagBody"></div></section>
     <!-- @@V14-SCREENS -->
     <section id="entries" class="hidden">
       <div class="card summaryTop">
@@ -6307,6 +6606,11 @@ button.mcSortBar b{font-family:var(--ds-num);letter-spacing:-.02em}
     <div class="mcPBody" id="mcSortBody" aria-live="polite"></div>
   </div>
 </div>
+<div class="cxOff hidden" id="cxOff" role="status" aria-live="polite"></div>
+<div id="cxStack">
+  <div class="cxNote hidden" id="cxUpd" role="status" aria-live="polite"><span class="cxIc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 10-2.3 5.7"/><path d="M20 4v7h-7"/></svg></span><div class="cxTx"><b>A new version is ready.</b><span id="cxUpdSub">Tap to update. Your data is safe.</span></div><button type="button" class="cxGo" id="cxUpdGo" onclick="cxApplyUpdate()">Update</button><button type="button" class="cxX" aria-label="Not now" onclick="cxUpdLater()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="cxNote cxWarn hidden" id="cxErr" role="alert"><span class="cxIc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 15.5H3z"/><path d="M12 10v4.2M12 17.2v.1"/></svg></span><div class="cxTx"><b>Something went wrong.</b><span>Your data is safe. Tap to reload.</span></div><button type="button" class="cxGo" onclick="cxErrReload()">Reload</button><button type="button" class="cxX" aria-label="Dismiss" onclick="cxErrHide()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+</div>
 <!-- @@V14-OVERLAYS -->
 <div class="toast hidden" id="toast" role="status"><span id="toastText"></span><button id="toastUndo">Undo</button></div>
 
@@ -6347,7 +6651,7 @@ const WORKSPACES = {
   main:   { prefix:"",        title:"Hugo Budget" },
   second: { prefix:"second_", title:"Hugo Budget · Second" }
 };
-const APP_VERSION = "v14.16";
+const APP_VERSION = "v14.17";
 appVersionTop.textContent = APP_VERSION;
 let workspace = "main";
 try{ if(WORKSPACES[localStorage.getItem("hbWorkspace")]) workspace = localStorage.getItem("hbWorkspace"); }catch(e){}
@@ -6433,7 +6737,7 @@ function write(promise){
   if(syncStatus.textContent === "Cloud synced") syncStatus.textContent = SYNC_WAITING;
   const settled = ()=>{ if(--unsyncedWrites === 0 && syncStatus.textContent === SYNC_WAITING) syncStatus.textContent = "Cloud synced"; };
   promise.then(settled, settled);
-  promise.catch(e=>alert("Could not save to the cloud: " + e.message));
+  promise.catch(e=>alert("Couldn't reach the cloud to save that. (" + e.message + ")"));
   return promise;
 }
 
@@ -6545,7 +6849,7 @@ function renderCopyCard(){
 // The copies get new ids tagged ws:"second"; the copiedFromMain flag stops a second run.
 window.copyMainIntoSecond = async function(){
   if(workspace !== "second") return;
-  if(!navigator.onLine) return alert("You need internet for the one-time copy.");
+  if(!navigator.onLine) return alert("Connect to the internet first, then copy your plan across.");
   if((await getDocFromServer(familyDoc("copiedFromMain", "second"))).exists()){
     copiedFromMain = true; renderCopyCard();
     return alert("Main Budget has already been copied into this Second Budget.");
@@ -7722,9 +8026,9 @@ function dateFromInput(v, fallback){
 window.savePurchase = async function(){
   try{
     const amount = Math.round(Number(purchaseAmount.value) * 100) / 100;
-    if(!amount || amount <= 0) return alert("Enter a real amount.");
-    if(amount >= 1000000) return alert("That amount looks too big. Check it and try again.");
-    if(purchaseDate.value && purchaseDate.value > localDateValue(new Date())) return alert("The date can't be in the future.");
+    if(!amount || amount <= 0) return alert("Pop in an amount first, like 12.50.");
+    if(amount >= 1000000) return alert("That looks a bit big. Have another look at the amount.");
+    if(purchaseDate.value && purchaseDate.value > localDateValue(new Date())) return alert("That date hasn't happened yet. Pick today or earlier.");
     const fields = {
       bucket:addBucket,
       amount,
@@ -7754,7 +8058,7 @@ window.savePurchase = async function(){
     else showScreen("home");
     notify((wasEditing ? "Updated " : "Saved ") + money(amount) + (fields.merchant !== "Unknown" ? " • " + fields.merchant : ""));
   }catch(e){
-    alert("Save failed: " + e.message);
+    alert("That didn't save. Check your signal and try again. (" + e.message + ")");
   }
 }
 
@@ -7807,7 +8111,7 @@ window.saveSavingsEntry = async function(){
   const type = savingEntryType.value;
   const note = savingEntryNote.value.trim() || type;
 
-  if(!amount || amount <= 0) return alert("Enter a real savings amount.");
+  if(!amount || amount <= 0) return alert("Pop in the savings amount first.");
 
   const payload = wsData({
     type,
@@ -7917,7 +8221,7 @@ window.saveOnceOffIncome = async function(){
   const type = onceOffIncomeType.value;
   const note = onceOffIncomeNote.value.trim() || type;
 
-  if(!amount || amount <= 0) return alert("Enter a real once-off income amount.");
+  if(!amount || amount <= 0) return alert("Pop in the once-off amount first.");
 
   write(addDoc(familyCol("onceOffIncome"), wsData({
     type,
@@ -7937,7 +8241,7 @@ window.saveOnceOffIncome = async function(){
 window.saveIncomeItem = async function(){
   const name = incomeName.value.trim();
   const amount = Number(incomeAmount.value);
-  if(!name || !amount || amount <= 0) return alert("Enter income name and amount.");
+  if(!name || !amount || amount <= 0) return alert("Add a name and an amount for this income.");
 
   const editingId = incomeName.dataset.editingId;
   const existing = editingId
@@ -7957,9 +8261,9 @@ window.saveIncomeItem = async function(){
 window.saveFixedItem = async function(){
   const name = fixedName.value.trim();
   const amount = Number(fixedAmount.value);
-  if(!name || !amount || amount <= 0) return alert("Enter fixed debit order name and amount.");
+  if(!name || !amount || amount <= 0) return alert("Add a name and an amount for this debit order.");
   const dueDay = fixedDay.value === "" ? null : Number(fixedDay.value);
-  if(dueDay !== null && !(Number.isInteger(dueDay) && dueDay >= 1 && dueDay <= 31)) return alert("Day of the month must be between 1 and 31.");
+  if(dueDay !== null && !(Number.isInteger(dueDay) && dueDay >= 1 && dueDay <= 31)) return alert("Pick a day of the month from 1 to 31.");
 
   const editingId = fixedName.dataset.editingId;
   const existing = editingId
@@ -8025,8 +8329,8 @@ window.saveFutureItem = async function(){
   const name = futureName.value.trim();
   const amount = Number(futureAmount.value);
   const every = Number(futureEvery.value) || 1;
-  if(!name || !amount || amount <= 0) return alert("Enter a name and the whole bill amount.");
-  if(futureDue.value && isNaN(new Date(futureDue.value + "T12:00:00"))) return alert("That due date isn't valid.");
+  if(!name || !amount || amount <= 0) return alert("Add a name and the full bill amount.");
+  if(futureDue.value && isNaN(new Date(futureDue.value + "T12:00:00"))) return alert("That due date doesn't look right. Try picking it again.");
 
   const editingId = futureName.dataset.editingId;
   const existing = editingId
@@ -8067,7 +8371,7 @@ window.cancelSAEdit = function(){
 window.saveSAItem = async function(){
   const name = saName.value.trim();
   const zarAmount = Number(saAmount.value);
-  if(!name || !zarAmount || zarAmount <= 0) return alert("Enter name and Rand amount.");
+  if(!name || !zarAmount || zarAmount <= 0) return alert("Add a name and the Rand amount.");
 
   const editingId = saName.dataset.editingId;
   const existing = editingId
@@ -8093,7 +8397,7 @@ window.saveSAItem = async function(){
 
 window.saveZarRate = async function(){
   const rate = Number(zarRate.value);
-  if(!rate || rate <= 0 || rate > 1000) return alert("Enter a valid exchange rate (Rand per Australian dollar, for example 12).");
+  if(!rate || rate <= 0 || rate > 1000) return alert("Add the exchange rate: how many Rand for one Australian dollar, like 12.");
 
   whLogBudget({ zarPerAud: rate });
   data.settings = { ...data.settings, zarPerAud: rate };
@@ -8109,7 +8413,7 @@ window.savePlanSettings = async function(group){
   const boxes = group === "savings"
     ? { savingsPlan: Number(setSavingsPlan.value || 0), savingsBalance: Number(setSavingsBalance.value || 0), savingsTarget: Number(setSavingsTarget.value || 0) }
     : { foodBudget: Number(setFood.value || 0), spendingBudget: Number(setSpending.value || 0), fuelBudget: Number(setFuel.value || 0) };
-  if(Object.values(boxes).some(v => !isFinite(v) || v < 0 || v >= 10000000)) return alert("Enter amounts of 0 or more.");
+  if(Object.values(boxes).some(v => !isFinite(v) || v < 0 || v >= 10000000)) return alert("Amounts can be $0 or more, but no minus numbers.");
   const changes = Object.fromEntries(Object.entries(boxes).filter(([k, v]) => v !== Number(data.settings[k] || 0)));
   if(!Object.keys(changes).length) return notify("Nothing changed.");
   whLogBudget(changes);
@@ -8220,7 +8524,7 @@ function renderShortfall(el, buffer){
 }
 window.saveTaxRate = async function(){
   const rate = Number(setTaxRate.value);
-  if(setTaxRate.value === "" || isNaN(rate) || rate < 0 || rate >= 90) return alert("Enter a tax rate between 0 and 89%.");
+  if(setTaxRate.value === "" || isNaN(rate) || rate < 0 || rate >= 90) return alert("Pick a tax rate from 0 to 89%.");
   whLogBudget({ extraTaxRate: rate });
   data.settings = { ...data.settings, extraTaxRate: rate };
   write(setDoc(familyDoc("settings"), { extraTaxRate: rate }, {merge:true}));
@@ -9054,7 +9358,7 @@ window.saveBudgetSheet = async function(){
   const k = BUDGET_KINDS[budgetSheetKind];
   const v = Number(budgetSheetInput.value);
   if(!k) return;
-  if(budgetSheetInput.value === "" || isNaN(v) || v < 0) return alert("Enter a budget of 0 or more.");
+  if(budgetSheetInput.value === "" || isNaN(v) || v < 0) return alert("Pick a budget of $0 or more.");
   whLogBudget({ [k.key]: v });
   data.settings = { ...data.settings, [k.key]: v };
   write(setDoc(familyDoc("settings"), { [k.key]: v }, { merge:true }));
@@ -9503,7 +9807,7 @@ window.qaSave = guarded(async function(){
     qaHide(true);
     showUndo("Added " + money(amount) + " · " + name + " → " + (bucket === "food" ? "Food" : "Spending") + " · " + category + (older ? " · last pay cycle" : ""), () => { write(deleteDoc(ref)); whLogDelete("purchases", whIdOf(ref), { ...fresh, createdAt: new Date() }); });
   }catch(e){
-    alert("Save failed: " + e.message);
+    alert("That didn't save. Check your signal and try again. (" + e.message + ")");
   }
 });
 qaEl("qaAmount").addEventListener("input", qaDraw);
@@ -10905,7 +11209,7 @@ window.bpSave = guarded(async function(){
     bpHide(true);
     showUndo((Array.from(label).length > 28 ? Array.from(label).slice(0, 27).join("") + "…" : label) + " marked paid · " + money(amount), () => bpUndoDoc(id));
   }catch(e){
-    alert("Save failed: " + e.message);
+    alert("That didn't save. Check your signal and try again. (" + e.message + ")");
   }
 });
 // "Not this time": the same record with amount 0, so the question never comes back for that date.
@@ -10920,7 +11224,7 @@ window.bpSkip = guarded(async function(itemId, due){
     bpHush();
     showUndo("Okay. Not asking about " + (Array.from(label).length > 28 ? Array.from(label).slice(0, 27).join("") + "…" : label) + " " + bpShort(due) + " again. Tap Undo if it goes out later.", () => bpUndoDoc(id));
   }catch(e){
-    alert("Save failed: " + e.message);
+    alert("That didn't save. Check your signal and try again. (" + e.message + ")");
   }
 });
 // Takes a record away again (the toast's Undo, the row's Undo and History > Remove); the toast then offers to put it back.
@@ -13750,7 +14054,7 @@ function wFail(e, rollback){
   if(e && (e.code === "not-found" || /no document|not.?found/i.test(String(e.message || "")))){ notify("That one was deleted on another phone."); render(); return; }
   try{ rollback(); }catch(x){}
   console.warn("who is who: could not save:", e && e.message);
-  notify("Could not save. It will try again when you are online.");
+  notify("Couldn't save just now. It'll try again when you're back online.");
   render();
 }
 // `fields` are shown at once and written; `more` is only written (who and when are stamped too)
@@ -14947,7 +15251,7 @@ function maRunSpent(ex, over){
   if(!labParts[0] && !labParts[1]) labParts[0] = "Whole family";
   const label = maLab(...labParts);
   const him = f.person ? acHis(f.person) : "";
-  const personLine = f.person ? "By " + him + " cards and the taps from " + him + " phone." : "";
+  const personLine = f.person ? ((typeof axOn === "function" && axOn()) ? "Counted by who tapped or added it." : "By " + him + " cards and the taps from " + him + " phone.") : "";
   const act = [maA("Show all", () => maLeave(() => openEntries(f.bucket || "spending", f.category && f.category !== "Groceries" && f.category !== "Takeaway" ? f.category : (f.fuel ? "Fuel" : null))))];
   if(f.person) act.push(maA("Whole family", () => maRunWith(ma.parsed, { person: null }), "ghost"));
   // biggest
@@ -17985,6 +18289,967 @@ V14_ALWAYS.push(() => { try{ const t = document.getElementById("appTitle"); if(t
     }catch(e){}
   }
   V14_HOME_RENDERERS.push(zOrder);
+})();
+
+/* ===== ax (v14.17 stream A): one joint account, and who made each purchase (names start with ax) =====
+   The joint switch lives in the Main settings doc under `jointAccount` ({ on, at, by }); both budget tabs follow it. It changes what is SHOWN only:
+   nothing is deleted or rewritten, so switching it off brings every account piece back exactly as it was.
+   "Who" fixes write ONE field (`by`) with updateDoc and always come with Undo. */
+const AX_LS_JOINT = "xaxJoint", AX_LS_CARD = "xaxWhoCard";
+const ax = { on: false, known: false, unsub: null, f: "all", seen: false, pick: "", busy: new Set(), obs: null, mem: {} };
+function axLsGet(k){ try{ const v = localStorage.getItem(k); if(v !== null) return v; }catch(e){} return Object.prototype.hasOwnProperty.call(ax.mem, k) ? ax.mem[k] : null; }
+function axLsSet(k, v){ ax.mem[k] = v; try{ localStorage.setItem(k, v); }catch(e){} }
+ax.on = axLsGet(AX_LS_JOINT) === "1";          // the last answer this phone saw, so the first paint is right even with no signal
+function axOn(){ return ax.on === true; }
+window.axJointOn = axOn;
+function axApply(){ try{ document.body.classList.toggle("axJoint", ax.on); }catch(e){} }
+axApply();
+
+// ----- one listener on the MAIN settings doc: joint is a family fact, so the Second budget tab follows the same answer
+function axStart(){
+  if(ax.unsub || !auth.currentUser || mainApp.classList.contains("hidden")) return;
+  try{
+    ax.unsub = onSnapshot(familyDoc("settings", "main"), snap => {
+      const j = snap.exists() ? snap.data().jointAccount : null, on = !!(j && typeof j === "object" && j.on === true);
+      ax.known = true;
+      if(on !== ax.on){ ax.on = on; axLsSet(AX_LS_JOINT, on ? "1" : "0"); axApply(); }
+      scheduleRender();
+    }, () => { /* no access right now: keep the last answer */ });
+  }catch(e){}
+}
+function axStop(){ if(ax.unsub){ try{ ax.unsub(); }catch(e){} ax.unsub = null; } ax.known = false; }
+onAuthStateChanged(auth, user => { if(!user) axStop(); });
+
+function axWho(){ let w = null; try{ w = devicePerson(); }catch(e){} return CAPTURE_WHO.includes(w) ? w : ""; }
+function axSet(v){
+  v = !!v;
+  if(ax.on === v) return;
+  const prev = ax.on;
+  ax.on = v; axLsSet(AX_LS_JOINT, v ? "1" : "0"); axApply();
+  try{ data.settings = { ...data.settings, jointAccount: { on: v, at: Date.now(), by: axWho() } }; }catch(e){}
+  try{
+    Promise.resolve(setDoc(familyDoc("settings", "main"), { jointAccount: { on: v, at: Date.now(), by: axWho() } }, { merge: true })).catch(() => {
+      if(ax.on === v){ ax.on = prev; axLsSet(AX_LS_JOINT, prev ? "1" : "0"); axApply(); scheduleRender(); notify("Couldn't save that. Nothing was changed."); }
+    });
+  }catch(e){ ax.on = prev; axLsSet(AX_LS_JOINT, prev ? "1" : "0"); axApply(); notify("Couldn't save that. Nothing was changed."); }
+  scheduleRender();
+}
+window.axToggle = function(){
+  const v = !ax.on;
+  axSet(v);
+  showUndo(v ? "Updated. One joint account now. All your data is still here." : "Updated. Back to separate accounts. Everything is as it was.", () => axSet(!v));
+};
+window.axJointOffer = function(){
+  if(ax.on) return;
+  axSet(true);
+  showUndo("Updated. One joint account now. All your data is still here.", () => axSet(false));
+  showScreen("home");
+};
+
+// ----- Settings (App Status) and the offer on Acama's account screen. Built here once, so no existing markup is touched.
+function axMountUi(){
+  const ph = document.getElementById("whPhone");
+  if(ph && !document.getElementById("axSet")){
+    const d = document.createElement("div");
+    d.className = "axSet"; d.id = "axSet";
+    d.innerHTML = `<div class="axSetRow"><div class="axSetTx"><b id="axSwL1">We share one joint account</b><small>Both pays go into one account and the bills come out of it. Hides the "pay across" parts. Nothing is deleted.</small></div>
+      <button type="button" class="axSw" id="axSw" role="switch" aria-checked="false" aria-labelledby="axSwL1" onclick="axToggle()"><i></i></button></div>
+      <div class="axSetRow" id="axCardRow"><div class="axSetTx"><b id="axSwL2">Show who spent what on Home</b><small id="axCardSub">A bar for Food and Spending, split by who tapped or added it.</small></div>
+      <button type="button" class="axSw" id="axSw2" role="switch" aria-checked="false" aria-labelledby="axSwL2" onclick="axToggleCard()"><i></i></button></div>`;
+    ph.insertAdjacentElement("afterend", d);
+  }
+  const ac = document.getElementById("acct"), body = document.getElementById("acBody");
+  if(ac && body && !document.getElementById("axOffer")){
+    const c = document.createElement("div");
+    c.className = "card axOffer"; c.id = "axOffer";
+    c.innerHTML = `<h3>Do you share one account now?</h3><p>If both pays go into one joint account, there is nothing to pay across. Tap below and these account pages go away. Nothing is deleted, and you can switch it back in App Status.</p>
+      <button type="button" class="axOfferOn" onclick="axJointOffer()">We share one account now</button>`;
+    body.insertAdjacentElement("beforebegin", c);
+  }
+  const sw = document.getElementById("axSw"), sw2 = document.getElementById("axSw2");
+  if(sw && sw.getAttribute("aria-checked") !== String(ax.on)) sw.setAttribute("aria-checked", String(ax.on));
+  const cardOn = ax.on || axLsGet(AX_LS_CARD) === "1";
+  if(sw2){
+    if(sw2.getAttribute("aria-checked") !== String(cardOn)) sw2.setAttribute("aria-checked", String(cardOn));
+    sw2.disabled = ax.on;
+    const sub = document.getElementById("axCardSub"), t = ax.on ? "Always on while you share one account." : "A bar for Food and Spending, split by who tapped or added it.";
+    if(sub && sub.textContent !== t) sub.textContent = t;
+  }
+}
+window.axToggleCard = function(){
+  if(ax.on) return;
+  axLsSet(AX_LS_CARD, axLsGet(AX_LS_CARD) === "1" ? "0" : "1");
+  scheduleRender();
+};
+
+// ----- In joint mode the two per-person screens are not entry points any more
+const axShowScreen = window.showScreen;
+window.showScreen = function(id){
+  if(ax.on && (id === "acct" || id === "who")){ notify("You share one account now, so there is nothing to pay across."); return; }
+  return axShowScreen.apply(this, arguments);
+};
+function axGuardScreens(){
+  if(ax.on && (currentScreen === "acct" || currentScreen === "who")) setTimeout(() => { if(ax.on && (currentScreen === "acct" || currentScreen === "who")) showScreen("home"); }, 0);
+}
+// Payday routine: no pay-across steps. Now card: no "no owner yet". Ask Hugo: a kind answer instead of a pay-across.
+{
+  const o = mbSteps;
+  mbSteps = function(pd){ const s = o.apply(this, arguments); return ax.on ? s.filter(x => !/^p-/.test(String(x.id))) : s; };
+  const u = MB_SIGS.unsorted;
+  MB_SIGS.unsorted = function(){ return ax.on ? null : u.apply(this, arguments); };
+  const jointCard = () => maCard({ label: maLab("One joint account"), big: "", lines: ["You share one joint account, so there is nothing to pay across.", "Both pays go in, and the bills come out of it."], chips: [maA("What's left?", maPhrase("what's left"))] });
+  const pay = maRunPay;
+  maRunPay = function(ex){ return ax.on ? jointCard() : pay.apply(this, arguments); };
+  const why = maRunWhy;
+  maRunWhy = function(ex){ return ax.on && ex && ex.people && ex.people.length && /\b(number|pay|across|big|bigger|account)\b/.test(ex.s) ? jointCard() : why.apply(this, arguments); };
+  const unsure = maRunUnsure;
+  const whoAns = () => {
+    const t = insSums(insEntries()), rows = [];
+    for(const k of [...CAPTURE_WHO, INS_NONE]){ const w = t.who.get(k); const c = w ? (w.food || 0) + (w.spending || 0) : 0; if(c > 0) rows.push({ name: axNm(k), c }); }
+    rows.sort((a, b) => b.c - a.c);
+    if(!rows.length) return maCard({ label: maLab("Who spent what"), lines: ["Nothing spent this cycle yet."] });
+    return maCard({ label: maLab("Who spent what"), lines: [rows[0].name + " spent the most, " + maM(rows[0].c) + "."].concat(rows.slice(1).map(r => r.name + " " + maM(r.c) + ".")), foot: "Counted by who tapped or added it.", chips: [maA("What's left?", maPhrase("what's left"))] });
+  };
+  const spentF = maRunSpent, whoRe = /\bwho\b.*\b(spen[dt]|bought|buy|buys|spends)\b.*\b(most|more|less|least|lot)\b|\bwho spen[dt] what\b/;
+  maRunSpent = function(ex, over){ try{ if(ax.on && whoRe.test(String(ex.s || "").toLowerCase())) return whoAns(); }catch(e){} return spentF.apply(this, arguments); };
+  maRunUnsure = function(parsed){
+    if(!ax.on) return unsure.apply(this, arguments);
+    try{
+      const ex = parsed.slots, s = String(ex.s || "").toLowerCase();
+      if(/\bpay(s|ing)?\b/.test(s) && ((ex.people && ex.people.length) || /\b(him|her|them|across)\b/.test(s))) return jointCard();
+      if(/\bwho\b.*\b(spen[dt]|bought|buy|buys|spends)\b.*\b(most|more|less|least|lot)\b|\bwho spen[dt] what\b/.test(s)) return whoAns();
+      if(ex.people && ex.people.length && /\b(buy|bought|buys|got|get)\b/.test(s)) return maRunSpent(ex, {});
+    }catch(e){}
+    const c = unsure.apply(this, arguments);
+    try{ c.lines = c.lines.map(l => String(l).replace("who pays across", "who spent what")); }catch(e){}
+    return c;
+  };
+  const tryF = maTry;
+  maTry = function(){ const l = tryF.apply(this, arguments); return ax.on ? l.filter(c => !/pay across/i.test(c[0] + " " + c[1])) : l; };
+  const own = maOwnerOf;   // with joint cards the card's owner is just whose name it is in: the phone that tapped is who spent it
+  maOwnerOf = function(p, memo){ return ax.on ? (insPurchaseWho(p) || "") : own.apply(this, arguments); };
+}
+
+// ===== who made it: the cycle's purchases, per person, per budget (the same numbers as Where it went)
+const axNoneName = "Not sure who";
+{ const o = insPeople; insPeople = function(t){ return o.apply(this, arguments).map(x => x.key === INS_NONE ? Object.assign({}, x, { name: axNoneName }) : x); }; }   // one wording everywhere (Where it went said "Not assigned")
+const axNm = k => k === INS_NONE ? axNoneName : (String(capNames()[k] || "").trim() || CAP_DEFAULT_NAMES[k] || "Someone");
+function axSource(p){ return p && (p.source === "applepay" || (typeof p.createdBy === "string" && p.createdBy.startsWith("inbox:"))) ? "Apple Pay" : "Added by hand"; }
+function axChipHtml(k){ return `<span class="axWho insP-${k}"><i class="whDot" aria-hidden="true"></i>${esc(axNm(k))}</span>`; }
+function axUnknown(list){ return list.filter(p => !insPurchaseWho(p) && Number.isFinite(bAmtC(p)) && bAmtC(p) !== 0); }
+
+// ----- Home card
+function axBucketHtml(t, bucket, label, tone, first){
+  const names = [...CAPTURE_WHO, INS_NONE].map(k => { const w = t.who.get(k); return w && w[bucket] !== 0 ? { key: k, name: axNm(k), c: w[bucket] } : null; }).filter(Boolean);
+  const total = t[bucket], pos = names.reduce((s, x) => s + Math.max(0, x.c), 0);
+  const aria = label + ": " + (names.map(x => x.name + " " + signedMoney(x.c / 100)).join(", ") || "nothing yet");
+  const segs = names.filter(x => x.c > 0).map(x => `<i class="insP-${x.key}" style="flex-grow:${x.c}" title="${esc(x.name)}"></i>`).join("");
+  const rows = names.map(x => `<div class="axRow insP-${x.key}${x.c < 0 ? " refund" : ""}"><i class="whDot" aria-hidden="true"></i><span class="axNm">${esc(x.name)}</span><em>${x.c > 0 ? esc(insPct(x.c, pos)) : ""}</em><b>${signedMoney(x.c / 100)}</b></div>`).join("");
+  return `<div class="axB ${tone}"><div class="axBTop"><span class="axBName"><i aria-hidden="true"></i>${esc(label)}</span><b>${signedMoney(total / 100)}</b></div>
+    <div class="axBar${segs ? (first ? " axIn" : "") : " axNil"}" role="img" aria-label="${esc(aria)}">${segs}</div>
+    ${rows ? `<div class="axRows">${rows}</div>` : `<div class="axFoot">Nothing yet this cycle.</div>`}</div>`;
+}
+function axCardHtml(t, unknown, first){
+  const sub = insN(t.buys, "purchase") + (t.refunds ? ", " + insN(t.refunds, "refund") : "") + " this cycle";
+  return `<div class="insHead"><span class="icon" aria-hidden="true">${ico("family")}</span>
+    <div class="insHeadText"><h3>Who spent what</h3><span class="small">${esc(sub)}</span></div><b class="insTotal">${signedMoney(t.cents / 100)}</b></div>
+    ${axBucketHtml(t, "food", "Food", "food", first)}${axBucketHtml(t, "spending", "Spending", "spend", first)}
+    ${unknown.length ? `<button type="button" class="axFix" onclick="axOpenSort()"><span><b>${unknown.length}</b> ${unknown.length === 1 ? "purchase has" : "purchases have"} no name yet. Who was it?</span><svg class="ic" aria-hidden="true"><use href="#i-chev-r"/></svg></button>` : ""}
+    <button type="button" class="ghost axGo" onclick="showScreen('insights')">Where it went<svg class="ic" aria-hidden="true"><use href="#i-chev-r"/></svg></button>`;
+}
+function axPlace(card){
+  try{
+    const hero = document.getElementById("heroCard");
+    if(hero && card.previousElementSibling !== hero && card.parentNode === hero.parentNode) hero.insertAdjacentElement("afterend", card);
+    let row = document.getElementById("axJoinRow");
+    if(!row){ row = document.createElement("div"); row.id = "axJoinRow"; row.className = "axJoinRow"; row.innerHTML = '<button type="button" class="ghost axJoinBtn" onclick="axToggle()"></button>'; }
+    if(row.previousElementSibling !== card) card.insertAdjacentElement("afterend", row);
+    const b = row.firstChild, txt = ax.on ? "One joint account is on. Tap to go back to separate accounts." : "Share one joint account? Tap to switch it on. You can undo it.";
+    if(b.textContent !== txt) b.textContent = txt;
+    b.setAttribute("aria-label", txt);
+  }catch(e){}
+}
+function axRenderHome(){
+  const card = document.getElementById("axWhoCard"), body = document.getElementById("axWhoBody");
+  if(!card || !body) return;
+  try{
+    const want = ax.on || axLsGet(AX_LS_CARD) === "1";
+    const list = want ? insEntries() : [], t = want ? insSums(list) : null;
+    card.classList.toggle("hidden", !(want && t.n));
+    axPlace(card);
+    document.body.classList.toggle("axNoDup", !!(want && t.n));   // the fuller card below replaces the small "This cycle" one (same numbers)
+    if(!(want && t.n)){ body._ax = ""; return; }
+    const html = axCardHtml(t, axUnknown(list), !body._axSeen);
+    if(body._ax !== html){ body._ax = html; body._axSeen = true; body.innerHTML = html; }
+  }catch(e){ card.classList.add("hidden"); document.body.classList.remove("axNoDup"); console.warn("who spent what:", e && e.message); }
+}
+
+// ----- Writing "who": the `by` field only (updateDoc), with Undo. A purchase another phone deleted is never re-created.
+function axSetBy(id, who, quietUndo){
+  const p = (data.purchases || []).find(x => x.id === id);
+  if(!p) return notify("That one was deleted on another phone.");
+  if(!CAPTURE_WHO.includes(who) || ax.busy.has(id)) return;
+  const had = Object.prototype.hasOwnProperty.call(p, "by"), prev = p.by, ref = familyItem("purchases", id);
+  const put = val => {
+    const cur = (data.purchases || []).find(x => x.id === id);
+    if(!cur) return false;
+    if(val === undefined){ delete cur.by; } else cur.by = val;
+    ax.busy.add(id);
+    const payload = { by: val === undefined ? (typeof FSX.deleteField === "function" ? FSX.deleteField() : null) : val };
+    const run = typeof FSX.updateDoc === "function" ? FSX.updateDoc(ref, payload) : setDoc(ref, payload, { merge: true });
+    Promise.resolve(run).then(() => true, e => {
+      if(e && (e.code === "not-found" || /no document|not.?found/i.test(String(e.message || "")))) notify("That one was deleted on another phone.");
+      else notify("Couldn't save that. Nothing was changed.");
+      return false;
+    }).then(() => { ax.busy.delete(id); scheduleRender(); });
+    return true;
+  };
+  ax.pick = "";
+  put(who);
+  render();
+  if(quietUndo) return;
+  const label = String(p.merchant || "Purchase").slice(0, 28);
+  showUndo(label + " is " + captureName(who) + "'s.", () => {
+    const cur = (data.purchases || []).find(x => x.id === id);
+    if(!cur) return setTimeout(() => notify("That one was deleted on another phone."), 60);   // the toast closes itself right after Undo, so the note comes just after
+    if(cur.by !== who) return setTimeout(() => notify("It was changed since, so I left it alone."), 60);
+    put(had ? prev : undefined);
+    render();
+  });
+}
+window.axSetBy = function(id, who){ axSetBy(String(id), String(who)); };
+window.axOpenSort = function(){ showScreen("axwho"); };
+
+// ----- The "Who was it?" screen: every purchase this cycle with nobody named, one tap each
+function axSortHtml(){
+  const list = axUnknown(insEntries()).sort(newestFirst);
+  if(!list.length) return `<div class="card"><div class="small emptyState"><span class="emptyIc">${ico("family")}</span><b>Everyone is named.</b><span>Every purchase this cycle says who made it.</span></div></div>`;
+  const names = capNames();
+  const rows = list.slice(0, 60).map(p => {
+    const sid = esc(p.id), c = bAmtC(p);
+    return `<div class="axSortRow"><div class="axSortTop"><b>${esc(p.merchant || "Unknown Store")}</b><strong>${signedMoney(c / 100)}</strong></div>
+      <div class="axSortMeta">${esc(shortDate(new Date(dateOf(p))))} · ${esc(axSource(p))} · ${esc(p.category || "Other")}</div>
+      <div class="axSortBtns" role="group" aria-label="Who was it?">${CAPTURE_WHO.map(k => `<button type="button" class="insP-${k}" onclick="axSetBy('${sid}','${k}')"><i class="whDot" aria-hidden="true"></i><span>${esc(names[k])}</span></button>`).join("")}</div></div>`;
+  }).join("");
+  return `<div class="card"><p class="axLead">${esc(insN(list.length, "purchase"))} this cycle ${list.length === 1 ? "has" : "have"} no name. Tap who it was. Only the name is saved, and you can undo it.</p>${rows}${list.length > 60 ? `<div class="small axFoot">${esc(list.length - 60 + " more after these.")}</div>` : ""}</div>`;
+}
+function axSortRender(){
+  const body = document.getElementById("axSortBody");
+  if(!body) return;
+  try{ const h = axSortHtml(); if(body._ax !== h){ body._ax = h; body.innerHTML = h; } }
+  catch(e){ body._ax = ""; body.innerHTML = `<div class="card"><div class="small">Sorry, this page could not be worked out. Go back and try again.</div></div>`; console.warn("who was it:", e && e.message); }
+}
+V14_SCREENS.axwho = { title: "Who was it?", render: axSortRender };
+
+// ----- Entries: a person chip on every purchase row, "Not sure who" you can fix with one tap, and a one-tap person filter
+const axRowId = row => { const b = row.querySelector('[onclick^="editPurchase("]'); const m = b && /editPurchase\('([^']+)'\)/.exec(b.getAttribute("onclick") || ""); return m ? m[1] : ""; };
+function axDecorate(){
+  const host = document.getElementById("entriesList");
+  if(!host) return;
+  try{
+    const map = new Map((data.purchases || []).map(p => [p.id, p]));
+    const rows = [...host.querySelectorAll(".itemRow")];
+    const info = rows.map(r => { const id = axRowId(r), p = map.get(id) || null; return { r, id, p, who: p ? insPurchaseWho(p) : null }; });
+    for(const x of info){
+      const body = x.r.querySelector(".itemBody");
+      if(!body || !x.p || body.querySelector(":scope > .axLine")) continue;
+      const k = x.who;
+      const chip = k ? axChipHtml(k)
+        : `<button type="button" class="axWho insP-none" onclick="axAsk('${esc(x.id)}')" aria-label="Not sure who. Tap to say who it was."><i class="whDot" aria-hidden="true"></i>${axNoneName}</button>`;
+      const meta = body.querySelector(".itemMeta"), line = `<div class="axLine">${chip}<span class="axSrc">${axSource(x.p)}</span></div>`;
+      if(meta) meta.insertAdjacentHTML("beforebegin", line); else body.insertAdjacentHTML("beforeend", line);
+    }
+    // the little "Who was it?" row under the purchase being fixed
+    host.querySelectorAll(".axPick").forEach(n => n.remove());
+    const pk = info.find(x => x.id && x.id === ax.pick && x.p && !x.who);
+    if(pk){
+      const names = capNames(), body = pk.r.querySelector(".itemBody");
+      if(body) body.insertAdjacentHTML("beforeend", `<div class="axPick" role="group" aria-label="Who was it?"><div class="axPickHead"><span>Who was it?</span><button type="button" class="axCancel" onclick="axAsk('')">Cancel</button></div><div class="axPickBtns">${CAPTURE_WHO.map(k => `<button type="button" class="insP-${k}" onclick="axSetBy('${esc(pk.id)}','${k}')"><i class="whDot" aria-hidden="true"></i><span>${esc(names[k])}</span></button>`).join("")}</div></div>`);
+    }
+    axFilterRows(info);
+  }catch(e){ console.warn("who chips:", e && e.message); }
+}
+window.axAsk = function(id){ ax.pick = ax.pick === id ? "" : String(id || ""); axDecorate(); const f = ax.pick && document.querySelector("#entriesList .axPick button"); if(f) try{ f.focus({ preventScroll: true }); }catch(e){} };
+window.axFilter = function(k){
+  if(k !== "all" && k !== INS_NONE && !CAPTURE_WHO.includes(k)) return;
+  ax.f = k; ax.pick = "";
+  axDecorate();
+};
+function axFilterRows(info){
+  const host = document.getElementById("entriesList"), card = host && host.closest(".card");
+  if(!host || !card) return;
+  let bar = document.getElementById("axEntFilter");
+  if(!bar){ bar = document.createElement("div"); bar.id = "axEntFilter"; bar.className = "hidden"; (document.getElementById("exFind") || card).insertAdjacentElement("beforebegin", bar); }
+  const counts = { all: info.length, none: 0 };
+  for(const k of CAPTURE_WHO) counts[k] = 0;
+  for(const x of info){ if(x.who) counts[x.who]++; else counts.none++; }
+  if(ax.f !== "all" && !(counts[ax.f] > 0) ) ax.f = "all";
+  const keep = x => ax.f === "all" || (ax.f === INS_NONE ? !x.who : x.who === ax.f);
+  info.forEach(x => (x.r.closest(".ds-swipe") || x.r).classList.toggle("axHide", !keep(x)));   // the swipe wrapper (stream "ex") goes with its row
+  host.querySelectorAll(".dayGroup").forEach(g => g.classList.toggle("axHide", !g.querySelector(".itemRow") || ![...g.querySelectorAll(".itemRow")].some(r => !(r.closest(".ds-swipe") || r).classList.contains("axHide"))));
+  host.classList.toggle("axFiltered", ax.f !== "all");
+  const names = capNames(), show = info.length > 0 && (CAPTURE_WHO.filter(k => counts[k] > 0).length + (counts.none ? 1 : 0)) > 1 || (info.length > 0 && ax.f !== "all");
+  bar.classList.toggle("hidden", !show);
+  if(!show){ bar._ax = ""; return; }
+  const btn = (k, name, n) => `<button type="button" class="insP-${k === "all" ? "none whAll" : k}" aria-pressed="${ax.f === k}" onclick="axFilter('${k}')">${k === "all" ? "" : '<i class="whDot" aria-hidden="true"></i>'}<span>${esc(name)}</span><span class="axN">${n}</span></button>`;
+  const vis = info.filter(keep), sumC = vis.filter(x => x.p && !x.p.excluded).reduce((s, x) => { const c = bAmtC(x.p); return s + (Number.isFinite(c) ? c : 0); }, 0);
+  const who = ax.f === INS_NONE ? axNoneName : ax.f === "all" ? "" : captureName(ax.f);
+  const sum = ax.f === "all" ? "" : vis.length ? `<div class="axFSum" role="status"><b>${esc(who)}</b>: ${vis.length === 1 ? "1 entry" : vis.length + " entries"}, <b>${signedMoney(sumC / 100)}</b> counted here.</div>` : `<div class="axFSum" role="status">Nothing from ${esc(who)} in these entries.</div>`;
+  const html = `<div class="whFilter" role="group" aria-label="Show entries from">${btn("all", "All", counts.all)}${CAPTURE_WHO.map(k => btn(k, names[k], counts[k])).join("")}${counts.none ? btn(INS_NONE, axNoneName, counts.none) : ""}</div>${sum}`;
+  if(bar._ax !== html){
+    const a = document.activeElement, key = a && bar.contains(a) ? (a.getAttribute("onclick") || "") : "";
+    bar._ax = html; bar.innerHTML = html;
+    if(key){ const t = [...bar.querySelectorAll("button")].find(b => b.getAttribute("onclick") === key); if(t) try{ t.focus({ preventScroll: true }); }catch(e){} }
+  }
+}
+function axInitEntries(){
+  const host = document.getElementById("entriesList");
+  if(!host || ax.obs) return;
+  ax.obs = new MutationObserver(() => axDecorate());
+  ax.obs.observe(host, { childList: true });
+}
+
+// ----- the hook the app calls on every redraw
+function axSync(){
+  try{
+    axApply(); axStart(); axInitEntries(); axMountUi();
+    if(currentScreen !== "entries"){ ax.seen = false; ax.pick = ""; } else if(!ax.seen){ ax.seen = true; ax.f = "all"; }
+    if(currentScreen !== "axwho"){ const b = document.getElementById("axSortBody"); if(b && b._ax){ b._ax = ""; b.innerHTML = ""; } }
+    axGuardScreens();
+  }catch(e){ console.warn("ax:", e && e.message); }
+}
+V14_ALWAYS.push(axSync);
+V14_HOME_RENDERERS.push(axRenderHome);
+
+/* ---------- v14.17 stream b (bx): wow layer. Looks and feel only: no money is read or changed here, except the read-only "Spent today" chip. ---------- */
+(function bxInit(){
+  const g = id => document.getElementById(id);
+  const lsGet = k => { try{ return localStorage.getItem(k); }catch(e){ return null; } };
+  const lsSet = (k, v) => { try{ localStorage.setItem(k, v); }catch(e){} };
+  const calm = () => { try{ return matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){ return false; } };
+  const mainOn = () => { const m = g("mainApp"); return !!m && !m.classList.contains("hidden"); };
+  const sheetOpen = () => [...document.querySelectorAll(".sheet, #qaSheet, #cdSheet, #budgetSheet")].some(e => !e.classList.contains("hidden") && e.getClientRects().length > 0 && getComputedStyle(e).visibility !== "hidden");
+
+  /* ===== 1. Quick tour (four cards, once per version, skippable; also from App Status) ===== */
+  const ART = [
+    '<svg class="bxArt" viewBox="0 0 240 120" aria-hidden="true"><rect class="pn" x="20" y="14" width="200" height="40" rx="20"/><circle class="a" cx="42" cy="34" r="8"/><path class="ln" d="M64 34h74M64 34"/><rect class="b" x="150" y="26" width="56" height="16" rx="8"/><rect class="pn" x="52" y="66" width="168" height="38" rx="14"/><path class="ln" d="M68 80h96M68 92h60"/><circle class="c" cx="196" cy="86" r="7"/></svg>',
+    '<svg class="bxArt" viewBox="0 0 240 120" aria-hidden="true"><path class="tr" d="M50 100a70 70 0 0 1 140 0"/><path class="gl" d="M50 100a70 70 0 0 1 112-56"/><circle class="c" cx="166" cy="41" r="6"/><text x="120" y="92" text-anchor="middle" style="fill:currentColor;font-size:22px">$68</text><path class="ln" d="M104 106h32"/></svg>',
+    '<svg class="bxArt" viewBox="0 0 240 120" aria-hidden="true"><rect class="pn" x="14" y="12" width="212" height="28" rx="12"/><circle class="a" cx="34" cy="26" r="9"/><text x="34" y="30.5" text-anchor="middle" style="font-size:11px">J</text><path class="ln" d="M54 26h92M190 26h20"/><rect class="pn" x="14" y="46" width="212" height="28" rx="12"/><circle class="b" cx="34" cy="60" r="9"/><text x="34" y="64.5" text-anchor="middle" style="font-size:11px">A</text><path class="ln" d="M54 60h72M190 60h20"/><rect class="pn" x="14" y="80" width="212" height="28" rx="12"/><circle class="d" cx="34" cy="94" r="9"/><text x="34" y="98.5" text-anchor="middle" style="font-size:11px">A</text><path class="ln" d="M54 94h104M190 94h20"/></svg>',
+    '<svg class="bxArt" viewBox="0 0 240 120" aria-hidden="true"><circle class="a" cx="46" cy="30" r="14"/><circle class="b" cx="46" cy="90" r="14"/><path class="ln" d="M62 32c34 0 38 24 60 28M62 88c34 0 38-24 60-28"/><rect class="pn" x="124" y="36" width="92" height="48" rx="14"/><path class="ln" d="M138 52h34M138 66h56"/><circle class="c" cx="198" cy="52" r="6"/></svg>'
+  ];
+  const STEPS = [
+    ["Ask Hugo", "Just ask", "Type a question into the Ask bar, like \"can we afford $80 shoes?\" Hugo checks your plan and answers in plain words. You can add a purchase the same way."],
+    ["Your gauge", "See what's left", "The big gauge shows what you can still spend today. Green means you're on track. It moves as soon as anyone adds a purchase."],
+    ["Who made it", "Know who spent what", "Every purchase shows who tapped their phone or who added it by hand. No guessing, no blame, just a clear picture."],
+    ["Joint account", "One account, no paying across", "With a joint account, both pays land in the same place, so nobody has to pay across. You can switch it on in App Status. Nothing changes until you do."]
+  ];
+  let tourI = 0, tourBack = null;
+  function tourBuild(){
+    let el = g("bxTour"); if(el) return el;
+    el = document.createElement("div"); el.id = "bxTour"; el.className = "hidden"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Quick tour");
+    el.innerHTML = '<div class="bxCard">' + STEPS.map((s, i) => '<div class="bxStep" data-i="' + i + '">' + ART[i] + '<div class="bxEye">' + s[0] + '</div><h2>' + s[1] + '</h2><p>' + s[2] + '</p></div>').join("") +
+      '<div class="bxDots" aria-hidden="true">' + STEPS.map(() => "<i></i>").join("") + '</div>' +
+      '<div class="bxRow"><button type="button" class="ghost bxSkip" id="bxSkip">Skip</button><button type="button" id="bxNext">Next</button></div></div>';
+    document.body.appendChild(el);
+    g("bxSkip").addEventListener("click", () => window.bxTourClose());
+    g("bxNext").addEventListener("click", () => { if(tourI >= STEPS.length - 1) window.bxTourClose(); else tourShow(tourI + 1); });
+    el.addEventListener("click", e => { if(e.target === el) window.bxTourClose(); });
+    el.addEventListener("keydown", e => {
+      if(e.key === "Escape"){ e.preventDefault(); window.bxTourClose(); }
+      else if(e.key === "ArrowRight" && tourI < STEPS.length - 1) tourShow(tourI + 1);
+      else if(e.key === "ArrowLeft" && tourI > 0) tourShow(tourI - 1);
+      else if(e.key === "Tab"){ const b = [...el.querySelectorAll("button")]; const f = b[0], l = b[b.length - 1];
+        if(e.shiftKey && document.activeElement === f){ e.preventDefault(); l.focus(); } else if(!e.shiftKey && document.activeElement === l){ e.preventDefault(); f.focus(); } }
+    });
+    // swipe sideways between cards (a nicety; the buttons do the same)
+    let x0 = null;
+    el.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
+    el.addEventListener("touchend", e => { if(x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if(dx < -50 && tourI < STEPS.length - 1) tourShow(tourI + 1); else if(dx > 50 && tourI > 0) tourShow(tourI - 1); }, { passive: true });
+    return el;
+  }
+  function tourShow(i){
+    tourI = Math.max(0, Math.min(STEPS.length - 1, i));
+    const el = tourBuild();
+    try{ const j = typeof window.axJointOn === "function" && window.axJointOn(), st = el.querySelector('.bxStep[data-i="3"]');
+      if(st){ st.querySelector("h2").textContent = j ? "One account, nothing to pay across" : STEPS[3][1];
+        st.querySelector("p").textContent = j ? "You share one joint account, so both pays land in the same place and nobody pays across. You can switch back any time in App Status. Nothing was deleted." : STEPS[3][2]; } }catch(e){}
+    el.querySelectorAll(".bxStep").forEach((s, k) => s.classList.toggle("on", k === tourI));
+    el.querySelectorAll(".bxDots i").forEach((d, k) => d.classList.toggle("on", k === tourI));
+    g("bxNext").textContent = tourI === STEPS.length - 1 ? "Got it" : "Next";
+    g("bxSkip").classList.toggle("hidden", tourI === STEPS.length - 1);
+  }
+  window.bxTourOpen = function(){
+    const el = tourBuild();
+    tourBack = document.activeElement;
+    lsSet("xbTour", APP_VERSION);
+    tourShow(0); el.classList.remove("hidden");
+    try{ g("bxNext").focus({ preventScroll: true }); }catch(e){}
+  };
+  window.bxTourClose = function(){
+    const el = g("bxTour"); if(!el || el.classList.contains("hidden")) return;
+    el.classList.add("hidden");
+    try{ if(tourBack && tourBack.focus && document.contains(tourBack)) tourBack.focus({ preventScroll: true }); }catch(e){}
+  };
+  let tourTimer = null, tourTried = false;
+  function tourAuto(){
+    if(tourTried || tourTimer) return;
+    if(lsGet("xbTour") === APP_VERSION) { tourTried = true; return; }
+    if(navigator.webdriver && lsGet("xbTourForce") !== "1") return;   // automated test phones are not shown it unless a test asks
+    if(!mainOn() || currentScreen !== "home") return;
+    tourTimer = setTimeout(() => {
+      tourTimer = null;
+      if(!mainOn() || currentScreen !== "home" || sheetOpen() || document.hidden) return;   // try again on the next redraw
+      tourTried = true; window.bxTourOpen();
+    }, 1400);
+  }
+  // "Take the quick tour" lives in App Status (the menu at the bottom of Home).
+  function tourLink(){
+    if(g("bxTourLink")) return;
+    const v = g("appVersion"); if(!v || !v.parentNode) return;
+    const b = document.createElement("button"); b.type = "button"; b.id = "bxTourLink"; b.className = "ghost"; b.style.marginTop = "10px";
+    b.textContent = "Take the quick tour"; b.addEventListener("click", () => window.bxTourOpen());
+    v.parentNode.parentNode.insertBefore(b, v.parentNode);
+  }
+
+  /* ===== 2. Saved: a soft check and glow. Watches the toast, so it never touches the saving code ===== */
+  function checkPop(){
+    if(calm() || !mainOn()) return;
+    let c = g("bxCheck");
+    if(!c){ c = document.createElement("div"); c.id = "bxCheck"; c.className = "bxCheck"; c.setAttribute("aria-hidden", "true"); c.innerHTML = '<svg viewBox="0 0 24 24"><path d="M5.5 12.6l4.2 4.2 8.8-9.3"/></svg>'; document.body.appendChild(c); }
+    c.classList.remove("go"); void c.offsetWidth; c.classList.add("go");
+    const hc = g("heroCard"); if(hc && currentScreen === "home"){ hc.classList.add("bxGlowPulse"); hc.classList.remove("go"); void hc.offsetWidth; hc.classList.add("go"); }
+    setTimeout(() => { c.classList.remove("go"); if(hc) hc.classList.remove("go"); }, 1100);
+  }
+  const tt = g("toastText");
+  if(tt && window.MutationObserver) new MutationObserver(() => { if(/^(Saved|Updated|Added) /.test(tt.textContent || "")) checkPop(); }).observe(tt, { childList: true, characterData: true, subtree: true });
+
+  /* ===== 3. New pay cycle: a glow burst and a warm line, once per cycle ===== */
+  const LINES = ["Payday. A fresh start for the whole family.", "New cycle, clean slate. You've got this.", "Pay's in. Take a breath, then plan the fun bits.", "Fresh cycle. Last one is safely tucked in the recap."];
+  function payBuild(){
+    let el = g("bxPay"); if(el) return el;
+    el = document.createElement("div"); el.id = "bxPay"; el.className = "hidden"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "New pay cycle");
+    el.innerHTML = '<div class="bxGlow" aria-hidden="true"></div><div class="bxCard"><div class="bxSpark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5l1.9 5 5.1 1.9-5.1 1.9L12 17.3l-1.9-5-5.1-1.9 5.1-1.9z"/><path d="M18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg></div><div class="bxEye">New pay cycle</div><h2 id="bxPayLine"></h2><p>Your last cycle is saved in the recap whenever you want a look.</p><div class="bxBtns"><button type="button" id="bxPayGo">Let\'s go</button><button type="button" class="ghost" id="bxPayRecap">See last cycle\'s recap</button></div></div>';
+    document.body.appendChild(el);
+    g("bxPayGo").addEventListener("click", () => bxPayClose());
+    g("bxPayRecap").addEventListener("click", () => { bxPayClose(); try{ showScreen("recap"); }catch(e){} });
+    el.addEventListener("keydown", e => { if(e.key === "Escape"){ e.preventDefault(); bxPayClose(); } });
+    return el;
+  }
+  let payBack = null;
+  function bxPayOpen(){
+    const el = payBuild(); payBack = document.activeElement;
+    g("bxPayLine").textContent = LINES[Math.floor(Date.now() / 864e5) % LINES.length];
+    el.classList.remove("hidden"); try{ g("bxPayGo").focus({ preventScroll: true }); }catch(e){}
+  }
+  function bxPayClose(){ const el = g("bxPay"); if(!el) return; el.classList.add("hidden"); try{ if(payBack && payBack.focus && document.contains(payBack)) payBack.focus({ preventScroll: true }); }catch(e){} }
+  window.bxPayOpen = bxPayOpen; window.bxPayClose = bxPayClose;
+  function cycleWatch(){
+    let key; try{ key = String(currentCycleStart().getTime()); }catch(e){ return; }
+    if(!mainOn() || !g("heroCard") || !data || !(data.incomeItems || []).length && !(data.purchases || []).length) return;   // wait until the family's data has arrived
+    const prev = lsGet("xbCyc");
+    if(prev === key) return;
+    if(!prev || !(Number(key) > Number(prev))){ lsSet("xbCyc", key); return; }
+    if(currentScreen !== "home" || sheetOpen() || (g("bxTour") && !g("bxTour").classList.contains("hidden"))) return;   // celebrate when Home is showing
+    lsSet("xbCyc", key); bxPayOpen();
+  }
+
+  /* ===== 4. Header chip: Spent today (read only; collapses as you scroll) ===== */
+  function todayChip(){
+    let c = g("bxToday");
+    if(!c){ const bar = document.querySelector(".appBar"); if(!bar) return; c = document.createElement("span"); c.id = "bxToday"; c.setAttribute("role", "status"); bar.insertBefore(c, g("netBadge") || null); }
+    let cents = 0, n = 0;
+    try{
+      const t = localDateValue(new Date());
+      const rows = (data.purchases || []).filter(p => !p.excluded && cleanPurchaseBucket(p) && localDateValue(new Date(dateOf(p))) === t);
+      cents = bSumC(rows); n = rows.length;
+    }catch(e){ c.classList.remove("on"); return; }
+    const html = n ? '<i></i>Today <b>' + esc(money(cents / 100)) + '</b>' : '<i></i>Nothing spent today';
+    if(c._h !== html){ c._h = html; c.innerHTML = html; }
+    c.setAttribute("aria-label", n ? "Spent today " + money(cents / 100) : "Nothing spent today");
+    c.classList.add("on");
+  }
+  let scrollTick = false;
+  window.addEventListener("scroll", () => { if(scrollTick) return; scrollTick = true; requestAnimationFrame(() => { scrollTick = false; document.body.classList.toggle("bxScrolled", window.scrollY > 36); }); }, { passive: true });
+
+  /* ===== 5. Numbers settle with a soft tick when they change ===== */
+  const TICK = ["heroLeft", "homeFoodLeft", "homeSpendLeft", "homeFuelLeft"];
+  const lastTxt = {};
+  if(window.MutationObserver){
+    const mo = new MutationObserver(list => {
+      if(calm()) return;
+      const seen = new Set();
+      list.forEach(m => { const el = (m.target.nodeType === 3 ? m.target.parentNode : m.target); const host = el && el.closest ? el.closest("#" + TICK.join(",#")) : null; if(host) seen.add(host); });
+      seen.forEach(el => {
+        const now = (el.textContent || "").trim(), was = lastTxt[el.id]; lastTxt[el.id] = now;
+        if(was === undefined || was === now || /^\$?0(\.00)?$/.test(was) || !/\d/.test(now)) return;
+        el.classList.remove("bxTick"); void el.offsetWidth; el.classList.add("bxTick");
+        setTimeout(() => el.classList.remove("bxTick"), 700);
+      });
+    });
+    TICK.forEach(id => { const el = g(id); if(el){ lastTxt[id] = (el.textContent || "").trim(); mo.observe(el, { childList: true, characterData: true, subtree: true }); } });
+  }
+
+  /* ===== 6. Shimmer while the first cloud copy loads ===== */
+  const ss = g("syncStatus");
+  function loadingSync(){
+    const on = !!ss && /^Connecting/.test(ss.textContent || "") && mainOn();
+    document.body.classList.toggle("bxLoading", on);
+  }
+  if(ss && window.MutationObserver){ new MutationObserver(loadingSync).observe(ss, { childList: true, characterData: true, subtree: true }); setTimeout(() => document.body.classList.remove("bxLoading"), 9000); }
+
+  /* ===== 7. Pull down on Home to check Apple Pay again ===== */
+  (function pull(){
+    let y0 = null, dy = 0, busy = false, armed = false;
+    function ptr(){ let p = g("bxPtr"); if(!p){ p = document.createElement("div"); p.id = "bxPtr"; p.setAttribute("role", "status"); p.setAttribute("aria-live", "polite"); p.innerHTML = '<span class="bxSpin" aria-hidden="true"></span><span id="bxPtrT"></span>'; document.body.appendChild(p); } return p; }
+    function say(t, spin){ const p = ptr(); g("bxPtrT").textContent = t; const s = p.querySelector(".bxSpin"); s.classList.toggle("go", !!spin); s.style.display = spin ? "" : "none"; }
+    document.addEventListener("touchstart", e => {
+      y0 = null; armed = false;
+      if(busy || currentScreen !== "home" || !mainOn() || window.scrollY > 0 || sheetOpen() || e.touches.length !== 1) return;
+      if(e.target.closest && e.target.closest("input,textarea,select,#bxTour,#bxPay,.whFilter,.mcChips")) return;
+      y0 = e.touches[0].clientY; dy = 0;
+    }, { passive: true });
+    document.addEventListener("touchmove", e => {
+      if(y0 === null || busy) return;
+      dy = e.touches[0].clientY - y0;
+      if(dy < 12 || window.scrollY > 0){ if(dy < 0){ y0 = null; const p = g("bxPtr"); if(p) p.classList.remove("on"); } return; }
+      const p = ptr(); const pull = Math.min(dy * 0.5, 64);
+      armed = dy >= 90;
+      say(armed ? "Let go to check Apple Pay" : "Pull to check Apple Pay", false);
+      p.classList.remove("snap"); p.style.setProperty("--bxpy", pull + "px"); p.classList.add("on");
+    }, { passive: true });
+    function release(){
+      const p = g("bxPtr"); if(y0 === null || !p){ y0 = null; return; }
+      const go = armed; y0 = null; armed = false;
+      p.classList.add("snap");
+      if(!go){ p.classList.remove("on"); return; }
+      busy = true; say("Checking Apple Pay...", true); p.style.setProperty("--bxpy", "40px");
+      const t0 = Date.now();
+      Promise.resolve().then(() => window.checkInboxNow()).catch(() => {}).then(() => {
+        const wait = Math.max(0, 800 - (Date.now() - t0));
+        setTimeout(() => { say("All checked", false); setTimeout(() => { p.classList.remove("on"); busy = false; }, 900); }, wait);
+      });
+    }
+    document.addEventListener("touchend", release, { passive: true });
+    document.addEventListener("touchcancel", () => { y0 = null; const p = g("bxPtr"); if(p) p.classList.remove("on"); }, { passive: true });
+  })();
+
+  /* ===== 8. Screens slide in the direction you are travelling ===== */
+  (function dir(){
+    const s0 = window.showScreen, b0 = window.goBack;
+    if(typeof s0 === "function") window.showScreen = function(id){ document.body.dataset.bxDir = id === "home" ? "back" : "fwd"; return s0.apply(this, arguments); };
+    if(typeof b0 === "function") window.goBack = function(){ document.body.dataset.bxDir = "back"; return b0.apply(this, arguments); };
+    window.addEventListener("popstate", () => { document.body.dataset.bxDir = "back"; }, true);
+  })();
+
+  /* ===== 9. Friendly pictures for empty lists that have none ===== */
+  const SCENES = {
+    activity: '<path class="fl" d="M20 70h80v10H20z"/><rect class="ln" x="22" y="18" width="60" height="40" rx="12"/><path class="ln" d="M34 58l-6 12 16-10"/><circle class="dt" cx="40" cy="38" r="3"/><circle class="dt" cx="52" cy="38" r="3"/><circle class="dt" cx="64" cy="38" r="3"/><circle class="ln" cx="88" cy="26" r="12"/><path class="ln" d="M88 19v7l5 3"/>',
+    cards: '<rect class="fl" x="16" y="26" width="84" height="52" rx="12"/><rect class="ln" x="16" y="26" width="84" height="52" rx="12"/><path class="ln" d="M16 42h84M28 62h22"/><path class="ln" d="M108 38a16 16 0 0 1 0 28M116 30a26 26 0 0 1 0 44"/>',
+    savings: '<ellipse class="fl" cx="58" cy="52" rx="38" ry="28"/><ellipse class="ln" cx="58" cy="52" rx="38" ry="28"/><circle class="dt" cx="80" cy="46" r="3"/><path class="ln" d="M44 24v-6M72 24v-6M40 76v10M76 76v10M44 36h28"/><circle class="ln" cx="106" cy="30" r="9"/><path class="ln" d="M106 26v8"/>',
+    usuals: '<rect class="fl" x="18" y="22" width="40" height="30" rx="15"/><rect class="ln" x="18" y="22" width="40" height="30" rx="15"/><rect class="ln" x="64" y="38" width="40" height="30" rx="15"/><rect class="ln" x="30" y="62" width="40" height="30" rx="15"/><path class="ln" d="M84 53v0M50 77v0M38 37v0"/>',
+    generic: '<circle class="fl" cx="60" cy="50" r="30"/><circle class="ln" cx="60" cy="50" r="30"/><path class="ln" d="M48 50l9 9 17-18"/>'
+  };
+  function sceneFor(el){
+    const sec = el.closest("section"); const id = sec ? sec.id : "";
+    if(/^(activity|aplog)$/.test(id)) return "activity";
+    if(id === "cards" || id === "paysetup" || id === "capture") return "cards";
+    if(id === "savings" || id === "debit" || id === "future" || id === "south") return "savings";
+    if(el.closest(".mcUsuals,#mcUsuals")) return "usuals";
+    return "generic";
+  }
+  function tidyEmpty(){
+    document.querySelectorAll(".emptyState").forEach(el => {
+      if(el.dataset.bxArt || el.querySelector(".ds-empty__art,.bxEmptyArt")) return;
+      el.dataset.bxArt = "1";
+      const k = sceneFor(el);
+      el.insertAdjacentHTML("afterbegin", '<svg class="bxEmptyArt" viewBox="0 0 120 100" aria-hidden="true">' + SCENES[k] + '</svg>');
+    });
+  }
+
+  /* ===== hooks ===== */
+  V14_ALWAYS.push(() => {
+    try{ tourLink(); tourAuto(); }catch(e){ console.warn("tour:", e && e.message); }
+    try{ todayChip(); }catch(e){ console.warn("today chip:", e && e.message); }
+    try{ cycleWatch(); }catch(e){ console.warn("new cycle:", e && e.message); }
+    requestAnimationFrame(() => { try{ tidyEmpty(); }catch(e){} });
+    try{ loadingSync(); }catch(e){}
+  });
+  window.bx = { checkPop, tourSteps: STEPS.length };
+})();
+
+// ================= Stream C (cx): updates, resilience, accessibility, speed =================
+(function(){
+  const CX_SVG = {
+    refresh: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 10-2.3 5.7"/><path d="M20 4v7h-7"/></svg>',
+    shield: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7 2.6v5.4c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6.1z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg>',
+    warn: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 15.5H3z"/><path d="M12 10v4.2M12 17.2v.1"/></svg>',
+    wifi: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5a12 12 0 0116 0M7 13a7.5 7.5 0 0110 0M10 16.5a3 3 0 014 0"/><path d="M12 20v.1"/></svg>'
+  };
+  const el = id => document.getElementById(id);
+  const lsGet = k => { try{ return localStorage.getItem(k); }catch(e){ return null; } };
+  const lsSet = (k, v) => { try{ localStorage.setItem(k, v); }catch(e){} };
+  const lsDel = k => { try{ localStorage.removeItem(k); }catch(e){} };
+  const idle = (fn, ms) => { try{ if(window.requestIdleCallback) return requestIdleCallback(fn, { timeout: ms || 2000 }); }catch(e){} return setTimeout(fn, 60); };
+  const T_BOOT = Date.now();
+  const cx = window.cxState = { errors: [], renders: [], longTasks: [], lastData: 0, lastSynced: 0, update: { state: "idle", remote: "", checkedAt: 0, error: "" } };
+
+  // ---------------------------------------------------------------- 1. Errors: a calm net under everything
+  const ERR_KEY = "xcErrLog";
+  try{ const old = JSON.parse(lsGet(ERR_KEY) || "[]"); if(Array.isArray(old)) cx.errors = old.filter(e => e && e.m).slice(-20); }catch(e){}
+  const NETWORKY = /failed to fetch|load failed|networkerror|network request failed|offline|unavailable|timeout|aborted|cancelled|permission-denied|resource-exhausted/i;
+  const IGNORED = /ResizeObserver loop|^Script error\.?$|Non-Error promise rejection/i;
+  let errShownAt = 0, errShownCount = 0;
+  function cxLogError(kind, msg, where){
+    try{
+      msg = String(msg || "Unknown error").replace(/\s+/g, " ").slice(0, 240);
+      if(IGNORED.test(msg)) return false;
+      cx.errors.push({ t: Date.now(), k: kind, m: msg, w: String(where || "").slice(0, 80), v: APP_VERSION });
+      cx.errors = cx.errors.slice(-20);
+      lsSet(ERR_KEY, JSON.stringify(cx.errors));
+      if(!NETWORKY.test(msg)) cxShowError();
+      return true;
+    }catch(e){ return false; }
+  }
+  window.cxLogError = cxLogError;
+  window.addEventListener("error", e => {
+    if(e && e.target && e.target !== window && (e.target.src || e.target.href)) return;   // a missing picture is not an app error
+    cxLogError("error", e && (e.message || (e.error && e.error.message)), e && e.filename ? (String(e.filename).split("/").pop() + ":" + e.lineno) : "");
+  });
+  window.addEventListener("unhandledrejection", e => {
+    const r = e && e.reason;
+    cxLogError("promise", (r && (r.message || r.code)) || String(r), r && r.stack ? String(r.stack).split("\n")[1] : "");
+  });
+  function cxShowError(){
+    const now = Date.now();
+    if(now - errShownAt < 30000 || errShownCount >= 3) return;
+    errShownAt = now; errShownCount++;
+    const n = el("cxErr"); if(!n) return;
+    n.classList.remove("hidden");
+    clearTimeout(cxShowError.t); cxShowError.t = setTimeout(() => n.classList.add("hidden"), 14000);
+  }
+  window.cxErrReload = function(){ location.reload(); };
+  window.cxErrHide = function(){ const n = el("cxErr"); if(n) n.classList.add("hidden"); };
+
+  // ---------------------------------------------------------------- 2. Updates
+  const verParts = v => { const m = /v?(\d+)\.(\d+)(?:\.(\d+))?/.exec(String(v || "")); return m ? [+m[1], +m[2], +(m[3] || 0)] : null; };
+  function verNewer(a, b){   // is a newer than b
+    const x = verParts(a), y = verParts(b); if(!x || !y) return false;
+    for(let i = 0; i < 3; i++){ if(x[i] !== y[i]) return x[i] > y[i]; }
+    return false;
+  }
+  async function fetchRemoteVersion(){
+    const ctl = ("AbortController" in window) ? new AbortController() : null;
+    const timer = setTimeout(() => { try{ ctl && ctl.abort(); }catch(e){} }, 12000);
+    try{
+      const r = await fetch(location.pathname, { cache: "no-store", credentials: "same-origin", signal: ctl ? ctl.signal : undefined });
+      if(!r.ok) throw new Error("HTTP " + r.status);
+      // The version sits partway down the page, so stop reading as soon as we have seen it.
+      let seen = "", found = "";
+      if(r.body && r.body.getReader){
+        const rd = r.body.getReader(), dec = new TextDecoder();
+        for(;;){
+          const c = await rd.read(); if(c.done) break;
+          seen += dec.decode(c.value, { stream: true });
+          const m = /const APP_VERSION = "([^"]+)"/.exec(seen);
+          if(m){ found = m[1]; try{ rd.cancel(); }catch(e){} break; }
+          if(seen.length > 400000) seen = seen.slice(-1000);
+        }
+      }else{ const m = /const APP_VERSION = "([^"]+)"/.exec(await r.text()); found = m ? m[1] : ""; }
+      if(!found) throw new Error("no version in page");
+      return found;
+    }finally{ clearTimeout(timer); }
+  }
+  function updUi(){
+    const u = cx.update, ready = u.state === "ready";
+    const big = el("cxVerBig"), stat = el("cxVerStat"), msg = el("cxVerMsg"), btn = el("cxCheckBtn");
+    if(big) big.textContent = APP_VERSION;
+    if(stat){
+      stat.className = "cxVerStat" + (ready ? " isNew" : u.state === "offline" ? " isOff" : "");
+      stat.textContent = ready ? "Update ready" : u.state === "offline" ? "Can't check" : u.state === "checking" ? "Checking" : u.state === "latest" ? "Up to date" : "Installed";
+    }
+    if(msg) msg.textContent = ready ? "Version " + u.remote + " is ready. Tap Update now. Your data is safe."
+      : u.state === "latest" ? "You have the newest version. Checked just now."
+      : u.state === "checking" ? "Checking for a newer version…"
+      : u.state === "offline" ? "Couldn't check just now. Try again when you have signal."
+      : "The app checks for updates each time you open it.";
+    if(btn){
+      btn.disabled = u.state === "checking";
+      btn.setAttribute("aria-busy", u.state === "checking" ? "true" : "false");
+      btn.innerHTML = (u.state === "checking" ? '<svg class="ic cxSpin" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 11a8 8 0 10-2.3 5.7"/><path d="M20 4v7h-7"/></svg>' : CX_SVG.refresh.replace("<svg", '<svg class="ic" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"'))
+        + (ready ? "Update now" : u.state === "checking" ? "Checking…" : "Check for updates");
+    }
+    const b = el("cxUpd");
+    if(b){
+      const show = ready && !u.dismissed;
+      b.classList.toggle("hidden", !show);
+      const sub = el("cxUpdSub"); if(sub) sub.textContent = "Tap to update. Your data is safe.";
+      b.setAttribute("aria-label", "A new version, " + u.remote + ", is ready. Tap Update. Your data is safe.");
+    }
+  }
+  // Check once per open (and again when the app comes back after a few hours). manual=true shows every answer.
+  window.cxCheckUpdates = async function(manual){
+    const u = cx.update;
+    if(u.state === "ready" && manual){ return cxApplyUpdate(); }
+    if(u.state === "checking") return;
+    u.state = "checking"; updUi();
+    try{
+      if(navigator.onLine === false) throw new Error("offline");
+      try{ const reg = await navigator.serviceWorker.getRegistration(); if(reg){ cx.reg = reg; reg.update().catch(() => {}); if(reg.waiting) u.waiting = true; } }catch(e){}
+      const remote = await fetchRemoteVersion();
+      u.remote = remote; u.checkedAt = Date.now(); u.error = "";
+      u.state = verNewer(remote, APP_VERSION) ? "ready" : "latest";
+      if(u.state === "ready"){ lsSet("xcUpdSeen", remote); if(manual) u.dismissed = false; }
+    }catch(e){
+      u.state = "offline"; u.error = String(e && e.message || e).slice(0, 120);
+      if(!manual) u.state = "idle";
+    }
+    updUi();
+    if(manual && cx.update.state === "latest") notify("You're up to date. " + APP_VERSION);
+    return cx.update.state;
+  };
+  // Tap to update: make the new copy the one this phone keeps, then reload. Pending saves live on the phone and are not lost.
+  window.cxApplyUpdate = async function(){
+    const u = cx.update;
+    const btn = el("cxUpdGo"); if(btn){ btn.disabled = true; btn.textContent = "Updating…"; }
+    lsSet("xcUpdWant", u.remote || "");
+    try{ const reg = cx.reg || await navigator.serviceWorker.getRegistration(); if(reg && reg.waiting) reg.waiting.postMessage({ type: "SKIP_WAITING" }); }catch(e){}
+    setTimeout(() => { try{ location.reload(); }catch(e){} }, 250);
+  };
+  window.cxUpdLater = function(){ cx.update.dismissed = true; updUi(); };
+  function updAfterBoot(){
+    const want = lsGet("xcUpdWant");
+    if(want){
+      lsDel("xcUpdWant");
+      if(!verNewer(want, APP_VERSION)) setTimeout(() => notify("Updated to " + APP_VERSION + ". Nice and fresh."), 900);
+      else setTimeout(() => notify("Still on " + APP_VERSION + ". Try again when you have better signal."), 900);
+    }
+    try{
+      if("serviceWorker" in navigator){
+        const had = !!navigator.serviceWorker.controller;
+        navigator.serviceWorker.addEventListener("controllerchange", () => { if(had) setTimeout(() => cxCheckUpdates(false), 400); });
+        navigator.serviceWorker.getRegistration().then(reg => {
+          if(!reg) return; cx.reg = reg;
+          reg.addEventListener("updatefound", () => { const w = reg.installing; if(w) w.addEventListener("statechange", () => { if(w.state === "installed" && navigator.serviceWorker.controller) cxCheckUpdates(false); }); });
+          if(reg.waiting) cxCheckUpdates(false);
+        }).catch(() => {});
+      }
+    }catch(e){}
+    idle(() => cxCheckUpdates(false), 6000);
+    document.addEventListener("visibilitychange", () => { if(!document.hidden && Date.now() - cx.update.checkedAt > 6 * 3600 * 1000 && cx.update.state !== "ready") cxCheckUpdates(false); });
+  }
+
+  // ---------------------------------------------------------------- 3. Large text
+  function applyLarge(){ const on = lsGet("xcLarge") === "1"; document.documentElement.classList.toggle("xcLarge", on); const b = el("cxLargeBtn"); if(b) b.setAttribute("aria-checked", on ? "true" : "false"); }
+  window.cxToggleLarge = function(){
+    const on = lsGet("xcLarge") === "1"; lsSet("xcLarge", on ? "0" : "1"); applyLarge();
+    showUndo(on ? "Text back to normal size." : "Large text is on.", () => { lsSet("xcLarge", on ? "1" : "0"); applyLarge(); }, 5000);
+  };
+  applyLarge();
+
+  // ---------------------------------------------------------------- 4. Offline strip + sync times
+  function offRender(){
+    const n = el("cxOff"); if(!n) return;
+    const off = navigator.onLine === false;
+    n.classList.toggle("hidden", !off);
+    if(off){
+      const w = (typeof unsyncedWrites === "number" ? unsyncedWrites : 0);
+      n.innerHTML = '<i aria-hidden="true"></i><div><b>You’re offline.</b> Saved on this phone. Will sync when you have signal.' + (w ? " " + w + (w === 1 ? " change is" : " changes are") + " waiting." : "") + "</div>";
+    }
+  }
+  window.addEventListener("online", () => { offRender(); idle(() => cxCheckUpdates(false), 3000); });
+  window.addEventListener("offline", offRender);
+  try{
+    const ss = el("syncStatus");
+    if(ss) new MutationObserver(() => { cx.lastData = Date.now(); if(ss.textContent === "Cloud synced") cx.lastSynced = Date.now(); offRender(); }).observe(ss, { childList: true, characterData: true, subtree: true });
+  }catch(e){}
+  try{ new PerformanceObserver(l => l.getEntries().forEach(e => { cx.longTasks.push(Math.round(e.duration)); if(cx.longTasks.length > 50) cx.longTasks.shift(); })).observe({ entryTypes: ["longtask"] }); }catch(e){}
+
+  // ---------------------------------------------------------------- 5. Long lists draw in chunks
+  const CHUNK = 120; let entLimit = CHUNK, entKey = "";
+  function entTrim(){
+    try{
+      if(currentScreen !== "entries") return;
+      const list = el("entriesList"); if(!list) return;
+      if((typeof exQ === "string" && exQ) || (typeof exCat === "string" && exCat) || (typeof ax === "object" && ax.f !== "all")){ const m0 = list.querySelector(".cxMore"); if(m0) m0.remove(); return; }
+      const key = String(entriesBucket) + "|" + String(entriesCategory || "");
+      if(key !== entKey){ entKey = key; entLimit = CHUNK; }
+      const groups = Array.prototype.slice.call(list.querySelectorAll(":scope > .dayGroup"));
+      let total = 0; groups.forEach(g => { total += g.querySelectorAll(".dayRows > *").length; });
+      const old = list.querySelector(".cxMore"); if(old) old.remove();
+      if(total <= entLimit) return;
+      let shown = 0;
+      groups.forEach(g => {
+        if(shown >= entLimit){ g.remove(); return; }
+        const rows = g.querySelectorAll(".dayRows > *");
+        if(shown + rows.length > entLimit){             // a very busy day is cut part way: its day total would be wrong, so it goes
+          for(let i = entLimit - shown; i < rows.length; i++) rows[i].remove();
+          const dt = g.querySelector(".dayTotal"); if(dt) dt.remove();
+          shown = entLimit;
+        }else shown += rows.length;
+      });
+      const more = document.createElement("div"); more.className = "cxMore";
+      const step = Math.min(CHUNK, total - shown);
+      more.innerHTML = '<div class="small" role="status">Showing ' + shown + ' of ' + total + ' entries. The totals above count all of them.</div>'
+        + '<button type="button" class="ghost" id="cxMoreBtn" onclick="cxEntMore()">Show ' + step + ' more</button>';
+      list.appendChild(more);
+    }catch(e){ console.warn("long list:", e && e.message); }
+  }
+  window.cxEntMore = function(){ entLimit += CHUNK; scheduleRender(); };
+  // a filter switched on while rows are trimmed: draw them all again so the search sees everything
+  function entRedrawIfTrimmed(){ try{ const l = el("entriesList"); if(l && l.querySelector(".cxMore") && ((exQ || exCat) || ax.f !== "all")) scheduleRender(); }catch(e){} }
+  { const eaf = exApplyFilter; exApplyFilter = function(){ const r = eaf.apply(this, arguments); entRedrawIfTrimmed(); return r; }; }
+  { const af0 = window.axFilter; window.axFilter = function(){ const r = af0.apply(this, arguments); entRedrawIfTrimmed(); return r; }; }
+
+  // ---------------------------------------------------------------- 6. Accessibility pass (runs when idle, after drawing)
+  const ICON_NAMES = { "i-edit": "Edit", "i-trash": "Delete", "i-plus": "Add", "i-chev-l": "Back", "i-chev-r": "Next", "i-check": "Done", "i-copy": "Copy", "i-download": "Download", "i-ban": "Leave out" };
+  let a11yQueued = false;
+  function a11yPass(){
+    a11yQueued = false;
+    try{
+      const root = document.getElementById("mainApp") || document.body;
+      root.querySelectorAll("button:not([aria-label]),a[href]:not([aria-label]),[role=button]:not([aria-label])").forEach(b => {
+        if((b.textContent || "").trim() || b.getAttribute("aria-labelledby")) return;
+        const u = b.querySelector("use"), id = u && (u.getAttribute("href") || u.getAttribute("xlink:href") || "").replace("#", "");
+        const name = b.getAttribute("title") || (id && ICON_NAMES[id]) || "";
+        if(name) b.setAttribute("aria-label", name);
+      });
+      root.querySelectorAll("[onclick]:not(button):not(a):not(input):not(select):not(summary):not([role])").forEach(d => { d.setAttribute("role", "button"); if(!d.hasAttribute("tabindex")) d.setAttribute("tabindex", "0"); });
+      root.querySelectorAll("input:not([type=hidden]):not([aria-label]):not([aria-labelledby]):not([id=''])").forEach(i => {
+        if(i.closest("label") || (i.id && document.querySelector('label[for="' + i.id + '"]'))) return;
+        const n = i.getAttribute("placeholder") || i.getAttribute("title"); if(n) i.setAttribute("aria-label", n);
+      });
+      root.querySelectorAll(".ds-gauge:not([role]),.ds-ring:not([role]),.ds-chart:not([role]),.ds-spark:not([role]),.ds-donut:not([role])").forEach(c => {
+        if(c.closest("[aria-hidden=true]") || c.closest("[role=img]")) return;
+        const t = (c.textContent || "").replace(/\s+/g, " ").trim(); c.setAttribute("role", "img"); c.setAttribute("aria-label", t ? t.slice(0, 160) : "Chart");
+      });
+      const tt = el("toast"); if(tt && !tt.hasAttribute("aria-live")){ tt.setAttribute("aria-live", "polite"); tt.setAttribute("aria-atomic", "true"); }
+    }catch(e){ console.warn("a11y pass:", e && e.message); }
+  }
+  window.cxA11yPass = a11yPass;
+  // (Enter and Space on role="button" cards are already handled by the app's own key handler.)
+
+  // ---------------------------------------------------------------- 7. Diagnostics
+  const when = ms => { if(!ms) return "Not yet"; const s = Math.round((Date.now() - ms) / 1000); if(s < 5) return "Just now"; if(s < 90) return s + " seconds ago"; const m = Math.round(s / 60); if(m < 90) return m + " minutes ago"; const h = Math.round(m / 60); return h + (h === 1 ? " hour ago" : " hours ago"); };
+  const clock = ms => { try{ return new Date(ms).toLocaleString("en-AU", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }); }catch(e){ return ""; } };
+  const bytes = n => n < 1024 ? n + " B" : n < 1048576 ? Math.round(n / 1024) + " KB" : (n / 1048576).toFixed(1) + " MB";
+  function lsBytes(){ let n = 0; try{ for(let i = 0; i < localStorage.length; i++){ const k = localStorage.key(i); n += (k.length + String(localStorage.getItem(k) || "").length) * 2; } }catch(e){} return n; }
+  function facts(){
+    const d = (typeof data === "object" && data) || {};
+    const n = k => Array.isArray(d[k]) ? d[k].length : 0;
+    const r = cx.renders.slice(-30), avg = r.length ? Math.round(r.reduce((s, x) => s + x, 0) / r.length) : 0, mx = r.length ? Math.max.apply(null, r) : 0;
+    return {
+      version: APP_VERSION, update: cx.update.state === "ready" ? "Version " + cx.update.remote + " is ready" : cx.update.state === "latest" ? "Up to date" : "Not checked yet",
+      online: navigator.onLine !== false, pending: typeof unsyncedWrites === "number" ? unsyncedWrites : 0,
+      sync: (el("syncStatus") && el("syncStatus").textContent) || "",
+      lastData: cx.lastData, lastSynced: cx.lastSynced, opened: T_BOOT,
+      counts: { purchases: n("purchases"), transfers: n("transfers"), income: n("incomeItems"), onceOff: n("onceOffIncome"), fixed: n("fixedItems"), future: n("futureItems"), south: n("saItems"), cards: (typeof cards !== "undefined" && Array.isArray(cards)) ? cards.length : 0 },
+      avg: avg, max: mx, long: cx.longTasks.length, longMax: cx.longTasks.length ? Math.max.apply(null, cx.longTasks) : 0,
+      workspace: typeof workspace === "string" ? workspace : "main", screen: currentScreen, local: lsBytes(), storage: cx.storage || "",
+      errors: cx.errors.slice(-20), ua: navigator.userAgent, large: lsGet("xcLarge") === "1", sw: ("serviceWorker" in navigator) ? (navigator.serviceWorker.controller ? "running" : "not active yet") : "not available"
+    };
+  }
+  function reportText(){
+    const f = facts(), L = [];
+    L.push("Hugo Budget report"); L.push("Version: " + f.version + " (" + f.update + ")");
+    L.push("Made: " + new Date().toISOString());
+    L.push("Online: " + (f.online ? "yes" : "no") + "; sync line: " + f.sync);
+    L.push("Changes waiting to sync: " + f.pending);
+    L.push("Last cloud update: " + (f.lastData ? clock(f.lastData) : "none yet") + "; last fully synced: " + (f.lastSynced ? clock(f.lastSynced) : "none yet"));
+    L.push("Budget tab: " + f.workspace + "; screen: " + f.screen);
+    L.push("Counts: " + Object.keys(f.counts).map(k => k + " " + f.counts[k]).join(", "));
+    L.push("Draw time: average " + f.avg + " ms, slowest " + f.max + " ms; slow moments: " + f.long + (f.longMax ? " (longest " + f.longMax + " ms)" : ""));
+    L.push("Storage: " + (f.storage || "unknown") + "; settings on phone " + bytes(f.local));
+    L.push("Large text: " + (f.large ? "on" : "off") + "; offline helper: " + f.sw);
+    L.push("Phone: " + f.ua);
+    L.push("Errors (last " + f.errors.length + "):");
+    if(!f.errors.length) L.push("  none");
+    f.errors.forEach(e => L.push("  " + new Date(e.t).toISOString() + " [" + e.k + "] " + e.m + (e.w ? " @ " + e.w : "") + " (" + e.v + ")"));
+    return L.join("\n");
+  }
+  window.cxReportText = reportText;
+  window.cxCopyReport = async function(){
+    const txt = reportText();
+    let ok = false;
+    try{ if(navigator.clipboard && navigator.clipboard.writeText){ await navigator.clipboard.writeText(txt); ok = true; } }catch(e){}
+    if(!ok){
+      try{
+        const ta = document.createElement("textarea"); ta.value = txt; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0";
+        document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, txt.length); ok = document.execCommand("copy"); ta.remove();
+      }catch(e){}
+    }
+    notify(ok ? "Report copied. Paste it into a message." : "Couldn't copy. Take a screenshot of this page instead.");
+  };
+  let reloadArmed = 0;
+  window.cxReloadData = function(){
+    const b = el("cxReloadBtn"); if(!b) return;
+    if(!reloadArmed || Date.now() - reloadArmed > 4000){
+      reloadArmed = Date.now(); b.classList.add("isArmed");
+      const w = typeof unsyncedWrites === "number" ? unsyncedWrites : 0;
+      b.textContent = w ? "Tap again. " + w + (w === 1 ? " change stays" : " changes stay") + " safe on this phone" : "Tap again to reload your data";
+      setTimeout(() => { if(Date.now() - reloadArmed >= 3900){ reloadArmed = 0; b.classList.remove("isArmed"); b.textContent = "Reload data"; } }, 4100);
+      return;
+    }
+    reloadArmed = 0; location.reload();
+  };
+  window.cxClearErrors = function(){
+    const was = cx.errors.slice();
+    cx.errors = []; lsDel(ERR_KEY); cxDiagRender();
+    showUndo("Error list cleared.", () => { cx.errors = was; lsSet(ERR_KEY, JSON.stringify(was)); cxDiagRender(); }, 5000);
+  };
+  function row(k, v, cls){ return '<div class="cxKv"><span>' + esc(k) + '</span><b' + (cls ? ' class="' + cls + '"' : "") + ">" + esc(v) + "</b></div>"; }
+  function cxDiagRender(){
+    const body = el("cxDiagBody"); if(!body) return;
+    const f = facts(), bad = !f.online || f.pending > 0 || f.errors.length > 0;
+    const head = !f.online ? ["Offline. Everything is saved on this phone.", f.pending ? f.pending + (f.pending === 1 ? " change is" : " changes are") + " waiting and will sync when you have signal." : "It will sync when you have signal.", true]
+      : f.pending ? [f.pending + (f.pending === 1 ? " change is" : " changes are") + " waiting to sync.", "They're saved on this phone and will go up on their own.", true]
+      : f.errors.length ? ["All working. A few hiccups were noted.", "Nothing is lost. The list is below if help is needed.", true]
+      : ["All good.", "Your data is safe and the app is running well.", false];
+    let h = '<div class="cxCard"><div class="cxHero"><span class="cxHi' + (head[2] ? " warn" : "") + '">' + (head[2] ? CX_SVG.warn : CX_SVG.shield) + '</span><div><b role="status">' + esc(head[0]) + '</b><div class="small">' + esc(head[1]) + "</div></div></div></div>";
+    h += '<div class="cxCard"><h3>The app</h3>' + row("Version", f.version) + row("Updates", f.update, f.update.indexOf("ready") > 0 ? "isWarn" : "isOk")
+      + row("Offline helper", f.sw) + row("Opened", clock(f.opened)) + row("Budget tab", f.workspace === "second" ? "Second" : "Main") + "</div>";
+    h += '<div class="cxCard"><h3>Syncing</h3>' + row("Connection", f.online ? "Online" : "Offline", f.online ? "isOk" : "isWarn") + row("Sync line", f.sync || "Waiting")
+      + row("Waiting to sync", f.pending ? f.pending + (f.pending === 1 ? " change" : " changes") : "Nothing", f.pending ? "isWarn" : "isOk")
+      + row("Last cloud update", f.lastData ? when(f.lastData) : "Not yet") + row("Last fully synced", f.lastSynced ? when(f.lastSynced) : "Not yet") + "</div>";
+    h += '<div class="cxCard"><h3>Your data</h3>' + row("Purchases", String(f.counts.purchases)) + row("Income items", String(f.counts.income + f.counts.onceOff))
+      + row("Fixed debits", String(f.counts.fixed)) + row("Krag Kaart items", String(f.counts.future)) + row("South Africa items", String(f.counts.south)) + row("Cards", String(f.counts.cards))
+      + row("Saved on this phone", f.storage || bytes(f.local)) + "</div>";
+    h += '<div class="cxCard"><h3>Speed</h3>' + row("Screen draw (average)", f.avg ? f.avg + " ms" : "Not measured yet") + row("Slowest draw", f.max ? f.max + " ms" : "–")
+      + row("Slow moments", f.long ? f.long + " (longest " + f.longMax + " ms)" : "None noticed", f.long ? "isWarn" : "isOk") + "</div>";
+    h += '<div class="cxCard"><h3>Hiccups (last 20)</h3>' + (f.errors.length ? f.errors.slice().reverse().map(e => '<div class="cxErrRow"><time>' + esc(clock(e.t)) + " · " + esc(e.v || "") + "</time>" + esc(e.m) + (e.w ? " <small>(" + esc(e.w) + ")</small>" : "") + "</div>").join("") : '<div class="cxEmpty">No hiccups. Lovely.</div>') + "</div>";
+    h += '<div class="cxDiagBtns"><button type="button" id="cxCopyBtn" onclick="cxCopyReport()">Copy report for support</button>'
+      + '<button type="button" class="ghost" id="cxReloadBtn" onclick="cxReloadData()">Reload data</button>'
+      + (f.errors.length ? '<button type="button" class="ghost" onclick="cxClearErrors()">Clear the hiccup list</button>' : "") + "</div>"
+      + '<div class="small" style="color:var(--text-3);margin:-4px 0 16px">The report has no passwords, secret codes or shop names. It is safe to send.</div>';
+    // Keep a focused button focused across the live refresh.
+    const act = document.activeElement && document.activeElement.id; const armed = el("cxReloadBtn") && el("cxReloadBtn").classList.contains("isArmed");
+    if(body._cx === h) return; body._cx = h; body.innerHTML = h;
+    if(armed && el("cxReloadBtn")){ el("cxReloadBtn").classList.add("isArmed"); el("cxReloadBtn").textContent = "Tap again to reload your data"; }
+    if(act && el(act)) { try{ el(act).focus({ preventScroll: true }); }catch(e){} }
+  }
+  window.cxDiagRender = cxDiagRender;
+  V14_SCREENS.cxdiag = { title: "Diagnostics", render: () => { cxDiagRender(); try{ navigator.storage && navigator.storage.estimate && navigator.storage.estimate().then(s => { const t = bytes(s.usage || 0) + " of " + bytes(s.quota || 0); if(cx.storage !== t){ cx.storage = t; if(currentScreen === "cxdiag") cxDiagRender(); } }).catch(() => {}); }catch(e){} } };
+  setInterval(() => { try{ if(currentScreen === "cxdiag" && !document.hidden && !el("cxReloadBtn").classList.contains("isArmed")) cxDiagRender(); }catch(e){} }, 3000);
+
+  // ---------------------------------------------------------------- 8. Hooks: measure drawing, then tidy
+  let t0 = 0;
+  V14_ALWAYS.push(() => {
+    t0 = performance.now();
+    queueMicrotask(() => {
+      try{
+        const ms = Math.round(performance.now() - t0); cx.renders.push(ms); if(cx.renders.length > 60) cx.renders.shift();
+        entTrim(); offRender(); updUi();
+        if(!a11yQueued){ a11yQueued = true; idle(a11yPass, 1500); }
+      }catch(e){ console.warn("cx:", e && e.message); }
+    });
+  });
+  const mount = () => { applyLarge(); updUi(); offRender(); };
+  // The offline strip lives right under the header; the notices float on top.
+  try{
+    const hdr = document.querySelector(".appBar"), off = el("cxOff");
+    if(hdr && off && hdr.parentNode){ hdr.parentNode.insertBefore(off, hdr.nextSibling); }
+  }catch(e){}
+  mount(); updAfterBoot();
 })();
 
 /* @@V14-JS */
