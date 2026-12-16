@@ -5535,6 +5535,44 @@ button.axCancel{width:auto;min-height:44px;height:44px;margin:-8px -6px -8px 0;p
 .axSw:disabled{opacity:.6;background:transparent;box-shadow:none;cursor:default}
 #entriesList .axPick,#entriesList .axLine{grid-column:1/-1}
 
+/* ===== v14.18 bc: Balance check ===== */
+.bcRow{display:flex;align-items:center;justify-content:flex-start;gap:12px;width:100%;min-height:56px;height:auto;margin:0;padding:8px 14px 8px 10px;border-radius:var(--r-pill);text-align:left;font-size:var(--fs-body);font-weight:600;letter-spacing:0;line-height:1.25;color:var(--text);
+  background:rgba(var(--bg-rgb),.5);box-shadow:inset 0 0 0 1px rgba(var(--ink-rgb),.1),inset 0 2px 10px rgba(0,0,0,.3)}
+.bcRow.hidden{display:none}
+.bcRow:active{transform:scale(.99)}
+.bcRow:focus-visible,.bcSeg:focus-visible{outline:2px solid rgba(255,255,255,.8);outline-offset:2px}
+.bcRowIc{flex:0 0 36px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--ok);background:rgba(var(--ok-rgb),.14);box-shadow:inset 0 0 0 1px rgba(var(--ok-rgb),.3)}
+.bcRowIc .ic,.bcIc .ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.bcRow.bcNudge .bcRowIc{color:var(--warn);background:rgba(var(--warn-rgb),.14);box-shadow:inset 0 0 0 1px rgba(var(--warn-rgb),.35)}
+.bcRowTx{flex:1 1 auto;min-width:0;display:block}
+.bcRowTx b{display:block;font-size:var(--fs-body);font-weight:650;color:var(--text)}
+.bcRowTx small{display:block;margin-top:1px;font-size:var(--fs-foot);font-weight:500;line-height:1.3;color:var(--text-3)}
+.bcRow.bcNudge .bcRowTx small{color:var(--text-2)}
+.bcChev{flex:0 0 auto;width:16px;height:16px;color:var(--text-3)}
+#bal .bcLead{margin:0 0 14px;font-size:var(--fs-foot);line-height:1.45;color:var(--text-2)}
+#bal .bcSegs{display:flex;gap:8px}
+#bal .bcSeg{flex:1 1 0;min-width:0;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;justify-items:start;gap:2px 8px;min-height:64px;height:auto;margin:0;padding:10px 12px;border-radius:var(--r-md);text-align:left;font-size:var(--fs-body);font-weight:650;letter-spacing:0;color:var(--text);
+  background:transparent;box-shadow:inset 0 0 0 1.5px var(--hairline-2)}
+#bal .bcSeg-food{--tone-rgb:var(--food-rgb)}#bal .bcSeg-spend{--tone-rgb:var(--spend-rgb)}
+#bal .bcSeg i{display:block;width:10px;height:10px;border-radius:3px;background:rgb(var(--tone-rgb))}
+#bal .bcSeg span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#bal .bcSeg small{grid-column:1/-1;font-size:12px;font-weight:500;line-height:1.25;color:var(--text-3);text-align:left}
+#bal .bcSeg.on{background:rgba(var(--tone-rgb),.16);box-shadow:inset 0 0 0 2px rgba(var(--tone-rgb),.75)}
+#bal .bcSub{margin:12px 0 0;font-size:var(--fs-foot);line-height:1.4;color:var(--text-3)}
+#bal .bcLab{display:block;margin:16px 0 6px;font-size:var(--fs-foot);font-weight:650;color:var(--text-2)}
+#bal .bcLab span{font-weight:500;color:var(--text-3)}
+#bal input{display:block;width:100%;box-sizing:border-box;min-height:52px;margin:0;font-variant-numeric:tabular-nums}
+#bal input.bad{box-shadow:inset 0 0 0 1.5px rgba(var(--over-rgb),.7)}
+#bal .bcErr{margin:10px 0 0;font-size:var(--fs-foot);line-height:1.4;color:var(--bad-text)}
+#bal .bcErr:empty{display:none}
+#bal .bcPrimary{min-height:52px;margin:16px 0 0}
+#bal .bcSecond{min-height:48px;margin:10px 0 0}
+#bal .bcRes h3{margin:12px 0 6px;font-size:var(--fs-lg);line-height:1.25}
+#bal .bcRes p{margin:0;font-size:var(--fs-body);line-height:1.45;color:var(--text)}
+#bal .bcRes .bcSub{margin-top:8px}
+.bcIc{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--ok);background:rgba(var(--ok-rgb),.14);box-shadow:inset 0 0 0 1px rgba(var(--ok-rgb),.3)}
+.bcIc.bc-gap{color:var(--warn);background:rgba(var(--warn-rgb),.14);box-shadow:inset 0 0 0 1px rgba(var(--warn-rgb),.35)}
+
 /* ===== v14.17 stream b (bx): wow layer. transform + opacity only; motion only when allowed ===== */
 #bxTour,#bxPay{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;justify-content:center;padding:0 12px calc(14px + env(safe-area-inset-bottom));background:rgba(3,5,12,.66);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 #bxTour.hidden,#bxPay.hidden{display:none}
@@ -6441,6 +6479,7 @@ a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,
     <section id="mbpay" class="hidden"><div id="mbPayBody"></div></section>
     <section id="mbfc" class="hidden"><div id="mbFcBody"></div></section>
     <section id="axwho" class="hidden"><div id="axSortBody"></div></section>
+    <section id="bal" class="hidden"><div id="bcBody"></div></section>
     <section id="cxdiag" class="hidden"><div id="cxDiagBody"></div></section>
     <!-- @@V14-SCREENS -->
     <section id="entries" class="hidden">
@@ -6651,7 +6690,7 @@ const WORKSPACES = {
   main:   { prefix:"",        title:"Hugo Budget" },
   second: { prefix:"second_", title:"Hugo Budget · Second" }
 };
-const APP_VERSION = "v14.17";
+const APP_VERSION = "v14.18";
 appVersionTop.textContent = APP_VERSION;
 let workspace = "main";
 try{ if(WORKSPACES[localStorage.getItem("hbWorkspace")]) workspace = localStorage.getItem("hbWorkspace"); }catch(e){}
@@ -18434,7 +18473,7 @@ function axGuardScreens(){
 const axNoneName = "Not sure who";
 { const o = insPeople; insPeople = function(t){ return o.apply(this, arguments).map(x => x.key === INS_NONE ? Object.assign({}, x, { name: axNoneName }) : x); }; }   // one wording everywhere (Where it went said "Not assigned")
 const axNm = k => k === INS_NONE ? axNoneName : (String(capNames()[k] || "").trim() || CAP_DEFAULT_NAMES[k] || "Someone");
-function axSource(p){ return p && (p.source === "applepay" || (typeof p.createdBy === "string" && p.createdBy.startsWith("inbox:"))) ? "Apple Pay" : "Added by hand"; }
+function axSource(p){ if(p && p.source === "balance") return "Balance check"; return p && (p.source === "applepay" || (typeof p.createdBy === "string" && p.createdBy.startsWith("inbox:"))) ? "Apple Pay" : "Added by hand"; }
 function axChipHtml(k){ return `<span class="axWho insP-${k}"><i class="whDot" aria-hidden="true"></i>${esc(axNm(k))}</span>`; }
 function axUnknown(list){ return list.filter(p => !insPurchaseWho(p) && Number.isFinite(bAmtC(p)) && bAmtC(p) !== 0); }
 
@@ -18620,6 +18659,250 @@ function axSync(){
 }
 V14_ALWAYS.push(axSync);
 V14_HOME_RENDERERS.push(axRenderHome);
+
+/* ===== bc (v14.18): Balance check. Apple Pay does not always see a tap on the St.George cards, so you type the real bank balance and I look for money I never heard about =====
+   The last check of each account lives in the MAIN settings doc under `balanceChecks` ({ food:{ balance, at, by }, spend:{ ... } }), the same doc and the same way as `jointAccount`.
+   Money out since the last check = (everything in the app for that account dated after that check, minus Ignore cards, Ignore-tagged and test taps, minus what an earlier check filed itself).
+   Only ONE thing is ever written to a purchase: the "Unlisted spending (balance check)" entry, with id bc_<account>_<time of the check>, so two phones can never file it twice. */
+const BC_LS = "xbcChecks", BC_MIN_C = 50, BC_NUDGE_DAYS = 3, BC_SHOP = "Unlisted spending (balance check)";
+const BC_ACCTS = [{ k:"food", bucket:"food", name:"Food" }, { k:"spend", bucket:"spending", name:"Spending" }];
+const bc = { checks:{}, known:false, unsub:null, acct:"food", result:null, err:"", mem:{} };
+function bcLsGet(){ try{ const v = localStorage.getItem(BC_LS); if(v !== null) return v; }catch(e){} return Object.prototype.hasOwnProperty.call(bc.mem, BC_LS) ? bc.mem[BC_LS] : null; }
+function bcLsSet(v){ bc.mem[BC_LS] = v; try{ localStorage.setItem(BC_LS, v); }catch(e){} }
+// only a well-formed check is believed (anything else in the doc is ignored)
+function bcClean(raw){
+  const out = {};
+  if(!raw || typeof raw !== "object") return out;
+  for(const a of BC_ACCTS){
+    const c = raw[a.k], b = c && Number(c.balance), at = c && Number(c.at);
+    if(c && typeof c === "object" && Number.isFinite(b) && Math.abs(b) < 1e9 && Number.isFinite(at) && at > 0) out[a.k] = { balance: Math.round(b * 100) / 100, at, by: typeof c.by === "string" ? c.by : "" };
+  }
+  return out;
+}
+try{ const s = bcLsGet(); if(s) bc.checks = bcClean(JSON.parse(s)); }catch(e){}   // the last answer this phone saw, so the first paint is right with no signal
+function bcStart(){
+  if(bc.unsub || !auth.currentUser || mainApp.classList.contains("hidden")) return;
+  try{
+    bc.unsub = onSnapshot(familyDoc("settings", "main"), snap => {
+      bc.known = true;
+      const next = bcClean(snap.exists() ? snap.data().balanceChecks : null), cur = JSON.stringify(bc.checks), nx = JSON.stringify(next);
+      if(cur !== nx){ bc.checks = next; bcLsSet(nx); scheduleRender(); }
+    }, () => { /* no access right now: keep the last answer */ });
+  }catch(e){}
+}
+function bcStop(){ if(bc.unsub){ try{ bc.unsub(); }catch(e){} bc.unsub = null; } bc.known = false; }
+onAuthStateChanged(auth, user => { if(!user) bcStop(); });
+
+const bcCents = v => Math.round(Number(v) * 100);
+const bcAcct = k => BC_ACCTS.find(a => a.k === k) || BC_ACCTS[0];
+function bcDays(at, now){ return Math.max(0, Math.floor(((now === undefined ? Date.now() : now) - at) / 86400000)); }
+function bcAgo(at, now){ const d = bcDays(at, now); return d === 0 ? "today" : d === 1 ? "1 day ago" : d + " days ago"; }
+
+// What the app already knows went out of this account since `since` (whole cents): spending counted here, newest rules the same as Home.
+function bcSumSince(acct, since){
+  const memo = new Map(); let c = 0;
+  for(const p of data.purchases || []){
+    if(p.excluded || cleanPurchaseBucket(p) !== acct.bucket) continue;
+    if(String(p.merchant ?? "").startsWith("TEST - ")) continue;
+    if(String(p.id || "").startsWith("bc_") || String(p.createdBy || "").startsWith("balance:")) continue;   // what an earlier check filed was already taken off its own gap
+    if(!(dateOf(p) > since)) continue;
+    try{ const card = wCardOf(p, memo); if(card && card.tag === "ignore") continue; }catch(e){}
+    const v = bAmtC(p);
+    if(Number.isFinite(v)) c += v;
+  }
+  return c;
+}
+// The whole answer for one check. prev = the last check of this account (or undefined). Pure: nothing is written here.
+function bcWork(acct, nowC, addedC, prev){
+  if(!prev) return { kind: "first", gapC: 0 };
+  const seen = bcSumSince(acct, prev.at), gapC = bcCents(prev.balance) + addedC - nowC - seen;
+  return { kind: gapC > BC_MIN_C ? "gap" : gapC < -BC_MIN_C ? "more" : "match", gapC };
+}
+
+window.bcPick = function(k){ if(!BC_ACCTS.some(a => a.k === k)) return; bc.acct = k; bc.err = ""; bcRender(); };
+window.bcOpen = function(k){ if(k && BC_ACCTS.some(a => a.k === k)) bc.acct = k; bc.result = null; bc.err = ""; showScreen("bal"); };
+window.bcAgain = function(){ bc.result = null; bc.err = ""; bcRender(); };
+window.bcDone = function(){ goBack(); };
+
+const bcCheck = guarded(async function(){
+  try{
+    if(!auth.currentUser || currentScreen !== "bal" || workspace !== "main" || bc.result) return;
+    const a = bcAcct(bc.acct), nowEl = document.getElementById("bcNow"), addEl = document.getElementById("bcAdd");
+    if(!nowEl) return;
+    if(!bc.known) return notify("Still loading. Try again in a moment.");   // never decide "first check" before the saved checks have been read, or this phone could overwrite the other phone's starting point
+    const nowV = qaParseAmount(nowEl.value);
+    if(!(nowV >= 0) || nowV >= 1e9){ bc.err = "Type the balance your bank app shows, like 482.10."; bcRender(); try{ nowEl.focus({ preventScroll:true }); }catch(e){} return; }
+    const prev = bc.checks[a.k];
+    let addV = 0;
+    if(prev && addEl && String(addEl.value).trim() !== ""){
+      addV = qaParseAmount(addEl.value);
+      if(!(addV >= 0) || addV >= 1e9){ bc.err = "Money added should be a plain amount, like 100. Leave it empty if none."; bcRender(); try{ addEl.focus({ preventScroll:true }); }catch(e){} return; }
+    }
+    const nowC = bcCents(nowV), at = Date.now();
+    const r = Object.assign({ acct: a.k, at, nowC, filed: false, id: "bc_" + a.k + "_" + at }, bcWork(a, nowC, bcCents(addV), prev));
+    const check = { balance: nowC / 100, at, by: axWho() };
+    const was = bc.checks[a.k];
+    bc.checks = Object.assign({}, bc.checks, { [a.k]: check }); bcLsSet(JSON.stringify(bc.checks));
+    try{ data.settings = { ...data.settings, balanceChecks: { ...(data.settings.balanceChecks || {}), [a.k]: check } }; }catch(e){}
+    bc.result = r; bc.err = "";
+    // merge: only this account's piece of balanceChecks changes (the same settings doc and the same way jointAccount is saved)
+    const back = () => {
+      if(bc.checks[a.k] === check){ if(was) bc.checks = Object.assign({}, bc.checks, { [a.k]: was }); else { bc.checks = Object.assign({}, bc.checks); delete bc.checks[a.k]; } bcLsSet(JSON.stringify(bc.checks)); }
+      try{ const s = { ...(data.settings.balanceChecks || {}) }; if(was) s[a.k] = was; else delete s[a.k]; data.settings = { ...data.settings, balanceChecks: s }; }catch(e){}
+      if(bc.result === r){ bc.result = null; bc.err = "Couldn't save that. Nothing was changed."; }
+      scheduleRender();
+    };
+    let w;
+    try{ w = setDoc(familyDoc("settings", "main"), { balanceChecks: { [a.k]: check } }, { merge: true }); }catch(e){ back(); render(); return; }
+    write(w);
+    Promise.resolve(w).catch(back);
+    render();
+  }catch(e){ bc.err = "Sorry, that didn't work. Nothing was changed."; console.warn("balance check:", e && e.message); bcRender(); }
+}, "bcCheck");
+window.bcCheck = bcCheck;
+
+// File the missing money as ONE purchase. The id is fixed by the check, so a second tap (or a second phone) writes the same document.
+const bcFile = guarded(async function(){
+  try{
+    const r = bc.result;
+    if(!r || r.kind !== "gap" || r.filed || !auth.currentUser) return;
+    const a = bcAcct(r.acct), id = r.id;
+    r.filed = true;
+    if((data.purchases || []).some(p => p.id === id)){ bcRender(); return setTimeout(() => notify("That was already added, so it was not added twice."), 60); }
+    const amount = r.gapC / 100, who = axWho();
+    const ref = familyItem("purchases", id);
+    const fresh = { bucket: a.bucket, amount, merchant: BC_SHOP, category: "Other", date: new Date().toISOString(), createdAt: serverTimestamp(), createdBy: "balance:" + (who || "unknown"), source: "balance", needsReview: false };
+    write(setDoc(ref, fresh));
+    whLogAdd("purchases", id, fresh);
+    bcRender();
+    showUndo("Added " + money(amount) + " · unlisted spending → " + a.name, () => {
+      if(!(data.purchases || []).some(p => p.id === id)) return;
+      write(deleteDoc(ref)); whLogDelete("purchases", id, { ...fresh, createdAt: new Date() });
+      if(bc.result === r) r.filed = false;
+      scheduleRender();
+    });
+  }catch(e){ if(bc.result) bc.result.filed = false; alert("That didn't save. Check your signal and try again. (" + e.message + ")"); }
+}, "bcFile");
+window.bcFile = bcFile;
+window.bcSkip = function(){ bc.result = null; bc.err = ""; goBack(); };
+
+// ----- the screen
+function bcResultHtml(r){
+  const a = bcAcct(r.acct);
+  const done = `<button type="button" class="bcPrimary" onclick="bcDone()">Done</button>`;
+  const icon = t => `<span class="bcIc bc-${t}" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="${t === "gap" ? "M12 7v6M12 16.5v.01" : "M6 12.5l4 4 8-9"}"/></svg></span>`;
+  if(r.kind === "first") return `<div class="card bcRes">${icon("ok")}<h3>Got it.</h3><p>Got it. Next time I'll tell you what I missed.</p><p class="bcSub">Starting point for ${esc(a.name)}: ${money(r.nowC / 100)}.</p>${done}</div>`;
+  if(r.kind === "match") return `<div class="card bcRes">${icon("ok")}<h3>All matched.</h3><p>All matched. Nothing missed.</p>${done}</div>`;
+  if(r.kind === "more") return `<div class="card bcRes">${icon("gap")}<h3>The bank shows more</h3><p>The bank shows ${money(-r.gapC / 100)} more than I expected. Maybe a refund or a top-up.</p><p class="bcSub">Nothing was changed. I've saved this as your new starting point.</p>${done}</div>`;
+  if(r.filed) return `<div class="card bcRes">${icon("ok")}<h3>Added.</h3><p>${money(r.gapC / 100)} is now in ${esc(a.name)} as unlisted spending. You can undo it for a few seconds.</p>${done}</div>`;
+  const nh = (typeof inboxHeld !== "undefined" && Array.isArray(inboxHeld)) ? inboxHeld.length : 0;   // Apple Pay taps still waiting for a look are money I did hear about
+  const heldNote = nh ? `<p class="bcSub">${nh === 1 ? "1 Apple Pay tap is" : nh + " Apple Pay taps are"} still waiting under Needs a look. Some of this may be that. Sort it out first so nothing is counted twice.</p>` : "";
+  return `<div class="card bcRes">${icon("gap")}<h3>About ${money(r.gapC / 100)} is missing</h3><p>About ${money(r.gapC / 100)} left the ${esc(a.name)} account that I didn't see.</p>${heldNote}
+    <button type="button" class="bcPrimary" onclick="bcFile()">Add it as unlisted spending</button>
+    <button type="button" class="ghost bcSecond" onclick="bcSkip()">Skip</button></div>`;
+}
+function bcFormHtml(){
+  const seg = BC_ACCTS.map(a => `<button type="button" class="bcSeg bcSeg-${a.k}${bc.acct === a.k ? " on" : ""}" aria-pressed="${bc.acct === a.k}" onclick="bcPick('${a.k}')"><i aria-hidden="true"></i><span>${esc(a.name)}</span><small id="bcAge-${a.k}"></small></button>`).join("");
+  return `<div class="card bcForm"><p class="bcLead">Type what your bank app shows. I'll tell you if any money left that I didn't see.</p>
+    <div class="bcSegs" role="group" aria-label="Which account">${seg}</div>
+    <p class="bcSub" id="bcLast"></p>
+    <label class="bcLab" for="bcNow">Balance in your bank app</label>
+    <input id="bcNow" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" placeholder="0.00" aria-describedby="bcErr">
+    <div id="bcAddWrap"><label class="bcLab" for="bcAdd">Money added since last check <span>(optional)</span></label>
+    <input id="bcAdd" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" placeholder="0.00"></div>
+    <p class="bcErr" id="bcErr" role="alert"></p>
+    <button type="button" class="bcPrimary" onclick="bcCheck()">Check my balance</button></div>`;
+}
+// The small, live parts of the form are updated in place so a number being typed is never wiped by a redraw.
+function bcFormSync(body){
+  const a = bcAcct(bc.acct), prev = bc.checks[a.k], now = Date.now();
+  for(const x of BC_ACCTS){
+    const el = document.getElementById("bcAge-" + x.k), c = bc.checks[x.k], t = c ? "Checked " + bcAgo(c.at, now) : "Not checked yet";
+    if(el && el.textContent !== t) el.textContent = t;
+    const b = body.querySelector(".bcSeg-" + x.k); if(b){ b.classList.toggle("on", bc.acct === x.k); b.setAttribute("aria-pressed", String(bc.acct === x.k)); }
+  }
+  const last = document.getElementById("bcLast"), t = prev ? "Last check: " + money(prev.balance) + ", " + bcAgo(prev.at, now) + "." : "First time for " + a.name + ": this just sets a starting point.";
+  if(last && last.textContent !== t) last.textContent = t;
+  const wrap = document.getElementById("bcAddWrap"); if(wrap) wrap.classList.toggle("hidden", !prev);
+  const er = document.getElementById("bcErr"); if(er && er.textContent !== bc.err) er.textContent = bc.err;
+  const inp = document.getElementById("bcNow"); if(inp) inp.classList.toggle("bad", !!bc.err);
+}
+function bcRender(){
+  const body = document.getElementById("bcBody");
+  if(!body) return;
+  try{
+    if(workspace !== "main"){ const h = `<div class="card"><div class="small emptyState"><b>Balance check is in the Main budget.</b><span>Switch to the Main budget to use it.</span></div></div>`; if(body._bc !== h){ body._bc = h; body.innerHTML = h; } return; }
+    const key = bc.result ? "r:" + bc.result.id + ":" + bc.result.kind + ":" + bc.result.filed : "form";
+    if(body._bc !== key){
+      body._bc = key;
+      body.innerHTML = bc.result ? bcResultHtml(bc.result) : bcFormHtml();
+    }
+    if(!bc.result) bcFormSync(body);
+  }catch(e){ body._bc = ""; body.innerHTML = `<div class="card"><div class="small">Sorry, this page could not be worked out. Go back and try again.</div></div>`; console.warn("balance check:", e && e.message); }
+}
+V14_SCREENS.bal = { title: "Balance check", render: bcRender };
+window.bcState = bc; window.bcWork = bcWork;   // read-only handles for the test harness and Diagnostics-style checks
+
+// ----- the one-line row on Home
+function bcNudge(now){
+  let pick = null;
+  for(const a of BC_ACCTS){ const c = bc.checks[a.k]; if(c && bcDays(c.at, now) >= BC_NUDGE_DAYS && (!pick || c.at < pick.c.at)) pick = { a, c }; }
+  return pick;
+}
+function bcRowHtml(now){
+  const n = bcNudge(now);
+  const sub = n ? "Check " + n.a.name + " balance. Takes 10 seconds." : BC_ACCTS.map(a => a.name + ": " + (bc.checks[a.k] ? bcAgo(bc.checks[a.k].at, now) : "not yet")).join(" · ");
+  return { n, html: `<span class="bcRowIc" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7.2"/></svg></span><span class="bcRowTx"><b>Check your balance</b><small>${esc(sub)}</small></span><svg class="ic bcChev" aria-hidden="true"><use href="#i-chev-r"/></svg>`, sub };
+}
+function bcRenderHome(){
+  let row = document.getElementById("bcRow");
+  try{
+    const show = workspace === "main" && !!auth.currentUser;
+    if(!row){
+      if(!show) return;
+      row = document.createElement("button"); row.type = "button"; row.id = "bcRow"; row.className = "bcRow hidden";
+      row.addEventListener("click", () => { const n = bcNudge(Date.now()); bcOpen(n ? n.a.k : bc.acct); });
+    }
+    row.classList.toggle("hidden", !show);
+    const ask = document.getElementById("maRow");   // under the Ask bar (inside the gauge card's dock), so Home gets no new card
+    if(ask && row.previousElementSibling !== ask) ask.insertAdjacentElement("afterend", row);
+    else if(!ask && !row.parentNode){ const hero = document.getElementById("heroCard"); if(hero) hero.insertAdjacentElement("afterend", row); }
+    if(!show) return;
+    const v = bcRowHtml(Date.now());
+    row.classList.toggle("bcNudge", !!v.n);
+    row.setAttribute("aria-label", "Check your balance. " + v.sub);
+    if(row._bc !== v.html){ row._bc = v.html; row.innerHTML = v.html; }
+  }catch(e){ if(row) row.classList.add("hidden"); console.warn("balance check (Home):", e && e.message); }
+}
+
+function bcSync(){
+  try{
+    bcStart();
+    if(currentScreen !== "bal"){ bc.result = null; bc.err = ""; const b = document.getElementById("bcBody"); if(b && b._bc){ b._bc = ""; b.innerHTML = ""; } }
+  }catch(e){ console.warn("balance check:", e && e.message); }
+}
+V14_ALWAYS.push(bcSync);
+V14_HOME_RENDERERS.push(bcRenderHome);
+
+// ----- Ask Hugo: "check my balance" / "did I miss anything" points here
+{
+  const BC_ASK = /\b(check|checking|update|enter|do|run)\b.{0,24}\bbalance\b|\bbalance check\b|\bbank balance\b|\bdid (i|we) miss\b|\b(miss|missed|forgot|forgotten)\b.{0,16}\b(anything|something|any)\b|\bmissing (spending|purchases?|money)\b|\bunlisted spending\b/;
+  const run = maRun;
+  maRun = function(parsed, ov){
+    try{
+      const ex = parsed && parsed.slots;
+      if(ex && maReady() && !(ex.amounts && ex.amounts.length) && BC_ASK.test(String(ex.s || parsed.raw || "").toLowerCase())){
+        if(workspace !== "main") return maCard({ kind: "ask", label: maLab("Balance check"), lines: ["Balance check is in the Main budget. Switch to the Main budget to use it."] });
+        const now = Date.now(), n = bcNudge(now);
+        const lines = ["Type what your bank app shows and I'll tell you if I missed anything. It takes about 10 seconds."];
+        for(const a of BC_ACCTS) lines.push(a.name + ": " + (bc.checks[a.k] ? "checked " + bcAgo(bc.checks[a.k].at, now) : "not checked yet") + ".");
+        return maCard({ label: maLab("Balance check"), lines, actions: [maA("Open Balance check", () => maLeave(() => bcOpen(n ? n.a.k : undefined)))] });
+      }
+    }catch(e){ console.warn("balance check (ask):", e && e.message); }
+    return run.apply(this, arguments);
+  };
+  window.maRun = maRun;
+}
 
 /* ---------- v14.17 stream b (bx): wow layer. Looks and feel only: no money is read or changed here, except the read-only "Spent today" chip. ---------- */
 (function bxInit(){
