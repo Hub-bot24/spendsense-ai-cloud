@@ -4218,7 +4218,7 @@ input:focus,select:focus,textarea:focus{border-color:rgba(var(--tone-rgb),.95);b
 .hx-key{display:inline-flex;align-items:center;gap:9px;margin:6px 0 2px;font-size:var(--fs-foot);font-weight:550;color:var(--text-2)}
 .hx-key i{position:relative;display:block;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(8,11,22,.9),0 0 0 4.5px rgba(var(--ink-rgb),.5)}
 .hx-hero.hx-empty .hx-stage .ds-empty{margin:2px 0 0}
-.hx-hero.hx-empty .hx-run{display:none}
+.hx-hero.hx-empty .hx-run,#home:has(#heroCard.hx-empty) #hx-run{display:none}
 
 /* the runway: a sunken glass well inside the hero */
 .hx-run{margin:12px 0 0;padding:14px 14px 4px;border-radius:24px;background:rgba(var(--bg-rgb),.5);box-shadow:inset 0 0 0 1px rgba(var(--ink-rgb),.07),inset 0 2px 10px rgba(0,0,0,.35)}
@@ -5215,7 +5215,7 @@ body.dsPaused #acBody .wLinkBtn.wWarn::before{animation:none}
 .hx-hero.hx-empty .hx-add{display:none}
 /* V5: planned strip: a clear gap, larger status text */
 #home.hx-on #heroCard.hx-hero .heroMain{padding-top:18px}
-#home.hx-on #heroCard.hx-hero .hx-run{margin-bottom:6px}
+
 #heroCard[data-hx="over"] .hxNote{color:#FFC2D0;font-size:15px;font-weight:600}
 #heroCard[data-hx="none"] .hxNote[role="button"]{display:inline-flex;min-height:44px;padding:0 16px;border-radius:var(--r-pill);background:rgba(var(--ink-rgb),.08);box-shadow:inset 0 0 0 1px rgba(var(--ink-rgb),.14);color:var(--text);font-weight:700;cursor:pointer}
 
@@ -5364,40 +5364,40 @@ button.mcSortBar b{font-family:var(--ds-num);letter-spacing:-.02em}
 
 
 /* tile styles re-scoped from "#home > #acHomeTile" to the hero dock */
-#heroCard .zDock #acHomeTile{grid-column:auto;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-areas:"icon body amt chev";align-items:center;gap:0 10px;min-height:72px;margin:6px 0 0;padding:10px 14px 10px 12px;border-radius:var(--r-xl);
+#home .zDock #acHomeTile{grid-column:auto;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-areas:"icon body amt chev";align-items:center;gap:0 10px;min-height:72px;margin:6px 0 0;padding:10px 14px 10px 12px;border-radius:var(--r-xl);
   --tone-rgb:var(--p-acama-rgb);border:1px solid rgba(var(--p-acama-rgb),.3);
   background:radial-gradient(110% 160% at 0% 0%,rgba(var(--p-acama-rgb),.26),transparent 62%),linear-gradient(180deg,var(--surface-2),var(--surface))}
-#heroCard .zDock #acHomeTile .miniIcon{grid-area:icon;width:44px;height:44px;margin:0;border-radius:50%;background:linear-gradient(145deg,#FFB3DA,#FF7DB8);color:#3A0D26;box-shadow:0 8px 20px -6px rgba(var(--p-acama-rgb),.7),inset 0 1px 0 rgba(255,255,255,.5)}
-#heroCard .zDock #acHomeTile .miniIcon .ic{width:23px;height:23px;stroke:#3A0D26}
-#heroCard .zDock #acHomeTile .miniBody{grid-area:body;margin:0}
-#heroCard .zDock #acHomeTile .miniName{font-size:var(--fs-lg);font-weight:720;line-height:1.15;overflow-wrap:normal;word-break:normal}
-#heroCard .zDock #acHomeTile .small{font-size:var(--fs-foot);line-height:1.25}
-#heroCard .zDock #acHomeTile .amount{grid-area:amt;margin:0;text-align:right;font-family:var(--ds-num);font-size:clamp(19px,5.6vw,23px);font-weight:800;letter-spacing:-.04em;color:#FFD0E8;white-space:nowrap}
-#heroCard .zDock #acHomeTile .amount.acNeg{color:var(--bad-text)}
-#heroCard .zDock #acHomeTile > .chev{grid-area:chev;margin:0;align-self:center;color:rgba(var(--p-acama-rgb),.9)}
+#home .zDock #acHomeTile .miniIcon{grid-area:icon;width:44px;height:44px;margin:0;border-radius:50%;background:linear-gradient(145deg,#FFB3DA,#FF7DB8);color:#3A0D26;box-shadow:0 8px 20px -6px rgba(var(--p-acama-rgb),.7),inset 0 1px 0 rgba(255,255,255,.5)}
+#home .zDock #acHomeTile .miniIcon .ic{width:23px;height:23px;stroke:#3A0D26}
+#home .zDock #acHomeTile .miniBody{grid-area:body;margin:0}
+#home .zDock #acHomeTile .miniName{font-size:var(--fs-lg);font-weight:720;line-height:1.15;overflow-wrap:normal;word-break:normal}
+#home .zDock #acHomeTile .small{font-size:var(--fs-foot);line-height:1.25}
+#home .zDock #acHomeTile .amount{grid-area:amt;margin:0;text-align:right;font-family:var(--ds-num);font-size:clamp(19px,5.6vw,23px);font-weight:800;letter-spacing:-.04em;color:#FFD0E8;white-space:nowrap}
+#home .zDock #acHomeTile .amount.acNeg{color:var(--bad-text)}
+#home .zDock #acHomeTile > .chev{grid-area:chev;margin:0;align-self:center;color:rgba(var(--p-acama-rgb),.9)}
 @media (max-width:370px){
-#heroCard .zDock #acHomeTile{grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-areas:"icon body amt chev";min-height:72px;padding:10px 12px 10px 10px}
-#heroCard .zDock #acHomeTile .amount{margin:0;text-align:right}
-#heroCard .zDock #acHomeTile > .chev{margin:0;align-self:center}
-#heroCard .zDock #acHomeTile .miniBody{margin:0}
+#home .zDock #acHomeTile{grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-areas:"icon body amt chev";min-height:72px;padding:10px 12px 10px 10px}
+#home .zDock #acHomeTile .amount{margin:0;text-align:right}
+#home .zDock #acHomeTile > .chev{margin:0;align-self:center}
+#home .zDock #acHomeTile .miniBody{margin:0}
 }
 
 /* ===== z: Home first screen (U1/U3/U4/U5) ===== */
 /* tile + Ask live inside the hero, right under Add purchase */
-#heroCard .zDock{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:6px 0 0;position:relative;z-index:1}
-#heroCard .zDock #acHomeTile{margin:0;border-radius:var(--r-lg);min-height:62px;padding-top:8px;padding-bottom:8px}
-#heroCard .zDock .maRow{margin:0;background:rgba(var(--bg-rgb),.5);box-shadow:inset 0 0 0 1px rgba(var(--ink-rgb),.1),inset 0 2px 10px rgba(0,0,0,.3)}
+#home .zDock{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:6px 0 0;position:relative;z-index:1}
+#home .zDock #acHomeTile{margin:0;border-radius:var(--r-lg);min-height:62px;padding-top:8px;padding-bottom:8px}
+#home .zDock .maRow{margin:0;background:rgba(var(--bg-rgb),.5);box-shadow:inset 0 0 0 1px rgba(var(--ink-rgb),.1),inset 0 2px 10px rgba(0,0,0,.3)}
 #home.hx-on #heroCard.hx-hero{padding-bottom:0}
 #home.hx-on #heroCard.hx-hero .hx-stage .ds-gauge{max-width:248px;margin-left:auto;margin-right:auto;margin-top:6px}
 #home.hx-on #heroCard.hx-hero .hx-add{margin:8px auto 2px}
 /* runway: stats stay, the chart opens on tap */
-#home.hx-on #heroCard .hx-run{margin-top:12px;padding-top:4px}
-#home.hx-on #heroCard .hx-run__head{min-height:44px;align-items:center;cursor:pointer;margin-bottom:0;-webkit-tap-highlight-color:transparent}
-#home.hx-on #heroCard .hx-run__head .hx-cap::after{content:"";display:inline-block;width:7px;height:7px;margin:0 0 3px 9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .25s var(--ease,ease)}
-#home.hx-on #heroCard .hx-run.zOpen .hx-run__head .hx-cap::after{transform:rotate(-135deg);margin-bottom:-2px}
-#home.hx-on #heroCard .hx-run:not(.zOpen) #hx-run-chart{display:none}
-#home.hx-on #heroCard .hx-run:not(.zOpen) .hx-stats{margin-top:0}
-#home.hx-on #heroCard .hx-stats > div{padding:9px 8px 11px 14px}
+#home.hx-on #hbp-spending .hx-run{margin-top:12px;padding-top:4px}
+#home.hx-on #hbp-spending .hx-run__head{min-height:44px;align-items:center;cursor:pointer;margin-bottom:0;-webkit-tap-highlight-color:transparent}
+#home.hx-on #hbp-spending .hx-run__head .hx-cap::after{content:"";display:inline-block;width:7px;height:7px;margin:0 0 3px 9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .25s var(--ease,ease)}
+#home.hx-on #hbp-spending .hx-run.zOpen .hx-run__head .hx-cap::after{transform:rotate(-135deg);margin-bottom:-2px}
+#home.hx-on #hbp-spending .hx-run:not(.zOpen) #hx-run-chart{display:none}
+#home.hx-on #hbp-spending .hx-run:not(.zOpen) .hx-stats{margin-top:0}
+#home.hx-on #hbp-spending .hx-stats > div{padding:9px 8px 11px 14px}
 #home.hx-on #heroCard.hx-hero .heroMain{padding-top:10px;margin-top:8px}
 #home.hx-on #heroCard.hx-hero .hxHeroFoot{margin-top:10px}
 #home .mbNow{margin:8px 0 10px;padding:10px 14px 12px}
@@ -5406,22 +5406,22 @@ button.mcSortBar b{font-family:var(--ds-num);letter-spacing:-.02em}
 .budgetEdit{position:relative}
 .budgetEdit::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%)}
 #fuelSetBudgetBtn{min-height:44px}
-@media (prefers-reduced-motion:reduce){#home.hx-on #heroCard .hx-run__head .hx-cap::after{transition:none}}
+@media (prefers-reduced-motion:reduce){#home.hx-on #hbp-spending .hx-run__head .hx-cap::after{transition:none}}
 
 #home .mbNow .mbActs{margin-top:8px}
 #home .mbNow .mbActs button{min-height:48px;height:48px}
 #home.hx-on #heroCard.hx-hero{padding-top:16px}
 #home .mbNow .mbHead{margin-bottom:0}
 #home.hx-on #heroCard .hx-stage .ds-gauge__num{font-size:41px!important}
-#heroCard .zDock #acHomeTile{grid-template-columns:auto minmax(0,1fr) auto auto;gap:0 10px}
-#heroCard .zDock #acHomeTile .miniIcon{width:40px;height:40px}
-#heroCard .zDock #acHomeTile .miniName{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#heroCard .zDock #acHomeTile .small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#heroCard .zDock #acHomeTile .amount{font-size:clamp(18px,5.2vw,21px)}
-#heroCard .zDock #acHomeTile > .chev{display:none}
-#heroCard .zDock #acHomeTile{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"icon body amt";padding-right:14px}
-#heroCard .zDock #acHomeTile .amount{font-size:clamp(17px,5vw,20px)}
-#heroCard .zDock #acHomeTile .small{font-size:12.5px}
+#home .zDock #acHomeTile{grid-template-columns:auto minmax(0,1fr) auto auto;gap:0 10px}
+#home .zDock #acHomeTile .miniIcon{width:40px;height:40px}
+#home .zDock #acHomeTile .miniName{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#home .zDock #acHomeTile .small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#home .zDock #acHomeTile .amount{font-size:clamp(18px,5.2vw,21px)}
+#home .zDock #acHomeTile > .chev{display:none}
+#home .zDock #acHomeTile{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"icon body amt";padding-right:14px}
+#home .zDock #acHomeTile .amount{font-size:clamp(17px,5vw,20px)}
+#home .zDock #acHomeTile .small{font-size:12.5px}
 /* budget cards: a shorter jar so the card does not leave an empty gap */
 #home.hx-on .bucketCard{padding:14px 16px}
 #home.hx-on .bucketCard > .hx-capw{width:54px;margin:0 0 0 -2px}
@@ -5814,6 +5814,122 @@ a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,
 @media (max-width:374px){:is(#debit,#future,#south,#savings) .itemRow > .catIcon.kindTile{width:44px;height:44px;border-radius:14px}:is(#debit,#future,#south,#savings) .itemRow > .catIcon.kindTile .ic{width:23px;height:23px}.itemRow + .itemRow:has(> .kindTile)::before{left:56px}}
 
 /* @@V14-CSS */
+
+/* ================= v14.22: Home tabs (hb). Slim Add bar, Food + Spending (with the Fuel slice) on top, five tabs under them ================= */
+html:has(body:not([data-screen])),html:has(body[data-screen="home"]){scroll-padding-top:128px}
+/* 1. the slim bar: Add purchase + days to payday. The old hero card stays in the page (hidden) so its numbers keep being written to it */
+#home.hbOn #heroCard.hbSlim{display:block;position:relative;margin:10px 0 0;padding:0;min-height:0;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible;--hx-hero-rgb:var(--spend-rgb)}
+#home.hbOn #heroCard.hbSlim::before{content:none;display:none}
+#home.hbOn #heroCard.hbSlim > :not(.hbSlimRow){display:none!important}
+#home.hbOn .hbSlimRow{position:relative;display:flex;align-items:center;gap:12px;min-height:64px;padding:8px 8px 8px 8px;border-radius:var(--r-pill);border:1px solid rgba(var(--ink-rgb),.12);
+  background:radial-gradient(90% 160% at 0% 0%,rgba(var(--brand-1-rgb,61,220,151),.16),transparent 62%),var(--ds-glass,linear-gradient(180deg,var(--surface-2),var(--surface)));
+  box-shadow:inset 0 1px 0 rgba(var(--ink-rgb),.12),0 18px 34px -22px rgba(0,0,0,.95)}
+#home.hbOn .hbSlimRow .hx-add{flex:0 0 auto;width:auto;max-width:none;min-height:48px;height:48px;margin:0;padding:0 20px 0 16px;font-size:var(--fs-lg)}
+.hbDays{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:flex-end;gap:7px;padding-right:10px;text-align:right}
+.hbDaysTx{max-width:100%;font-size:var(--fs-body);font-weight:680;letter-spacing:-.01em;line-height:1.15;color:var(--text)}
+@media (max-width:380px){.hbDaysTx{font-size:calc(var(--fs-body) - 1.5px)}#home.hbOn .hbSlimRow .hx-add{padding:0 16px 0 12px;font-size:var(--fs-body)}#home.hbOn .hbSlimRow{gap:8px}}
+.hbPayBar{display:block;width:100%;max-width:120px;height:4px;border-radius:4px;background:rgba(var(--ink-rgb),.12);overflow:hidden}
+.hbPayBar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#3DDC97,#38BDF8)}
+body:has(#wsSeg[data-ws="second"]) .hbPayBar i{background:linear-gradient(90deg,#B197FC,#F0ABFC)}
+
+/* 2. Food + Spending first */
+#home.hbOn .hbBuckets .trackLegend{padding:14px 2px 8px}
+#home.hbOn .hbBuckets .bucketCard{margin-bottom:12px}
+#home.hbOn .bucketCard.spending #fuelCard{display:none!important}
+.hbFuelRow{grid-column:1 / -1;display:grid;gap:12px;margin-top:12px;min-width:0}
+.hbSplit{position:relative;height:16px;border-radius:99px;background:rgba(var(--ink-rgb),.09);box-shadow:inset 0 1px 3px rgba(0,0,0,.55),inset 0 0 0 1px rgba(var(--ink-rgb),.06)}
+.hbSplit::before{content:"";position:absolute;left:0;right:0;top:-14px;bottom:-14px}
+.hbSplit[hidden]{display:none}
+.hbClip{position:absolute;inset:0;border-radius:inherit;overflow:hidden}
+.hbSeg{position:absolute;top:0;bottom:0;display:block;width:0}
+.hbSeg[hidden]{display:none}
+.hbBlue{background:linear-gradient(90deg,rgba(var(--tone-rgb),.7),rgb(var(--tone-rgb)));box-shadow:0 0 14px -2px rgba(var(--tone-rgb),.8)}
+.hbFuelUsed{background:linear-gradient(90deg,#FFC08A,rgb(var(--fuel-rgb)));box-shadow:0 0 14px -2px rgba(var(--fuel-rgb),.9)}
+.hbFuelRes{background:repeating-linear-gradient(135deg,rgba(var(--fuel-rgb),.62) 0 5px,rgba(var(--fuel-rgb),.2) 5px 10px);box-shadow:inset 0 0 0 1.5px rgba(var(--fuel-rgb),.75);border-radius:99px}
+.hbPace{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1.5px;border-radius:2px;background:#fff;box-shadow:0 0 0 2px rgba(8,11,22,.85);pointer-events:none}
+.hbFuelBtns{display:flex;align-items:center;gap:10px;min-width:0}
+#home .hbFuelChip{flex:1 1 auto;width:auto;min-width:0;min-height:48px;height:auto;margin:0;padding:6px 12px 6px 14px;justify-content:flex-start;gap:12px;border-radius:16px;text-align:left;font-weight:600;color:var(--text);
+  background:linear-gradient(135deg,rgba(var(--fuel-rgb),.2),rgba(var(--fuel-rgb),.07));box-shadow:inset 0 0 0 1px rgba(var(--fuel-rgb),.42),0 10px 22px -14px rgba(var(--fuel-rgb),.8)}
+#home .hbFuelChip:active{transform:scale(.98)}
+.hbFuelDot{flex:0 0 auto;width:12px;height:12px;border-radius:50%;background:rgb(var(--fuel-rgb));box-shadow:0 0 0 4px rgba(var(--fuel-rgb),.22),0 0 12px rgba(var(--fuel-rgb),.8)}
+.hbFuelTx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+.hbFuelTx b{font-size:var(--fs-body);font-weight:720;letter-spacing:-.01em;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hbFuelTx small{font-size:var(--fs-foot);font-weight:560;color:var(--text-2);line-height:1.2}
+.hbFuelOver .hbFuelTx small{color:var(--bad-text)}
+.hbFuelChip > .ic{opacity:.6;width:18px;height:18px}
+#home .hbFuelAdd{flex:0 0 auto;width:48px;min-width:48px;height:48px;min-height:48px;margin:0;padding:0;border-radius:50%;color:var(--on-accent);background:linear-gradient(145deg,rgb(var(--fuel-rgb)),rgba(var(--fuel-rgb),.72));box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 22px -8px rgba(var(--fuel-rgb),.85)}
+#home .hbFuelAdd .ic{width:23px;height:23px;stroke-width:2.8}
+#home .hbFuelAdd:active{transform:scale(.88) rotate(90deg)}
+.hbNoSlice .hbSplit{display:none}
+
+/* 3. the sticky tab bar */
+.hbTabs{position:sticky;top:calc(46px + env(safe-area-inset-top));z-index:12;margin:0 0 12px;padding:6px 0 8px;isolation:isolate}
+.hbTabs::before{content:"";position:absolute;z-index:-1;left:-12px;right:-12px;top:-6px;bottom:0;pointer-events:none;opacity:0;transition:opacity .2s;background:linear-gradient(180deg,rgba(var(--bg-rgb),.97) 0,rgba(var(--bg-rgb),.94) 74%,rgba(var(--bg-rgb),0))}
+.hbTabs.hbStuck::before{opacity:1}
+@media (min-width:375px){.hbTabs::before{left:-16px;right:-16px}}
+.hbTrack{position:relative;display:flex;gap:0;padding:4px;border-radius:24px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;
+  background:rgba(16,23,42,.82);-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px);
+  box-shadow:inset 0 0 0 1px rgba(var(--ink-rgb),.13),inset 0 1px 0 rgba(var(--ink-rgb),.1),0 16px 34px -14px rgba(0,0,0,.9)}
+.hbTrack::-webkit-scrollbar{display:none}
+.hbThumb{position:absolute;left:0;top:4px;bottom:4px;width:0;border-radius:20px;pointer-events:none;background:var(--brand-grad);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 20px -8px rgba(56,189,248,.75);transition:transform .45s var(--ds-spring,cubic-bezier(.2,.9,.3,1.15)),width .3s var(--ds-out,ease)}
+body:has(#wsSeg[data-ws="second"]) .hbThumb{background:linear-gradient(135deg,#B197FC,#F0ABFC);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 20px -8px rgba(177,151,252,.8)}
+#home .hbTab{position:relative;z-index:1;flex:1 0 auto;width:auto;min-width:58px;min-height:52px;height:52px;margin:0;padding:5px 8px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  border-radius:20px;background:none;box-shadow:none;color:var(--text-2);font-size:calc(var(--fs-foot) - 1px);font-weight:720;letter-spacing:-.005em;line-height:1.15;-webkit-tap-highlight-color:transparent;transition:color .25s}
+#home .hbTab .ic{width:20px;height:20px;stroke-width:2}
+#home .hbTab.on,#home .hbTab[aria-selected="true"]{color:var(--on-accent)}
+#home .hbTab:active{transform:scale(.94)}
+.hbLbl{white-space:nowrap}
+.hbBadge{position:absolute;top:3px;left:calc(50% + 6px);display:none;box-sizing:border-box;min-width:18px;height:18px;padding:0 5px;border-radius:9px;font-size:11px;font-weight:800;line-height:18px;text-align:center;letter-spacing:0;color:#1A1203;background:var(--warn,#FFB84D);box-shadow:0 0 0 2px rgba(16,23,42,.95)}
+.hbBadge[data-k="n"]{display:block}
+.hbBadge[data-k="dot"]{display:block;min-width:0;width:10px;height:10px;padding:0;top:5px;left:calc(50% + 9px);font-size:0}
+.hbPanels{min-width:0}
+.hbPanel[hidden]{display:none!important}
+.hbPanel > :last-child{margin-bottom:12px}
+@media (prefers-reduced-motion:no-preference){
+  .hbPanel.hbIn{animation:hbSlide .36s var(--ds-out,cubic-bezier(.2,.8,.2,1)) both}
+}
+@keyframes hbSlide{from{opacity:0;transform:translateX(var(--hb-dx,18px))}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.hbThumb{transition:none}.hbTabs::before{transition:none}}
+
+/* 4. what lives in the tabs */
+#hbp-bills .homeTotalsGrid,#hbp-plan .homeTotalsGrid{grid-template-columns:minmax(0,1fr)}
+#hbp-today .zDock{margin:0 0 12px}
+#hbp-today .zDock:empty{display:none}
+#hbp-today > #whAskCard,#hbp-today > #copyFromMainCard{margin-top:0}
+#hbp-spending > .hx-run{margin:0 0 12px}
+#hbp-ask > .maRow{margin:0 0 12px}
+#home .hbLink{display:flex;align-items:center;justify-content:flex-start;gap:12px;width:100%;min-height:64px;height:auto;margin:0 0 12px;padding:8px 14px 8px 12px;border-radius:var(--r-lg);text-align:left;font-weight:650;color:var(--text);
+  background:var(--ds-glass,var(--surface));box-shadow:inset 0 0 0 1px var(--hairline-2),var(--e1)}
+#home .hbLink:active{transform:scale(.99)}
+.hbLinkIc{flex:0 0 auto;display:grid;place-items:center;width:44px;height:44px;border-radius:14px;color:#fff;background:linear-gradient(145deg,rgba(var(--spend-rgb),.95),rgba(var(--spend-rgb),.55))}
+.hbLinkIc .ic{width:22px;height:22px}
+.hbLinkTx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+.hbLinkTx b{font-size:var(--fs-lg);font-weight:700}
+.hbLinkTx small{font-size:var(--fs-foot);font-weight:500;color:var(--text-2)}
+.hbLink > .ic{opacity:.6}
+.hbPlanLeft{cursor:pointer;padding:16px 16px 6px}
+.hbPlanGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:8px -16px 0;border-top:1px solid var(--hairline)}
+.hbPlanGrid > div{display:flex;flex-direction:column;gap:3px;min-width:0;padding:11px 8px 12px 16px}
+.hbPlanGrid > div + div{border-left:1px solid var(--hairline)}
+.hbPlanGrid small{font-size:var(--fs-micro);font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);white-space:nowrap}
+.hbPlanGrid b{font-family:var(--ds-num);font-size:clamp(16px,4.8vw,20px);font-weight:760;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--text)}
+.hbPlanGrid b.bad{color:var(--bad-text)}
+
+/* 5. tiles in a single column become rows (the Acama row look), and small fixes found on screenshots */
+#home #hbp-bills .miniTotal,#home #hbp-plan .miniTotal{grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-areas:"icon body amt chev";grid-template-rows:auto;align-items:center;gap:0 12px;min-height:76px;padding:12px 14px}
+#home #hbp-bills .homeTotalsGrid,#home #hbp-plan .homeTotalsGrid{gap:10px}
+#home #hbp-bills .miniTotal .miniBody,#home #hbp-plan .miniTotal .miniBody{margin-top:0}
+#home #hbp-bills .miniTotal .amount,#home #hbp-plan .miniTotal .amount{margin-top:0;text-align:right}
+#home #hbp-bills .miniTotal > .chev,#home #hbp-plan .miniTotal > .chev{margin-top:0;align-self:center}
+#home #hbp-bills .miniTotal .miniIcon,#home #hbp-plan .miniTotal .miniIcon{width:44px;height:44px;border-radius:14px}
+#home #hbp-bills .miniTotal .miniIcon .ic,#home #hbp-plan .miniTotal .miniIcon .ic{width:22px;height:22px}
+#home #hbp-bills .miniTotal.future.bpOn,#home #hbp-bills .miniTotal.future.bpAsk{grid-template-areas:"icon body amt chev" ". chip chip chip"}
+#home #hbp-bills .miniTotal.future.bpOn > .chev{display:block}
+#home #hbp-bills .miniTotal > .bpChip{grid-area:chip;justify-self:start;margin-top:6px}
+#home #hbp-ask > #hbReportCard{margin:0 0 12px}
+#home.hbOn .bucketCard.spending > .hx-spk{display:none}
+#home.hbOn .hbBuckets .bucketCard > .projLine{margin-top:8px;padding-top:8px}
 </style>
 </head>
 <body>
@@ -5980,7 +6096,7 @@ a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,
         </div>
       </div>
 
-      <div class="bucketCard fuel" id="fuelCard" onclick="openEntries('spending','Fuel')" role="button" tabindex="0" aria-label="Open Fuel Entries">
+      <div class="bucketCard fuel" id="fuelCard" onclick="event.stopPropagation();openEntries('spending','Fuel')" role="button" tabindex="0" aria-label="Open Fuel Entries">
         <div class="trackHead fuelHead">
           <div class="titleLine"><span class="icon"><svg class="ic"><use href="#i-fuel"/></svg></span><span class="trackName"><b>Fuel<svg class="ic chev" aria-hidden="true"><use href="#i-chev-r"/></svg></b><small class="fuelTag">Part of Spending</small></span></div>
           <span class="paceText" id="homeFuelPace">On track</span>
@@ -6012,7 +6128,7 @@ a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,
         <div class="btnRow"><button class="yellow" onclick="openRecap(-1)">See recap</button><button class="ghost" onclick="hideRecapCard()">Hide</button></div>
       </div>
 
-      <div class="reportWideCard" onclick="showScreen('budget')" role="button" tabindex="0" aria-label="Open Report">
+      <div class="reportWideCard" id="hbReportCard" onclick="showScreen('budget')" role="button" tabindex="0" aria-label="Open Report">
         <div class="reportWideHead">
           <div class="reportWideIcon"><svg class="ic"><use href="#i-chart"/></svg></div>
           <div class="reportWideTitle"><div class="label reportWideLabel">Report</div><div class="small reportWideSub">Where your income goes</div></div>
@@ -6022,7 +6138,7 @@ a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,
         <div class="small shortfallLine hidden" id="homeShortfall"></div>
       </div>
 
-      <div class="card listCard">
+      <div class="card listCard" id="hbBillsCard">
         <div class="label">Other planned totals</div>
         <div class="homeTotalsGrid">
           <div class="miniTotal fixed" onclick="showScreen('debit')" role="button" tabindex="0" aria-label="Open Fixed Debit">
@@ -6775,7 +6891,7 @@ const WORKSPACES = {
   main:   { prefix:"",        title:"Hugo Budget" },
   second: { prefix:"second_", title:"Hugo Budget · Second" }
 };
-const APP_VERSION = "v14.21";
+const APP_VERSION = "v14.22";
 appVersionTop.textContent = APP_VERSION;
 let workspace = "main";
 try{ if(WORKSPACES[localStorage.getItem("hbWorkspace")]) workspace = localStorage.getItem("hbWorkspace"); }catch(e){}
@@ -10495,7 +10611,7 @@ function projRenderBanner(res){
   box.dataset.tone = tone;
   // Sits right under the Home ring so it is seen first (it is still above the Recent activity card in the page).
   const legend = document.querySelector("#home .trackLegend");
-  if(legend && box.nextElementSibling !== legend) legend.insertAdjacentElement("beforebegin", box);
+  if(legend && box.nextElementSibling !== legend && !document.getElementById("home").classList.contains("hbOn")) legend.insertAdjacentElement("beforebegin", box);
   box.classList.remove("hidden");
   if(was !== tone) projPlay(box);
 }
@@ -17657,7 +17773,7 @@ window.mcWarnPick = function(what){
     if(seen || $("hx-new")) return;
     const hero = $("heroCard"); if(!hero) return;
     hero.insertAdjacentHTML("afterend", '<div class="hx-new ds-rise" id="hx-new" style="--i:4"><span class="hx-new__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5l2 5.5 5.5 2-5.5 2-2 5.5-2-5.5-5.5-2 5.5-2z"/></svg></span>' +
-      '<div class="hx-new__t"><b>A fresh look</b><span>Your money left is now one big dial. Tap + to add a purchase.</span></div><button type="button" class="ds-btn--secondary" id="hx-new-x">Got it</button></div>');
+      '<div class="hx-new__t"><b>A fresh look</b><span>Food and Spending are at the top now. Tap a tab for the rest.</span></div><button type="button" class="ds-btn--secondary" id="hx-new-x">Got it</button></div>');
     $("hx-new-x").addEventListener("click", () => {
       try{ localStorage.setItem(SEEN, "1"); }catch(e){}
       const c = $("hx-new"); if(c) c.remove();
@@ -18449,6 +18565,20 @@ V14_ALWAYS.push(() => { try{ const t = document.getElementById("appTitle"); if(t
       const hero = document.getElementById("heroCard"); if(!hero) return;
       const tile = document.getElementById("acHomeTile"), ask = document.getElementById("maRow"), nw = document.getElementById("hx-new");
       const stage = hero.querySelector(".hx-stage"), run = document.getElementById("hx-run");
+      const hb = document.getElementById("home").classList.contains("hbOn");   // v14.22 tabs: the tabs mapper places the cards; only the runway toggle is set up here
+      if(hb){
+        if(run && !run.dataset.zInit){
+          run.dataset.zInit = "1";
+          const hd = run.querySelector(".hx-run__head");
+          if(hd){
+            hd.setAttribute("role", "button"); hd.setAttribute("tabindex", "0"); hd.setAttribute("aria-expanded", "false");
+            const tg = function(){ const o = run.classList.toggle("zOpen"); hd.setAttribute("aria-expanded", o ? "true" : "false"); };
+            hd.addEventListener("click", tg);
+            hd.addEventListener("keydown", function(e){ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); tg(); } });
+          }
+        }
+        return;
+      }
       if(stage && run){
         let dock = hero.querySelector(".zDock");
         if(!dock){ dock = document.createElement("div"); dock.className = "zDock"; run.insertAdjacentElement("beforebegin", dock); }
@@ -19010,7 +19140,9 @@ function bcRenderHome(){
     }
     row.classList.toggle("hidden", !show);
     const ask = document.getElementById("maRow");   // under the Ask bar (inside the gauge card's dock), so Home gets no new card
-    if(ask && row.previousElementSibling !== ask) ask.insertAdjacentElement("afterend", row);
+    const tabDock = document.querySelector("#home.hbOn .zDock");   // v14.22 tabs: the row lives in the Today tab's dock
+    if(tabDock){ if(row.parentNode !== tabDock) tabDock.appendChild(row); }
+    else if(ask && row.previousElementSibling !== ask) ask.insertAdjacentElement("afterend", row);
     else if(!ask && !row.parentNode){ const hero = document.getElementById("heroCard"); if(hero) hero.insertAdjacentElement("afterend", row); }
     if(!show) return;
     const v = bcRowHtml(Date.now());
@@ -19067,7 +19199,7 @@ V14_HOME_RENDERERS.push(bcRenderHome);
   ];
   const STEPS = [
     ["Ask Hugo", "Just ask", "Type a question into the Ask bar, like \"can we afford $80 shoes?\" Hugo checks your plan and answers in plain words. You can add a purchase the same way."],
-    ["Your gauge", "See what's left", "The big gauge shows what you can still spend today. Green means you're on track. It moves as soon as anyone adds a purchase."],
+    ["Your budgets", "See what's left", "Food and Spending sit at the top. Each bar fills as you spend, and the tabs below hold everything else. It moves as soon as anyone adds a purchase."],
     ["Who made it", "Know who spent what", "Every purchase shows who tapped their phone or who added it by hand. No guessing, no blame, just a clear picture."],
     ["Joint account", "One account, no paying across", "With a joint account, both pays land in the same place, so nobody has to pay across. You can switch it on in App Status. Nothing changes until you do."]
   ];
@@ -19679,6 +19811,271 @@ V14_HOME_RENDERERS.push(bcRenderHome);
   }catch(e){}
   mount(); updAfterBoot();
 })();
+
+
+/* ===== hb (v14.22): Home tabs. Display only: nothing here reads or changes money data except one read-only Fuel figure pair that Home already shows.
+   Home is now: a slim Add bar, the Food and Spending cards (Fuel is a coloured slice inside Spending), then five tabs (Today, Spending, Bills, Plan, Ask).
+   Every old Home card is kept and still drawn by its own renderer; this block only moves each one into a tab after every render (id -> tab table below). ===== */
+(function hbInit(){
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const home = $("home"); if(!home) return;
+  const LS = "xgTab", KIDS = ["heroCard", "hbBuckets", "hbTabs", "hbPanels"];
+  const icoUse = n => '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-' + n + '"/></svg>';
+  const TABS = [
+    ["today", "Today", icoUse("bolt")],
+    ["spending", "Spending", icoUse("card")],
+    ["bills", "Bills", icoUse("receipt")],
+    ["plan", "Plan", icoUse("chart")],
+    ["ask", "Ask", '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3.5l1.9 5.3 5.3 1.9-5.3 1.9L10 17.9l-1.9-5.3L2.8 10.7l5.3-1.9z"/><path d="M18 14l.9 2.5 2.5.9-2.5.9L18 20.8l-.9-2.5-2.5-.9 2.5-.9z"/></svg>']
+  ];
+  /* card id -> tab (the order inside a tab is the order of this list). A card that is not listed and turns up as a child of #home goes to Today.
+     A card can also say where it belongs with data-hb-tab="spending" and so on. */
+  const MAP = {
+    today: ["whAskCard", "copyFromMainCard", "hx-new", "mbNow", "projHeadsUp", "inboxCard", "bkNag", "hbDock", "axWhoCard", "axJoinRow", "payCard", "setupCard"],
+    spending: ["mcHome", "hx-run", "insHomeCard", "activityCard", "bBadAmt"],
+    bills: ["hbBillsCard"],
+    plan: ["hbPlanLeft", "hbSavingsCard", "mbLandRow", "recapCard"],
+    ask: ["maRow", "hbReportCard", "hbEntriesLink", "installCard", "hbStatusCard"]
+  };
+  const lsGet = k => { try{ return localStorage.getItem(k); }catch(e){ return null; } };
+  const lsSet = (k, v) => { try{ localStorage.setItem(k, v); }catch(e){} };
+  const calm = () => { try{ return matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){ return false; } };
+  const mon = n => money(n).replace(/\.00$/, "");
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  let cur = (() => { const v = lsGet(LS); return TABS.some(t => t[0] === v) ? v : "today"; })();
+
+  /* ---- one-time structure (runs when the script loads; everything below is safe to repeat) ---- */
+  function build(){
+    if(home.classList.contains("hbOn")) return;
+    const hero = $("heroCard"), grid = home.querySelector(".dailyGrid"), legend = home.querySelector(".trackLegend"), fuel = $("fuelCard"), spend = home.querySelector(".bucketCard.spending");
+    if(!hero || !grid || !spend) return;
+    // slim bar: Add purchase + days to payday
+    hero.classList.add("hbSlim");
+    hero.insertAdjacentHTML("beforeend", '<div class="hbSlimRow"><span class="hbDays" id="hbDays" role="status"></span></div>');
+    // Food + Spending (and its Fuel slice) at the top
+    const bk = document.createElement("div"); bk.id = "hbBuckets"; bk.className = "hbBuckets";
+    hero.insertAdjacentElement("afterend", bk);
+    if(legend) bk.appendChild(legend);
+    bk.appendChild(grid);
+    // Fuel stays in the page as a hidden data holder (its numbers are still written to it); the visible Fuel is the slice
+    if(fuel) spend.appendChild(fuel);
+    // the tab bar
+    const nav = document.createElement("nav"); nav.id = "hbTabs"; nav.className = "hbTabs"; nav.setAttribute("aria-label", "Home sections");
+    nav.innerHTML = '<div class="hbTrack" role="tablist" id="hbTrack"><i class="hbThumb" id="hbThumb" aria-hidden="true"></i>' +
+      TABS.map(t => '<button type="button" class="hbTab" role="tab" id="hbt-' + t[0] + '" data-hb-tab="' + t[0] + '" aria-controls="hbp-' + t[0] + '" aria-selected="false" tabindex="-1">' + t[2] + '<span class="hbLbl">' + t[1] + '</span><b class="hbBadge" aria-hidden="true"></b></button>').join("") + '</div>';
+    bk.insertAdjacentElement("afterend", nav);
+    const panels = document.createElement("div"); panels.id = "hbPanels"; panels.className = "hbPanels";
+    panels.innerHTML = TABS.map(t => '<section class="hbPanel" role="tabpanel" id="hbp-' + t[0] + '" aria-labelledby="hbt-' + t[0] + '" data-hb-panel="' + t[0] + '"' + (t[0] === cur ? "" : " hidden") + '></section>').join("");
+    nav.insertAdjacentElement("afterend", panels);
+    // a few cards that had no handle, or that are new in the tabs
+    const dock = document.createElement("div"); dock.className = "zDock"; $("hbp-today").appendChild(dock);   // (no id: the Balance check test reads the dock by its class)
+    const sav = home.querySelector(".miniTotal.savings");
+    if(sav){ const c = document.createElement("div"); c.className = "card listCard"; c.id = "hbSavingsCard"; c.innerHTML = '<div class="label">Savings</div><div class="homeTotalsGrid"></div>'; c.lastChild.appendChild(sav); $("hbp-plan").appendChild(c); }
+    const pl = document.createElement("div"); pl.className = "card hbPlanLeft"; pl.id = "hbPlanLeft"; pl.setAttribute("role", "button"); pl.tabIndex = 0; pl.setAttribute("aria-label", "Open the plan");
+    pl.addEventListener("click", () => { try{ showScreen("budget"); }catch(e){} });
+    pl.addEventListener("keydown", e => { if(e.key === "Enter" || e.key === " "){ e.preventDefault(); pl.click(); } });
+    pl.innerHTML = '<div class="label">Your plan this pay</div><div class="hbPlanGrid"><div><small>Income</small><b id="hbPlInc">$0</b></div><div><small>Planned</small><b id="hbPlOut">$0</b></div><div><small>Left over</small><b id="hbPlLeft">$0</b></div></div>';
+    $("hbp-plan").appendChild(pl);
+    const ent = document.createElement("button"); ent.type = "button"; ent.id = "hbEntriesLink"; ent.className = "hbLink";
+    ent.setAttribute("onclick", "openEntries('spending')");
+    ent.innerHTML = '<span class="hbLinkIc" aria-hidden="true">' + icoUse("receipt") + '</span><span class="hbLinkTx"><b>All purchases</b><small>Every Food and Spending entry</small></span>' + icoUse("chev-r");
+    $("hbp-ask").appendChild(ent);
+    // App Status (help and settings) is the last <details> on Home
+    const det = [...home.children].filter(e => e.tagName === "DETAILS" && !e.id).pop();
+    if(det) det.id = "hbStatusCard";
+    home.classList.add("hbOn");
+    wire(nav);
+  }
+
+  /* ---- tab bar behaviour ---- */
+  function wire(nav){
+    nav.addEventListener("click", e => { const b = e.target.closest(".hbTab"); if(b) select(b.dataset.hbTab, true); });
+    nav.addEventListener("keydown", e => {
+      const i = TABS.findIndex(t => t[0] === cur); let j = -1;
+      if(e.key === "ArrowRight") j = (i + 1) % TABS.length; else if(e.key === "ArrowLeft") j = (i + TABS.length - 1) % TABS.length;
+      else if(e.key === "Home") j = 0; else if(e.key === "End") j = TABS.length - 1;
+      if(j < 0) return; e.preventDefault(); select(TABS[j][0], true); const b = $("hbt-" + TABS[j][0]); if(b) b.focus();
+    });
+    let tick = false;
+    const stuck = () => { tick = false; try{ nav.classList.toggle("hbStuck", nav.getBoundingClientRect().top <= stickTop() + 1); }catch(e){} };
+    window.addEventListener("scroll", () => { if(!tick){ tick = true; requestAnimationFrame(stuck); } }, { passive: true });
+    try{ if("ResizeObserver" in window) new ResizeObserver(() => thumb(false)).observe($("hbTrack")); }catch(e){}
+    window.addEventListener("resize", () => thumb(false));
+  }
+  function thumb(anim){
+    const th = $("hbThumb"), b = $("hbt-" + cur); if(!th || !b || !b.offsetWidth) return;
+    th.style.transition = anim === false ? "none" : "";
+    th.style.width = b.offsetWidth + "px"; th.style.transform = "translateX(" + b.offsetLeft + "px)";
+    if(anim === false) void th.offsetWidth;
+    try{ const tr = $("hbTrack"), l = b.offsetLeft - 8, r = b.offsetLeft + b.offsetWidth + 8; if(tr.scrollWidth > tr.clientWidth + 1){ if(l < tr.scrollLeft) tr.scrollLeft = Math.max(0, l); else if(r > tr.scrollLeft + tr.clientWidth) tr.scrollLeft = r - tr.clientWidth; } }catch(e){}
+  }
+  function select(id, user){
+    if(!TABS.some(t => t[0] === id)) id = "today";
+    const prev = cur, dir = TABS.findIndex(t => t[0] === id) >= TABS.findIndex(t => t[0] === prev) ? 1 : -1;
+    cur = id; if(user) lsSet(LS, id);
+    TABS.forEach(t => {
+      const p = $("hbp-" + t[0]), b = $("hbt-" + t[0]), on = t[0] === id;
+      if(p){ if(on) p.removeAttribute("hidden"); else p.setAttribute("hidden", ""); }
+      if(b){ b.setAttribute("aria-selected", on ? "true" : "false"); b.tabIndex = on ? 0 : -1; b.classList.toggle("on", on); }
+    });
+    thumb(user && prev !== id && !calm() ? true : false);
+    const p = $("hbp-" + id);
+    if(user && prev !== id && p){
+      p.style.setProperty("--hb-dx", (dir * 22) + "px"); p.classList.remove("hbIn"); void p.offsetWidth; p.classList.add("hbIn");
+      // a bar that is stuck at the top: start the new tab at its top
+      try{ const nav = $("hbTabs"), bar = nav.getBoundingClientRect(), pr = p.getBoundingClientRect(), stick = stickTop();
+        if(bar.top <= stick + 2 && pr.top < bar.bottom){ window.scrollBy(0, pr.top - bar.bottom - 2); } }catch(e){}
+    }
+  }
+  function stickTop(){ const bar = $("dsBar"); const h = bar ? bar.getBoundingClientRect().height : 46; return h || 46; }
+  /* a card that sits in another tab (the backup note, the Needs a look card from a Now button or the sort sheet) is shown first, then the page scrolls to it */
+  try{
+    const sv = Element.prototype.scrollIntoView;
+    Element.prototype.scrollIntoView = function(){
+      try{ const pn = this.closest && this.closest(".hbPanel"); if(pn && pn.hidden && pn.dataset.hbPanel) select(pn.dataset.hbPanel, false); }catch(e){}
+      return sv.apply(this, arguments);
+    };
+  }catch(e){}
+  window.hbSelect = id => select(id, true);
+  window.hbState = () => ({ tab: cur });
+
+  /* ---- put every card in its tab (the same pass is safe to run any number of times) ---- */
+  function place(panelId, ids){
+    const panel = $(panelId); if(!panel) return;
+    let prev = null;
+    ids.forEach(id => {
+      const el = id === "hbDock" ? home.querySelector(".zDock") : $(id); if(!el) return;
+      const want = prev ? prev.nextElementSibling : panel.firstElementChild;
+      if(el !== want || el.parentNode !== panel) panel.insertBefore(el, prev ? prev.nextSibling : panel.firstChild);
+      prev = el;
+    });
+  }
+  function map(){
+    Object.keys(MAP).forEach(k => place("hbp-" + k, MAP[k]));
+    // the Acama row sits first in the dock, the balance row after it
+    const dock = home.querySelector(".zDock"), tile = $("acHomeTile"), bc = $("bcRow");
+    if(dock){
+      if(tile && tile.parentNode !== dock) dock.insertBefore(tile, dock.firstChild);
+      if(tile && dock.firstChild !== tile) dock.insertBefore(tile, dock.firstChild);
+      if(bc && bc.parentNode !== dock) dock.appendChild(bc);
+      if(tile && bc && tile.nextElementSibling !== bc) tile.insertAdjacentElement("afterend", bc);
+    }
+    // anything else that landed straight on Home goes to Today (or the tab it asks for)
+    [...home.children].forEach(c => {
+      if(KIDS.indexOf(c.id) >= 0 || c.tagName === "SCRIPT") return;
+      const want = c.dataset && c.dataset.hbTab, p = $("hbp-" + (TABS.some(t => t[0] === want) ? want : "today"));
+      if(p) p.appendChild(c);
+    });
+    // the old gauge look is gone: the card is a slim bar now
+    const hero = $("heroCard");
+    if(hero) ["ds-hero", "ds-sweep", "hx-hero"].forEach(c => { if(hero.classList.contains(c)) hero.classList.remove(c); });
+    const add = $("hxAddBtn"), row = hero && hero.querySelector(".hbSlimRow");
+    if(add && row && add.parentNode !== row) row.insertBefore(add, row.firstChild);
+    // the runway opens by default in the Spending tab (its toggle still works)
+    const run = $("hx-run");
+    if(run && !run.dataset.hbOpen){ run.dataset.hbOpen = "1"; run.classList.add("zOpen"); const hd = run.querySelector(".hx-run__head"); if(hd) hd.setAttribute("aria-expanded", "true"); }
+  }
+
+  /* ---- slim bar text + pay-cycle line ---- */
+  function days(){
+    const d = $("hbDays"); if(!d) return;
+    const n = daysUntilPayday(), t = n === 1 ? "Payday tomorrow" : n === 0 ? "Payday today" : n + " days to payday", pr = Math.round(cycleProgress() * 100);
+    const sig = t + "|" + pr;
+    if(d._hb !== sig){ d._hb = sig; d.innerHTML = '<span class="hbDaysTx">' + t + '</span><span class="hbPayBar" aria-hidden="true"><i style="width:' + pr + '%"></i></span>'; }
+  }
+
+  /* ---- Plan tab: the three plan figures that used to be the hero footer (same numbers: plan()) ---- */
+  function planCard(p){
+    const set = (id, v) => { const e = $(id); if(e && e.textContent !== v) e.textContent = v; };
+    set("hbPlInc", mon(p.inc)); set("hbPlOut", mon(p.inc - p.buffer)); set("hbPlLeft", (p.buffer < 0 ? "-" : "") + mon(Math.abs(p.buffer)));
+    const e = $("hbPlLeft"); if(e) e.classList.toggle("bad", p.buffer < 0);
+  }
+
+  /* ---- the Fuel slice inside the Spending card ---- */
+  function fuel(p){
+    const card = home.querySelector(".bucketCard.spending"); if(!card) return;
+    let row = $("hbFuelRow");
+    if(!row){
+      row = document.createElement("div"); row.id = "hbFuelRow"; row.className = "hbFuelRow";
+      row.innerHTML = '<div class="hbSplit" id="hbSplit" role="img"><div class="hbClip"><i class="hbSeg hbBlue"></i><i class="hbSeg hbFuelUsed" data-hb-fuel="1"></i><i class="hbSeg hbFuelRes" data-hb-fuel="1"></i></div><i class="hbPace"></i></div>' +
+        '<div class="hbFuelBtns"><button type="button" class="hbFuelChip" id="hbFuelChip"><i class="hbFuelDot" aria-hidden="true"></i><span class="hbFuelTx"><b id="hbFuelT"></b><small id="hbFuelS"></small></span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev-r"/></svg></button>' +
+        '<button type="button" class="hbFuelAdd" id="hbFuelAdd" aria-label="Add fuel purchase"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg></button></div>';
+      const anchor = card.querySelector(".hx-spk") || card.querySelector(".trackMain");
+      if(anchor) anchor.insertAdjacentElement("afterend", row); else card.appendChild(row);
+      const go = e => { e.stopPropagation(); const f = Number(data.settings.fuelBudget || 0) > 0 || fuelSpent() > 0; if(f) openEntries("spending", "Fuel"); else openFuelBudget(); };
+      $("hbFuelChip").addEventListener("click", go);
+      // the orange part of the bar opens Fuel (a finger-wide area around it); the blue part falls through to the Spending card
+      row.querySelector(".hbSplit").addEventListener("click", e => {
+        const hit = [...row.querySelectorAll("[data-hb-fuel]")].some(s => { if(s.hidden) return false; const r = s.getBoundingClientRect(); return e.clientX >= r.left - 6 && e.clientX <= r.right + 6; });
+        if(hit) go(e);
+      });
+      $("hbFuelAdd").addEventListener("click", e => { e.stopPropagation(); qaOpen({ bucket: "spending", cat: "Fuel" }); });
+    } else if(row.previousElementSibling && row.nextElementSibling && row.nextElementSibling.classList.contains("hx-spk")){
+      row.nextElementSibling.insertAdjacentElement("afterend", row);
+    }
+    const B = Number(p.spending || 0), S = Number(p.spendingSpent || 0), F = Number(data.settings.fuelBudget || 0), Fs = Math.max(0, Number(fuelSpent() || 0));
+    const left = (bz(F) - bz(Fs)) / 100, hasF = F > 0, hasSlice = (F > 0 || Fs > 0) && B > 0;
+    const a = B > 0 ? clamp(Math.max(0, S - Fs) / B, 0, 1) : 0, b = B > 0 ? clamp(Fs / B, 0, 1 - a) : 0, filled = a + b;
+    const res = B > 0 ? clamp(Math.max(0, F - Fs) / B, 0, 1 - filled) : 0, rs = Math.max(filled, 1 - res);
+    const pace = clamp(cycleProgress(), 0, 1);
+    const sp = $("hbSplit"), setW = (sel, l, w) => { const e = sp.querySelector(sel); e.style.left = (l * 100).toFixed(2) + "%"; e.style.width = (w * 100).toFixed(2) + "%"; e.hidden = !(w > 0.0005); };
+    sp.hidden = !(B > 0);
+    setW(".hbBlue", 0, a); setW(".hbFuelUsed", a, hasSlice ? b : 0); setW(".hbFuelRes", rs, hasSlice ? res : 0);
+    sp.querySelector(".hbPace").style.left = (pace * 100).toFixed(2) + "%";
+    const t = hasF ? "Fuel " + mon(F) + " set aside" : Fs > 0 ? "Fuel " + money(Fs) + " so far" : "Set a fuel budget";
+    const s = hasF ? (left >= 0 ? mon(left) + " left" : mon(-left) + " over") : Fs > 0 ? "No fuel budget set" : "Part of Spending";
+    const lab = t + ". " + s + ". Open Fuel entries.";
+    if($("hbFuelT").textContent !== t) $("hbFuelT").textContent = t;
+    if($("hbFuelS").textContent !== s) $("hbFuelS").textContent = s;
+    $("hbFuelChip").setAttribute("aria-label", hasF || Fs > 0 ? lab : "Set a fuel budget");
+    sp.setAttribute("aria-label", "Spending bar. " + mon(Math.max(0, S - Fs)) + " other spending, " + mon(Fs) + " fuel spent" + (hasF ? ", " + mon(Math.max(0, F - Fs)) + " fuel still set aside" : "") + ", of " + mon(B) + ".");
+    row.classList.toggle("hbNoSlice", !hasSlice);
+    row.classList.toggle("hbFuelOver", hasF && left < 0);
+  }
+
+  /* ---- little dots and counts on the tabs ---- */
+  function shown(id){ const e = $(id); return !!e && !e.classList.contains("hidden"); }
+  function badge(tab, n, txt){
+    const b = $("hbt-" + tab); if(!b) return;
+    const el = b.querySelector(".hbBadge"), label = TABS.find(t => t[0] === tab)[1];
+    const v = n > 0 ? (n > 9 ? "9+" : String(n)) : "", kind = n > 0 ? "n" : txt ? "dot" : "";
+    if(el.textContent !== v) el.textContent = v;
+    if(el.dataset.k !== kind) el.dataset.k = kind;
+    const al = label + (n > 0 ? ", " + n + (tab === "spending" ? " to sort" : tab === "bills" ? " to check" : " to look at") : txt ? ", " + txt : "");
+    if(b.getAttribute("aria-label") !== al) b.setAttribute("aria-label", al);
+  }
+  function badges(){
+    let n = 0;
+    try{ if(shown("inboxCard")) n = inboxHeld.length; }catch(e){ if(shown("inboxCard")) n = home.querySelectorAll("#inboxList .inboxRow").length; }
+    const mb = $("mbNow"), tone = mb && !mb.classList.contains("hidden") ? mb.dataset.tone : "";
+    const dot = ["projHeadsUp", "bkNag", "whAskCard", "copyFromMainCard", "setupCard"].some(shown) || (!!tone && tone !== "calm" && tone !== "neutral");
+    badge("today", n, dot ? "something to see" : "");
+    const so = $("mcSortBar"); let m = so && shown("mcHome") ? parseInt(so.textContent, 10) || 0 : 0;
+    if(shown("bBadAmt")) m += 1;
+    badge("spending", m, "");
+    const chip = $("bpHomeChip"), ct = chip && !chip.classList.contains("hidden") ? chip.textContent.trim() : "", cn = parseInt(ct, 10) || 0;
+    badge("bills", cn, ct ? ct.toLowerCase() : "");
+    badge("plan", 0, shown("recapCard") ? "last cycle recap" : "");
+    badge("ask", 0, "");
+  }
+
+  function hbHome(){
+    try{
+      build();
+      if(!home.classList.contains("hbOn")) return;
+      map();
+      days();
+      try{ const p = plan(); fuel(p); planCard(p); }catch(e){ console.warn("tabs fuel:", e && e.message); }
+      badges();
+      select(cur, false);
+    }catch(e){ console.warn("home tabs:", e && e.message); }
+  }
+  build();
+  if(home.classList.contains("hbOn")) select(cur, false);
+  V14_HOME_RENDERERS.push(hbHome);
+})();
+
 
 /* @@V14-JS */
 
