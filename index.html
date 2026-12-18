@@ -5763,6 +5763,25 @@ a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,
 /* Safety net: anything of ours that moves stops moving */
 @media (prefers-reduced-motion:reduce){.cxNote,.cxSpin{animation:none!important}}
 
+/* v14.19 debit order tiles: a smart icon picked from the name, in a soft gradient tile */
+#debit .itemRow > .catIcon.kindTile{--k-rgb:var(--fixed-rgb);position:relative;overflow:hidden;width:48px;height:48px;border-radius:16px;margin:0;color:rgb(var(--k-rgb));
+  background:radial-gradient(120% 90% at 18% 8%,rgba(255,255,255,.2),rgba(255,255,255,0) 55%),linear-gradient(150deg,rgba(var(--k-rgb),.42),rgba(var(--fixed-rgb),.14) 120%);
+  box-shadow:inset 0 0 0 1px rgba(var(--k-rgb),.45),inset 0 1px 0 rgba(255,255,255,.22),0 10px 20px -12px rgba(var(--k-rgb),.9)}
+#debit .itemRow > .catIcon.kindTile .ic{width:25px;height:25px;stroke-width:1.9;filter:drop-shadow(0 1px 4px rgba(var(--k-rgb),.55))}
+#debit .itemRow > .kindTile[data-kind="phone"]{--k-rgb:56,189,248} #debit .itemRow > .kindTile[data-kind="play"]{--k-rgb:192,132,252}
+#debit .itemRow > .kindTile[data-kind="house"]{--k-rgb:251,146,60} #debit .itemRow > .kindTile[data-kind="bolt"]{--k-rgb:250,204,21}
+#debit .itemRow > .kindTile[data-kind="drop"]{--k-rgb:34,211,238} #debit .itemRow > .kindTile[data-kind="wifi"]{--k-rgb:129,140,248}
+#debit .itemRow > .kindTile[data-kind="shield"]{--k-rgb:52,211,153} #debit .itemRow > .kindTile[data-kind="car"]{--k-rgb:96,165,250}
+#debit .itemRow > .kindTile[data-kind="dumbbell"]{--k-rgb:244,114,182} #debit .itemRow > .kindTile[data-kind="card"]{--k-rgb:167,139,250}
+#debit .itemRow > .kindTile[data-kind="cap"]{--k-rgb:45,212,191} #debit .itemRow > .kindTile[data-kind="receipt"]{--k-rgb:255,111,145}
+#debit .itemRow > .kindTile[data-brand="netflix"]{--k-rgb:244,63,76} #debit .itemRow > .kindTile[data-brand="stan"]{--k-rgb:59,130,246}
+#debit .itemRow > .kindTile[data-brand="spotify"]{--k-rgb:34,197,94} #debit .itemRow > .kindTile[data-brand="disney"]{--k-rgb:99,128,240}
+#debit .itemRow > .kindTile[data-brand="youtube"]{--k-rgb:255,72,72} #debit .itemRow > .kindTile[data-brand="prime"]{--k-rgb:14,165,233}
+#debit .kindTile.is-out{filter:saturate(.7);opacity:.9}
+#debit .excludedRow > .catIcon.kindTile,#debit .kindTile.is-off{filter:saturate(.15);opacity:.65}
+#debit .tag.tag-day{color:var(--text-2);background:rgba(var(--ink-rgb),.07);box-shadow:inset 0 0 0 1px rgba(var(--ink-rgb),.14)}
+@media (max-width:374px){#debit .itemRow > .catIcon.kindTile{width:44px;height:44px;border-radius:14px}#debit .itemRow > .catIcon.kindTile .ic{width:23px;height:23px}}
+
 /* @@V14-CSS */
 </style>
 </head>
@@ -5794,6 +5813,15 @@ a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,
   <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v10.5M7.5 10 12 14.5 16.5 10"/><path d="M5 19.5h14"/></symbol>
   <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 6.5h15M9.5 6.5V4.8a1.3 1.3 0 0 1 1.3-1.3h2.4a1.3 1.3 0 0 1 1.3 1.3v1.7"/><path d="M6.3 6.5l.9 12.6a1.6 1.6 0 0 0 1.6 1.4h6.4a1.6 1.6 0 0 0 1.6-1.4l.9-12.6M10.2 10.5v6M13.8 10.5v6"/></symbol>
   <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2.6"/><path d="M15.5 8.5V6A1.5 1.5 0 0 0 14 4.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.8" y="2.8" width="10.4" height="18.4" rx="2.8"/><path d="M10.6 18h2.8"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3.6"/><path d="M10.2 9.3v5.4l4.5-2.7z"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.2 2.8 5.6 13.3h5.2l-.9 7.9 7.6-10.6h-5.2z"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.2c3.4 4.2 6 7.1 6 10.6a6 6 0 0 1-12 0c0-3.5 2.6-6.4 6-10.6z"/><path d="M9.2 14.4a3 3 0 0 0 2.4 2.5"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M3.5 9.4a12 12 0 0 1 17 0M6.6 12.6a7.6 7.6 0 0 1 10.8 0M9.6 15.8a3.2 3.2 0 0 1 4.8 0"/><path d="M12 19.3v.01"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.8 5.8v5.6c0 4.4 3 8 7.2 9.6 4.2-1.6 7.2-5.2 7.2-9.6V5.8z"/><path d="M8.8 12l2.3 2.3 4.2-4.4"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M3.8 12.2 5.5 7.7A2 2 0 0 1 7.4 6.4h9.2a2 2 0 0 1 1.9 1.3l1.7 4.5"/><rect x="3" y="12" width="18" height="5.6" rx="2"/><path d="M6.2 17.6v2M17.8 17.6v2M7 14.8h.01M17 14.8h.01"/></symbol>
+  <symbol id="i-dumbbell" viewBox="0 0 24 24"><path d="M6.5 6.8v10.4M17.5 17.2V6.8M3.6 9.5v5M20.4 9.5v5M6.5 12h11"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2.8 9.5 12 5l9.2 4.5L12 14z"/><path d="M6.8 11.8v4.2c0 1.2 2.4 2.6 5.2 2.6s5.2-1.4 5.2-2.6v-4.2"/><path d="M21.2 9.5v5"/></symbol>
 </svg>
 
 <div class="app">
@@ -6690,7 +6718,7 @@ const WORKSPACES = {
   main:   { prefix:"",        title:"Hugo Budget" },
   second: { prefix:"second_", title:"Hugo Budget · Second" }
 };
-const APP_VERSION = "v14.18";
+const APP_VERSION = "v14.19";
 appVersionTop.textContent = APP_VERSION;
 let workspace = "main";
 try{ if(WORKSPACES[localStorage.getItem("hbWorkspace")]) workspace = localStorage.getItem("hbWorkspace"); }catch(e){}
@@ -8493,11 +8521,34 @@ function itemRowHtml(o){
         </div>
       </div>`;
 }
-// Debit orders show the day they come out in the icon slot (grey once already out this cycle).
+// Debit orders get a small icon tile picked from the name (phone, streaming, house...). The day shows as a "Day 15" chip.
+const DEBIT_KINDS = [
+  ["shield", "insurance|insure|nrma|aami|allianz|medibank|bupa|hcf|nib|ahm|youi|budget direct|cover"],
+  ["play", "netflix|stan|disney|binge|prime|youtube|spotify|apple tv|apple music|kayo|paramount|foxtel|hulu|hbo|crunchyroll|streaming"],
+  ["phone", "phone|mobile|cell|sim|telstra|optus|vodafone|boost|amaysim|lebara|belong|aldi mobile|tpg mobile"],
+  ["wifi", "internet|nbn|wifi|wi-fi|broadband|starlink|aussie broadband|iinet|tpg"],
+  ["bolt", "electricity|electric|energy|power|gas|agl|origin|red energy|alinta|simply energy"],
+  ["drop", "water"],
+  ["house", "rent|house|mortgage|home loan|home|strata|rates|council|body corp|body corporate|lease"],
+  ["car", "car|rego|registration|fuel|petrol|toll|tolls|linkt|ezy pass|e-toll|parking|uber"],
+  ["dumbbell", "gym|fitness|anytime|f45|crossfit|pilates|yoga|snap fitness"],
+  ["cap", "school|uni|university|tuition|childcare|child care|daycare|kindy|tafe|college"],
+  ["card", "loan|credit|afterpay|zip|zippay|klarna|humm|card|finance|visa|mastercard"]
+].map(([kind, words]) => [kind, new RegExp("(?:^|[^a-z0-9])(?:" + words.replace(/ /g, "\\s+") + ")s?(?![a-z0-9])")]);
+const DEBIT_BRANDS = { netflix:"netflix", stan:"stan", spotify:"spotify", disney:"disney", youtube:"youtube", prime:"prime" };
+function debitKind(name){
+  const n = String(name || "").toLowerCase();
+  for(const [kind, re] of DEBIT_KINDS){ const m = re.exec(n); if(m){ const b = kind === "play" ? ((n.match(/(?:^|[^a-z0-9])(netflix|stan|spotify|disney|youtube|prime)s?(?![a-z0-9])/) || [])[1] || "") : ""; return { kind, brand: DEBIT_BRANDS[b] || "" }; } }
+  return { kind: "receipt", brand: "" };
+}
 function dueDayTile(x){
-  if(!x.dueDay) return `<span class="catIcon dayTile tone-neutral" aria-hidden="true"><small>Day</small><b>–</b></span>`;
-  const out = !x.excluded && !debitStillToCome(x) && !debitAfterPayday(x);
-  return `<span class="catIcon dayTile tone-fixed${out ? " is-out" : ""}" aria-hidden="true"><small>Day</small><b>${esc(x.dueDay)}</b></span>`;
+  const k = debitKind(x.name);
+  const out = !x.excluded && x.dueDay && !debitStillToCome(x) && !debitAfterPayday(x);
+  return `<span class="catIcon kindTile tone-fixed${out ? " is-out" : ""}${x.excluded ? " is-off" : ""}" data-kind="${k.kind}"${k.brand ? ` data-brand="${k.brand}"` : ""} aria-hidden="true">${ico(k.kind)}</span>`;
+}
+function dueDayChip(x){
+  const d = Number(x.dueDay);
+  return d >= 1 && d <= 31 ? `<span class="tag tag-day">Day ${d}</span>` : "";
 }
 
 let toastTimer = null;
@@ -9013,7 +9064,7 @@ function renderPlan(){
     fixedList.innerHTML = data.fixedItems.length ? data.fixedItems.map(x=>itemRowHtml({
       excluded: x.excluded, tile: dueDayTile(x), name: esc(x.name), amount: money(x.amount),
       meta: acMoveChip(x, "fixedItems") + excludedBadge(x) + (x.dueDay
-        ? `<span class="srOnly">Comes out on the ${ordinal(Number(x.dueDay))} </span>` + (x.excluded ? "" : debitAfterPayday(x) ? `<span class="tag tag-after">After payday</span>` : debitStillToCome(x) ? `<span class="tag tag-upcoming">Still to come</span>` : `<span class="tag tag-done">Already out</span>`)
+        ? `<span class="srOnly">Comes out on the ${ordinal(Number(x.dueDay))} </span>` + dueDayChip(x) + (x.excluded ? "" : debitAfterPayday(x) ? `<span class="tag tag-after">After payday</span>` : debitStillToCome(x) ? `<span class="tag tag-upcoming">Still to come</span>` : `<span class="tag tag-done">Already out</span>`)
         : "No day set"),
       actions: excludeButton("fixedItems", x) + editButton("editFixedItem", x.id) + deleteButton("fixedItems", x.id)
     })).join("") + `<div class="row totalRow"><span>Total Fixed Debit Orders</span><strong>${money(fixedTotal())}</strong></div>` : `<div class="small listEmpty">No fixed debit orders yet.</div>`;
