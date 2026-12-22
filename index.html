@@ -5977,7 +5977,8 @@ body[data-wsx="second"] .hbThumb{background:linear-gradient(135deg,#B197FC,#F0AB
 #home.hbOn #fuelCard .trackLeft{flex-wrap:nowrap;gap:0 6px}
 #home.hbOn #fuelCard.noBudget .hbOf{display:none}
 #home.hbOn #fuelCard.noBudget .trackMain{padding-right:54px;margin-top:4px}
-#home.hbOn #fuelCard .hbOf{min-width:0}
+#home.hbOn .hbOf .budgetEdit{flex:0 0 auto}   /* never squeezed: its tap area must stay 44px */
+#home.hbOn #fuelCard:not(.noBudget) .hbOf .budgetEdit{margin-left:1px}
 /* narrow phone, or Large text: the amount and the pencil stay, "of $200" goes (it is on the Fuel screen) */
 html.xcLarge #home.hbOn #fuelCard .hbOf{font-size:0;gap:0}
 @media (max-width:380px){#home.hbOn #fuelCard .hbOf{font-size:0;gap:0}}
