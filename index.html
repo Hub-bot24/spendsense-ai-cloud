@@ -3327,7 +3327,7 @@ details.card:has(#signedInUser) > .small:last-child{margin-top:16px;text-align:c
   .cx-rail__s{font-size:10px}
 }
 
-/* PX: planning screens + accounts ("Ledger tiles").  Fixed debit, Krag Kaart, South Africa, Savings, Report, Acama's account, Who is who. */
+/* PX: planning screens + accounts ("Ledger tiles").  Fixed debit, Future bills, South Africa, Savings, Report, Acama's account, Who is who. */
 :is(#debit,#future,#south,#savings,#budget){--px-tone:var(--tone-rgb)}
 #debit{--px-tone:var(--fixed-rgb)}#future{--px-tone:var(--future-rgb)}#south{--px-tone:var(--sa-rgb)}#savings{--px-tone:var(--savings-rgb)}#budget{--px-tone:var(--ok-rgb)}
 /* section cards: quieter, tone dot instead of bar, bigger breathing room */
@@ -4902,7 +4902,7 @@ body.dsPaused :is(#budget,#debit,#future,#south,#savings) .summaryTop::before{an
 #debit .statPair small{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:650;color:var(--text-2)}
 #debit .statPair b{display:block;margin-top:4px;font:800 clamp(20px,6vw,24px)/1.1 var(--ds-num);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 
-/* ---- Krag Kaart: 12-month runway ---- */
+/* ---- Future bills: 12-month runway ---- */
 .pxRunWrap{margin:4px -4px 0}
 .pxRun{display:block;width:100%;height:auto;overflow:visible}
 .pxRun__now{fill:rgba(var(--future-rgb),.1);stroke:rgba(var(--future-rgb),.38);stroke-width:1;stroke-dasharray:3 3}
@@ -4992,7 +4992,7 @@ body.dsPaused .pxFx__pulse{animation-play-state:paused}
 #budget .planBalance{padding:14px 16px;margin:12px 0 0;border:0;border-radius:18px;background:rgba(var(--tone-rgb),.1);box-shadow:inset 0 0 0 1px rgba(var(--tone-rgb),.28)}
 #budget .planTotal{font:800 22px/1 var(--ds-num);letter-spacing:-.03em}
 
-/* ---- rows (Fixed debit, Krag Kaart, South Africa, Income, Savings history): glass cards with swipe ---- */
+/* ---- rows (Fixed debit, Future bills, South Africa, Income, Savings history): glass cards with swipe ---- */
 :is(#debit,#future,#south,#savings,#budget) .ds-swipe{margin:0 0 10px;border-radius:var(--px-r)}
 :is(#debit,#future,#south,#savings,#budget) .ds-swipe__fg{border-radius:var(--px-r);background:var(--ds-glass-solid);box-shadow:inset 0 0 0 1px rgba(var(--ink-rgb),.08),inset 0 1px 0 rgba(var(--ink-rgb),.07)}
 :is(#debit,#future,#south,#savings,#budget) .itemRow{display:grid;grid-template-columns:48px minmax(0,1fr);align-items:start;gap:0 13px;margin:0;padding:14px 14px 12px;border-radius:var(--px-r)}
@@ -5034,7 +5034,7 @@ body.dsPaused .pxFx__pulse{animation-play-state:paused}
 .dayTile.is-out b{color:var(--text-3)}
 .dayTile.tone-neutral{background:rgba(var(--ink-rgb),.05);box-shadow:inset 0 0 0 1.5px rgba(var(--ink-rgb),.18);border-style:dashed}
 .dayTile.tone-neutral small{background:none;color:var(--text-3)}
-/* Krag Kaart set-aside meter and the did-it-go-out box */
+/* Future bills set-aside meter and the did-it-go-out box */
 #future .miniBar{flex:0 0 calc(100% - 4px);width:calc(100% - 4px);height:8px;margin:9px 4px 7px 0;background:rgba(var(--future-rgb),.18);box-shadow:inset 0 1px 2px rgba(0,0,0,.4)}
 #future .miniBar i{background:linear-gradient(90deg,rgba(var(--future-rgb),.6),rgb(var(--future-rgb)));box-shadow:0 0 10px rgba(var(--future-rgb),.5);transform-origin:left;animation:pxGrowX 1.2s var(--ds-out) both}
 #future .bpAsk{margin:8px 0 2px;padding:12px 12px 12px;border-radius:16px}
@@ -5278,7 +5278,7 @@ button.whMe::after{content:"";position:absolute;left:0;right:0;top:-6px;bottom:-
 #cards .cardsLegend .legendRow b{flex:0 0 78px}
 #cards .cardsLegend .legendRow .legendDot{margin:0}
 
-/* V6: Krag Kaart: current month is a small marker; both call-outs share one calm style */
+/* V6: Future bills: current month is a small marker; both call-outs share one calm style */
 .pxRun__now{fill:rgba(var(--future-rgb),.85);stroke:none;stroke-dasharray:none}
 #future button.bpCheck{display:flex;align-items:center;justify-content:flex-start;text-align:left;gap:10px;min-height:44px;margin:10px 0 0;padding:11px 14px;border-radius:16px;background:rgba(var(--ink-rgb),.05);box-shadow:inset 0 0 0 1px rgba(var(--ink-rgb),.08);color:var(--text);font-size:14px;font-weight:600}
 #future button.bpCheck::before{content:"";flex:0 0 8px;width:8px;height:8px;border-radius:50%;background:rgb(var(--future-rgb));box-shadow:0 0 0 3px rgba(var(--future-rgb),.2)}
@@ -5763,7 +5763,7 @@ a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,
 /* Safety net: anything of ours that moves stops moving */
 @media (prefers-reduced-motion:reduce){.cxNote,.cxSpin{animation:none!important}}
 
-/* v14.20 smart tiles: a kind icon (or a brand mark) picked from the name, on Fixed debit orders, Krag Kaart, South Africa and Savings */
+/* v14.20 smart tiles: a kind icon (or a brand mark) picked from the name, on Fixed debit orders, Future bills, South Africa and Savings */
 :is(#debit,#future,#south,#savings) .itemRow > .catIcon.kindTile{--k-rgb:var(--tone-rgb);position:relative;overflow:hidden;width:48px;height:48px;border-radius:16px;margin:0;color:rgb(var(--k-rgb));
   background:radial-gradient(120% 90% at 18% 8%,rgba(255,255,255,.2),rgba(255,255,255,0) 55%),linear-gradient(150deg,rgba(var(--k-rgb),.42),rgba(var(--tone-rgb),.14) 120%);
   box-shadow:inset 0 0 0 1px rgba(var(--k-rgb),.45),inset 0 1px 0 rgba(255,255,255,.22),0 10px 20px -12px rgba(var(--k-rgb),.9)}
@@ -6149,7 +6149,7 @@ body:has(#wsSeg[data-ws="second"]) .hbThumb{background:linear-gradient(135deg,#B
           </div>
           <div class="miniTotal future" onclick="showScreen('future')" role="button" tabindex="0" aria-label="Open Future Payments">
             <div class="miniIcon"><svg class="ic"><use href="#i-calendar"/></svg></div>
-            <div class="miniBody"><div class="miniName">Krag Kaart</div><div class="small">Set aside each cycle</div><div class="small bpHomeNext" id="bpHomeNext"></div></div>
+            <div class="miniBody"><div class="miniName">Future bills</div><div class="small">Set aside each cycle</div><div class="small bpHomeNext" id="bpHomeNext"></div></div>
             <span class="bpChip hidden" id="bpHomeChip"></span>
             <div class="amount" id="homeFutureTotal">$0</div>
             <svg class="ic chev"><use href="#i-chev-r"/></svg>
@@ -6891,7 +6891,7 @@ const WORKSPACES = {
   main:   { prefix:"",        title:"Hugo Budget" },
   second: { prefix:"second_", title:"Hugo Budget · Second" }
 };
-const APP_VERSION = "v14.22";
+const APP_VERSION = "v14.23";
 appVersionTop.textContent = APP_VERSION;
 let workspace = "main";
 try{ if(WORKSPACES[localStorage.getItem("hbWorkspace")]) workspace = localStorage.getItem("hbWorkspace"); }catch(e){}
@@ -8142,7 +8142,7 @@ try{ history.replaceState({ screen:"home", depth:0 }, ""); }catch(e){}
 const V14_ALWAYS = [], V14_HOME_RENDERERS = [], V14_SCREENS = {};
 let currentScreen = "home";
 // Sub-screens name themselves in the top bar (display only).
-const SCREEN_TITLES = { cards:"Cards", paysetup:"Apple Pay setup", capture:"Silent Apple Pay", budget:"Report", debit:"Fixed debit orders", future:"Krag Kaart", south:"South Africa", savings:"Savings", recap:"Payday recap", activity:"Activity" };
+const SCREEN_TITLES = { cards:"Cards", paysetup:"Apple Pay setup", capture:"Silent Apple Pay", budget:"Report", debit:"Fixed debit orders", future:"Future bills", south:"South Africa", savings:"Savings", recap:"Payday recap", activity:"Activity" };
 function displayScreen(id){
   closeBudgetSheet();
   currentScreen = id;
@@ -8694,7 +8694,7 @@ function itemRowHtml(o){
         </div>
       </div>`;
 }
-// Smart tiles (v14.20): one icon (or a brand mark) picked from the name, used on Fixed debit orders, Krag Kaart, South Africa and Savings.
+// Smart tiles (v14.20): one icon (or a brand mark) picked from the name, used on Fixed debit orders, Future bills, South Africa and Savings.
 // Order matters: the first matching row wins. Words match whole words only (so "Standard" is not "stan").
 const TILE_KINDS = [
   ["paw", "dog|dogs|pet|pets|puppy|kennel|vet|vets|cat food|kitten"],
@@ -9170,14 +9170,14 @@ function allocOuts(p){
     ["Food " + (p.foodSpent > p.food ? "(actual spent)" : "(budget)"), p.foodUsed, "--c-food"],
     ["Spending " + (p.spendingSpent > p.spending ? "(actual spent)" : "(budget)"), p.spendingUsed, "--c-spend"],
     ["Fixed Debit Orders", p.fixed, "--c-fixed"],
-    ["Krag Kaart", p.future, "--c-future"],
+    ["Future bills", p.future, "--c-future"],
     ["South Africa Support", p.sa, "--c-sa"],
     ["Planned Savings", p.savings, "--c-savings"]
   ];
 }
 // When the plan is bigger than income the bar is scaled to the plan: a white line marks where
 // income runs out and the part past it is hatched red, so 456% never looks like a healthy 90%.
-const ALLOC_KEYS = ["Food", "Spending", "Fixed debits", "Krag Kaart", "South Africa", "Savings"];
+const ALLOC_KEYS = ["Food", "Spending", "Fixed debits", "Future bills", "South Africa", "Savings"];
 function allocBarHtml(p, compact){
   const outs = allocOuts(p);
   const outTotal = outs.reduce((sum, o) => sum + Math.max(0, o[1]), 0);
@@ -12925,7 +12925,7 @@ function acBillsHtml(S){
     const meta = x.excluded ? `<span class="tag tag-done">Not counted</span>` : esc(futureFreqLabel(x) + " · " + money(x.amount) + " bill");
     return `<div class="acRow${x.excluded ? " acOff" : ""}"><b class="acName">${esc(name)}</b><b class="acAmt">${money(futureSetAside(x))}</b><div class="acMeta">${meta}</div>${dues}</div>`;
   }).join("");
-  return `<div class="card">${acSect("Put aside for bills", S.billC, "From Krag Kaart. Counted so the money is kept for them. It is saved, not spent.")}
+  return `<div class="card">${acSect("Put aside for bills", S.billC, "From Future bills. Counted so the money is kept for them. It is saved, not spent.")}
     <div class="acList">${list || `<div class="small acNone">No future payments are set to this account.</div>`}</div></div>`;
 }
 // ----- payments added right on the screen (stored in this tab's settings doc, like the typed pay)
@@ -13009,7 +13009,7 @@ function acEmptyHtml(S){
   const P = acPoss(S.who), his = acHis(S.who);
   return `<div class="card"><div class="small emptyState"><span class="emptyIc">${ico("card")}</span><b>Nothing is set to ${esc(P)} account yet.</b>
     <span>Say which account things come out of, and this page adds them up and shows what is left of ${esc(his)} pay.</span></div>
-    <ul class="acEmptyList"><li>Debit orders and Krag Kaart: pick <b>Paid from</b> when you add or edit one.</li>
+    <ul class="acEmptyList"><li>Debit orders and Future bills: pick <b>Paid from</b> when you add or edit one.</li>
     <li>Cards: pick <b>Whose account</b> under each card. Apple Pay taps from ${esc(P)} phone count by themselves on cards with no account set.</li>
     <li>Income: pick <b>Whose pay is this?</b>, or type the pay here.</li></ul>
     <div class="btnRow"><button type="button" class="ghost" onclick="showScreen('debit')">Set up debit orders</button><button type="button" class="ghost" onclick="showScreen('cards')">Set up cards</button></div>
@@ -14143,7 +14143,7 @@ function capStepList(os){
 }
 /* v14 who: Who is who, the set-up questions, smart guesses, and the Food / Spending budget reserve (names start with w) */
 const W_BUCKETS = ["food", "spending"], W_BNAME = { food: "Food", spending: "Spending" };
-const W_SECS = [["pay", "Pay"], ["cards", "Cards"], ["debit", "Debit orders"], ["bills", "Krag Kaart bills"]];
+const W_SECS = [["pay", "Pay"], ["cards", "Cards"], ["debit", "Debit orders"], ["bills", "Future bills"]];
 const W_NOTNOW = "wNotNow";
 let wMode = "list", wOrder = null, wOpen = new Set(), wFocus = null, wz = null, wHistSig = "", wHist = null;
 const wBusy = {};
@@ -14334,7 +14334,7 @@ function wRows(opt){
       if(!g && (sec === "debit" || sec === "bills")){
         const other = R[sec === "debit" ? "bills" : "debit"].filter(o => o.owner && norm(o.name) === norm(r.name));
         const who = Array.from(new Set(other.map(o => o.owner)));
-        if(who.length === 1) g = { who: who[0], why: "Same as " + other[0].name + " in " + (sec === "debit" ? "Krag Kaart bills" : "Debit orders") + "." };
+        if(who.length === 1) g = { who: who[0], why: "Same as " + other[0].name + " in " + (sec === "debit" ? "Future bills" : "Debit orders") + "." };
       }
       if(g) r.guess = g;
     }
@@ -14652,7 +14652,7 @@ function wListHtml(){
     ${C.guesses ? `<div class="wGuess" style="margin-top:12px"><span><b>${esc(wNum(C.guesses, "guess is", "guesses are"))} ready</b>Check them below, or say yes to all.</span><button type="button" data-w="yesall">Yes to all ${C.guesses}</button></div>` : ""}
     ${C.left > 0 ? `<button type="button" class="wBtn wGhost" data-w="start" style="min-height:52px">Sort it out one by one</button>` : ""}
     <p class="wHint">Tap a name to choose. Tap the same name again to clear it.</p></div>`;
-  const empties = { pay: ["Nothing here yet.", "Add pay", "budget"], cards: ["Cards appear here after the first Apple Pay tap.", "", ""], debit: ["Nothing here yet.", "Add a debit order", "debit"], bills: ["Nothing here yet.", "Add a Krag Kaart bill", "future"] };
+  const empties = { pay: ["Nothing here yet.", "Add pay", "budget"], cards: ["Cards appear here after the first Apple Pay tap.", "", ""], debit: ["Nothing here yet.", "Add a debit order", "debit"], bills: ["Nothing here yet.", "Add a Future bills bill", "future"] };
   const secs = W_SECS.map(([k, title]) => {
     const rs = R[k].slice().sort((a, b) => (order.has(a.key) ? order.get(a.key) : -1) - (order.has(b.key) ? order.get(b.key) : -1));
     const todo = rs.filter(r => r.needs).length, live = rs.filter(r => !r.off).length;
@@ -15613,7 +15613,7 @@ function maPayCard(who){
     lines.push(nm + "'s pay isn't set yet. This is what goes out of " + him + " account: " + H.big + ".");
   }else{
     lines.push(maCap(him) + " pay " + maM(c.valueC) + ",");
-    lines.push("minus " + him + " cards " + maM(S.cardC) + ", debit orders " + maM(S.debitC) + " and Krag Kaart " + maM(S.billC) + (S.itemsC ? " and other payments " + maM(S.itemsC) : "") + ".");
+    lines.push("minus " + him + " cards " + maM(S.cardC) + ", debit orders " + maM(S.debitC) + " and Future bills " + maM(S.billC) + (S.itemsC ? " and other payments " + maM(S.itemsC) : "") + ".");
   }
   const card = maCard({ label: maLab(!H.known && S.outC === 0 ? nm + "'s account" : label), big: !H.known && S.outC === 0 ? "" : H.big, tone: H.neg ? "over" : "", lines, how: null, copyC: H.known ? H.cents : null });
   let nOwn = 0; try{ nOwn = wCounts(wRows()).left; }catch(e){}
@@ -15754,7 +15754,7 @@ function maRunWhy(ex){
   const b = ex.fuel && !ex.bucket ? "fuel" : ex.bucket;
   if(ex.people.length && /\b(number|pay|across|big|bigger|account)\b/.test(ex.s)){
     const who = ex.people.find(k => k !== "joel") || ex.people[0], S = acSummary(who), H = acHead(S), nm = maName(who);
-    const parts = [["cards", S.cardC], ["debit orders", S.debitC], ["Krag Kaart", S.billC]].concat(S.itemsC ? [["other payments", S.itemsC]] : []).sort((a, b) => b[1] - a[1]);
+    const parts = [["cards", S.cardC], ["debit orders", S.debitC], ["Future bills", S.billC]].concat(S.itemsC ? [["other payments", S.itemsC]] : []).sort((a, b) => b[1] - a[1]);
     const card = maCard({ label: maLab(nm + "'s number"), big: H.big, lines: [nm + "'s account has " + maM(S.outC) + " going out this cycle.", "The biggest pieces are " + parts.slice(0, 3).map(p => p[0] + " " + maM(p[1])).join(", ") + "."] });
     card.how = parts.map(p => [maCap(p[0]), maM(p[1])]).concat([["Total going out", maM(S.outC)]]);
     card.actions.push(maA("Show me " + nm + "'s account", () => maLeave(() => { if(acWho !== who) acPick(who); showScreen("acct"); })));
@@ -15774,7 +15774,7 @@ function maRunWhy(ex){
     return maCard({ label: maLab("Why " + nm + " looks like that"), big: signedMoney(f.left), tone: f.left < 0 ? "over" : "", lines, actions: [maShow(b)] });
   }
   const p = plan(), days = daysUntilPayday();
-  const parts = [["Food", p.foodUsed], ["Spending", p.spendingUsed], ["Fixed debits", p.fixed], ["Krag Kaart", p.future], ["South Africa", p.sa], ["Savings", p.savings]].sort((a, c) => c[1] - a[1]);
+  const parts = [["Food", p.foodUsed], ["Spending", p.spendingUsed], ["Fixed debits", p.fixed], ["Future bills", p.future], ["South Africa", p.sa], ["Savings", p.savings]].sort((a, c) => c[1] - a[1]);
   const how = [["Income", money(p.inc)]].concat(parts.map(q => ["− " + q[0], money(q[1])]), [["Left after all planned", signedMoney(p.buffer)]]);
   if(p.buffer < 0 && p.inc > 0){
     const spendTop = parts.find(q => q[0] === "Spending");
@@ -16485,7 +16485,7 @@ function mbSteps(pd){
     steps.push(row);
   }
   const ft = futureTotal();
-  if(mbC(ft) > 0) steps.push({ id: "kk", title: "Krag Kaart set-aside", amt: money(ft), moveC: mbC(ft), sub: mbPlural(counted(data.futureItems || []).length, "bill", "bills") + ", set aside evenly", why: "The same set-aside total Home shows for Krag Kaart." });
+  if(mbC(ft) > 0) steps.push({ id: "kk", title: "Future bills set-aside", amt: money(ft), moveC: mbC(ft), sub: mbPlural(counted(data.futureItems || []).length, "bill", "bills") + ", set aside evenly", why: "The same set-aside total Home shows for Future bills." });
   const sp_ = Number(data.settings.savingsPlan || 0);
   if(mbC(sp_) > 0){
     const rec = mbSavedC(pd) >= mbC(sp_);
@@ -18315,7 +18315,7 @@ function exEmptyFix(root, art, tone){
   }, "login");
 })();
 
-/* ===== PX: planning screens (Fixed debit, Krag Kaart, South Africa, Savings, Report, Acama account, Who is who) =====
+/* ===== PX: planning screens (Fixed debit, Future bills, South Africa, Savings, Report, Acama account, Who is who) =====
    Display only. Every figure comes from the app's own functions (read-only); nothing here changes maths, data or Firestore.
    Visuals are inline SVG built from real data, mounted with DS.mount so animations only replay when the numbers change. */
 (function(){
@@ -18368,7 +18368,7 @@ function exEmptyFix(root, art, tone){
     DS.mount(host, '<div class="pxTlWrap" role="img" aria-label="' + E(aria) + '">' + sv + "</div>" + key, [pc.toFixed(3), dots.map(function(d){ return d.k + d.p.toFixed(3) + d.a; }).join(","), nNone].join("|"));
   }
 
-  /* ---------- Krag Kaart: twelve months of bills coming up ---------- */
+  /* ---------- Future bills: twelve months of bills coming up ---------- */
   function pxFuture(){
     var host = $("pxFutureViz"); if(!host) return;
     var items = (data.futureItems || []).filter(function(x){ return !x.excluded; }), now = new Date();
@@ -19772,7 +19772,7 @@ V14_HOME_RENDERERS.push(bcRenderHome);
       + row("Waiting to sync", f.pending ? f.pending + (f.pending === 1 ? " change" : " changes") : "Nothing", f.pending ? "isWarn" : "isOk")
       + row("Last cloud update", f.lastData ? when(f.lastData) : "Not yet") + row("Last fully synced", f.lastSynced ? when(f.lastSynced) : "Not yet") + "</div>";
     h += '<div class="cxCard"><h3>Your data</h3>' + row("Purchases", String(f.counts.purchases)) + row("Income items", String(f.counts.income + f.counts.onceOff))
-      + row("Fixed debits", String(f.counts.fixed)) + row("Krag Kaart items", String(f.counts.future)) + row("South Africa items", String(f.counts.south)) + row("Cards", String(f.counts.cards))
+      + row("Fixed debits", String(f.counts.fixed)) + row("Future bills items", String(f.counts.future)) + row("South Africa items", String(f.counts.south)) + row("Cards", String(f.counts.cards))
       + row("Saved on this phone", f.storage || bytes(f.local)) + "</div>";
     h += '<div class="cxCard"><h3>Speed</h3>' + row("Screen draw (average)", f.avg ? f.avg + " ms" : "Not measured yet") + row("Slowest draw", f.max ? f.max + " ms" : "–")
       + row("Slow moments", f.long ? f.long + " (longest " + f.longMax + " ms)" : "None noticed", f.long ? "isWarn" : "isOk") + "</div>";
