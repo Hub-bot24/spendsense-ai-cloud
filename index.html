@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-hs="1">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
@@ -1597,6 +1597,8 @@ body[data-screen]:not([data-screen="home"]) .appBar{top:env(safe-area-inset-top)
 /* ---- Offline badge ---- */
 #netBadge.offBadge{display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 12px 0 10px;font-size:12px;font-weight:700;line-height:1;letter-spacing:.01em;color:#FCD267;background:rgba(var(--warn-rgb),.13);border:0;box-shadow:inset 0 0 0 1px rgba(var(--warn-rgb),.38)}
 #netBadge.offBadge::before{content:"";flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 0 3px rgba(var(--warn-rgb),.2)}
+/* Home: the "You're offline" strip under the title says it already, and the pill squeezed the title into four lines */
+body:not([data-screen]) #netBadge.offBadge,body[data-screen="home"] #netBadge.offBadge{display:none}
 
 /* ---- Toast ---- */
 .toast{min-height:52px;gap:10px;padding:6px 6px 6px 16px;border-radius:18px;font-size:15px;font-weight:600;line-height:1.3;background:rgba(34,38,48,.96);border:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.13),0 18px 44px -10px rgba(0,0,0,.85)}
@@ -1797,6 +1799,19 @@ body[data-screen="activity"]{--glow-rgb:8,9,12}
 /* v13.6: tidy old Fuel entries ------------------------------------------- */
 .fuelTidy{display:flex;flex-direction:column;gap:12px;margin:0 0 14px;padding:14px 16px;border-radius:var(--r-lg);background:rgba(var(--warn-rgb),.1);box-shadow:inset 0 0 0 1px rgba(var(--warn-rgb),.32);font-size:var(--fs-foot);line-height:1.4;color:var(--text-2)}
 .fuelTidy b{color:var(--text);font-weight:650}
+.aDupCard{background:rgba(var(--ink-rgb),.05);box-shadow:inset 0 0 0 1px rgba(var(--ink-rgb),.14)}
+#dupHid{margin-top:10px;font-size:var(--fs-foot);color:var(--text-2)}
+.aDupRow{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--hairline)}
+.aDupRow > div{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.aDupRow b{display:block;color:var(--text)}
+#entries .aDupRow button{flex:0 0 auto;width:auto;min-height:44px;height:44px;margin:0;padding:0 16px}
+.aDupList{max-height:46vh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#aSheetSub .aDupPick{display:flex;align-items:flex-start;gap:12px;margin:0;padding:12px 0;min-height:44px;border-top:1px solid var(--hairline);cursor:pointer;font-weight:400;color:var(--text-2);letter-spacing:0;text-transform:none}
+#aSheetSub .aDupPick input{appearance:auto;-webkit-appearance:checkbox;flex:0 0 auto;width:24px;height:24px;min-height:0;margin:0;padding:0;accent-color:#3DDC97}
+#aSheetSub .aDupPick span{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+#aSheetSub .aDupPick b,#aSheetSub .aDupPick small{display:block}
+#aSheetSub .aDupPick b{color:var(--text)}
+#aSheetSub .aDupPick small{font-size:var(--fs-foot);line-height:1.4}
 .fuelTidy button{align-self:flex-start;min-height:40px;padding:0 16px;border-radius:var(--r-pill);font-size:var(--fs-foot);font-weight:700}
 
 /* v13.7: debits that come out after payday ------------------------------- */
@@ -2435,7 +2450,9 @@ button.whMe{width:auto;height:auto;margin:4px 0 0;border:0;cursor:pointer;font-f
 .acSeg.acWide{grid-template-columns:repeat(2,minmax(0,1fr))}
 .acPeople{grid-template-columns:repeat(3,minmax(0,1fr))}
 .acSeg button,.acPeople button{width:auto;min-width:0;min-height:44px;margin:0;padding:6px 6px;border-radius:11px;font-size:var(--fs-foot);font-weight:650;letter-spacing:0;color:var(--text-2);background:transparent;box-shadow:none;overflow-wrap:anywhere;gap:6px}
-.acPeople button{font-size:var(--fs-body)}
+.acPeople button{font-size:var(--fs-body);white-space:nowrap;overflow-wrap:normal;padding:6px 2px;gap:4px}
+html.xcLarge .acPeople button{font-size:15px}
+@media(max-width:374px){.acPeople button{font-size:var(--fs-foot)} html.xcLarge .acPeople button{font-size:13px}}
 .acSeg button .whDot,.acPeople button .whDot{flex:0 0 8px}
 .acSeg button[aria-pressed="true"],.acPeople button[aria-pressed="true"]{color:var(--text);background:rgba(var(--ins-rgb),.28);box-shadow:inset 0 0 0 1.5px rgba(var(--ins-rgb),.8)}
 .acSeg button:focus-visible,.acPeople button:focus-visible{outline-offset:-3px}
@@ -2941,7 +2958,7 @@ button.qaX,button.bpX{width:44px;min-width:44px;height:44px;min-height:44px}
   background:linear-gradient(115deg,rgba(255,255,255,.06) 0%,rgba(255,255,255,0) 38%),radial-gradient(85% 120% at 108% -25%, rgba(var(--hx-hero-rgb),.36), transparent 62%),radial-gradient(70% 90% at -12% 8%, rgba(var(--food-rgb),.15), transparent 62%),linear-gradient(180deg,var(--surface-hi),var(--surface-lo));
   box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 1px 2px rgba(0,0,0,.5),0 26px 50px -26px rgba(var(--hx-hero-rgb),.5),0 30px 44px -30px rgba(0,0,0,.9)}
 #home #heroCard[data-hx="over"]{--hx-hero-rgb:var(--over-rgb);border-color:rgba(var(--over-rgb),.26);background:radial-gradient(85% 120% at 108% -25%, rgba(var(--over-rgb),.24), transparent 62%),radial-gradient(70% 90% at -12% 8%, rgba(var(--warn-rgb),.09), transparent 62%),linear-gradient(180deg,var(--surface-hi),var(--surface-lo))}
-body:has(#wsSeg[data-ws="second"]) #home #heroCard[data-hx="ok"]{--hx-hero-rgb:var(--hx-second-rgb)}
+body[data-wsx="second"] #home #heroCard[data-hx="ok"]{--hx-hero-rgb:var(--hx-second-rgb)}
 #home #heroCard[data-hx="none"]{--hx-hero-rgb:var(--neutral-rgb)}
 #home #heroCard::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;
   background:radial-gradient(rgba(255,255,255,.2) 1px,transparent 1.5px) 0 0/13px 13px;
@@ -4459,7 +4476,7 @@ input:focus,select:focus,textarea:focus{border-color:rgba(var(--tone-rgb),.95);b
 #entries .entriesPaceRow{margin-top:10px}
 #entries .entriesHead{margin-top:6px}
 #entries #entriesAddBtn{min-height:54px;padding:0 22px;border-radius:var(--r-pill);font-weight:800;color:var(--on-accent);background:linear-gradient(180deg,rgba(var(--ink-rgb),.28),rgba(var(--ink-rgb),0) 50%),rgb(var(--tone-rgb));box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 14px 28px -12px rgba(var(--tone-rgb),.95)}
-.ex-find{position:sticky;top:calc(62px + env(safe-area-inset-top));z-index:6;margin:14px -16px 4px;padding:8px 16px 8px;background:linear-gradient(180deg,rgba(var(--bg-rgb),.94) 78%,rgba(var(--bg-rgb),0))}
+.ex-find{position:sticky;top:calc(62px + env(safe-area-inset-top));z-index:6;margin:14px -16px 4px;padding:8px 16px 8px;background:linear-gradient(180deg,rgb(var(--bg-rgb)) 88%,rgba(var(--bg-rgb),0))}
 .ex-find .ds-search{margin:0}
 .ex-find .ds-search input{padding-right:46px}
 .ex-clear{position:absolute;right:20px;top:11px;width:38px;min-width:38px;height:38px;min-height:38px;padding:0;margin:0;border-radius:50%;color:var(--text-2);background:rgba(var(--ink-rgb),.1);box-shadow:none}
@@ -5249,7 +5266,7 @@ body.wDockOn[data-screen]:not([data-screen="home"]):not([data-screen="entries"])
 
 /* U2: the toast sits above the floating + and is always tappable */
 .toast{z-index:60}
-body:has(.toast:not(.hidden)) #qaFab{opacity:0;pointer-events:none}
+body.toastUp #qaFab{opacity:0;pointer-events:none}
 /* U6: the offline note sits at the bottom, clear of the title and the account chip */
 .cx2-off{top:auto;bottom:calc(96px + max(0px,env(safe-area-inset-bottom) - 8px));z-index:30}
 
@@ -5836,7 +5853,7 @@ a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,
 /* @@V14-CSS */
 
 /* ================= v14.22: Home tabs (hb). Slim Add bar, Food + Spending (with the Fuel slice) on top, five tabs under them ================= */
-html:has(body:not([data-screen])),html:has(body[data-screen="home"]){scroll-padding-top:128px}
+html[data-hs="1"]{scroll-padding-top:128px}
 /* 1. the slim bar: Add purchase + days to payday. The old hero card stays in the page (hidden) so its numbers keep being written to it */
 #home.hbOn #heroCard.hbSlim{display:block;position:relative;margin:10px 0 0;padding:0;min-height:0;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible;--hx-hero-rgb:var(--spend-rgb)}
 #home.hbOn #heroCard.hbSlim::before{content:none;display:none}
@@ -5850,7 +5867,7 @@ html:has(body:not([data-screen])),html:has(body[data-screen="home"]){scroll-padd
 @media (max-width:380px){.hbDaysTx{font-size:calc(var(--fs-body) - 1.5px)}#home.hbOn .hbSlimRow .hx-add{padding:0 16px 0 12px;font-size:var(--fs-body)}#home.hbOn .hbSlimRow{gap:8px}}
 .hbPayBar{display:block;width:100%;max-width:120px;height:4px;border-radius:4px;background:rgba(var(--ink-rgb),.12);overflow:hidden}
 .hbPayBar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#3DDC97,#38BDF8)}
-body:has(#wsSeg[data-ws="second"]) .hbPayBar i{background:linear-gradient(90deg,#B197FC,#F0ABFC)}
+body[data-wsx="second"] .hbPayBar i{background:linear-gradient(90deg,#B197FC,#F0ABFC)}
 
 /* 2. Food + Spending first */
 #home.hbOn .hbBuckets .trackLegend{padding:14px 2px 8px}
@@ -5893,7 +5910,7 @@ body:has(#wsSeg[data-ws="second"]) .hbPayBar i{background:linear-gradient(90deg,
 .hbTrack::-webkit-scrollbar{display:none}
 .hbThumb{position:absolute;left:0;top:4px;bottom:4px;width:0;border-radius:20px;pointer-events:none;background:var(--brand-grad);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 20px -8px rgba(56,189,248,.75);transition:transform .45s var(--ds-spring,cubic-bezier(.2,.9,.3,1.15)),width .3s var(--ds-out,ease)}
-body:has(#wsSeg[data-ws="second"]) .hbThumb{background:linear-gradient(135deg,#B197FC,#F0ABFC);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 20px -8px rgba(177,151,252,.8)}
+body[data-wsx="second"] .hbThumb{background:linear-gradient(135deg,#B197FC,#F0ABFC);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 20px -8px rgba(177,151,252,.8)}
 #home .hbTab{position:relative;z-index:1;flex:1 0 auto;width:auto;min-width:58px;min-height:52px;height:52px;margin:0;padding:5px 8px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
   border-radius:20px;background:none;box-shadow:none;color:var(--text-2);font-size:calc(var(--fs-foot) - 1px);font-weight:720;letter-spacing:-.005em;line-height:1.15;-webkit-tap-highlight-color:transparent;transition:color .25s}
 #home .hbTab .ic{width:20px;height:20px;stroke-width:2}
@@ -5950,6 +5967,36 @@ body:has(#wsSeg[data-ws="second"]) .hbThumb{background:linear-gradient(135deg,#B
 #home #hbp-ask > #hbReportCard{margin:0 0 12px}
 #home.hbOn .bucketCard.spending > .hx-spk{display:none}
 #home.hbOn .hbBuckets .bucketCard > .projLine{margin-top:8px;padding-top:8px}
+
+/* ================= v14.25: phone fit. Nothing slides sideways, nothing is cut off, near misses still land ================= */
+#capture .stepList li b{white-space:normal}
+#bpSheet .bpSeg button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;height:56px}
+#bpSheet .bpSeg button:not([data-d])::after{content:none}
+#bpSheet .bpSeg button.active::after{color:#4A5162}
+#add .amountField::before{left:0;right:0}
+/* the 44px+ tap area sits centred on the pencil again (the older rules moved it up and left) */
+button.budgetEdit::after,#home button.budgetEdit::after{inset:-9px;width:auto;height:auto;transform:none}
+button.budgetEdit,#home button.budgetEdit{z-index:1}
+html.xcLarge .wSeg:not(.wWide) button{font-size:15px;padding:4px}   /* names stay on one line */
+@media (max-width:389px){.wSeg:not(.wWide) button{font-size:var(--fs-foot);padding:4px}}
+/* Entries: the rows slide under a solid bar, and a line that is too long ends in dots */
+body[data-screen="entries"]:not([data-screen="home"]) .appBar{background:rgba(var(--bg-rgb),.98)}
+#entries .feedDay{background:none}
+.ex-find{box-shadow:0 -6px 0 rgb(var(--bg-rgb))}   /* closes the hairline gap under the title bar */
+#entries .itemMeta > .small{display:block}
+#entries .itemMeta > .small .exclBadge{margin-right:6px}
+#entries .itemMeta:has(.exclBadge){flex-wrap:wrap;row-gap:0}
+#entries .itemMeta:has(.exclBadge) > .small{flex:1 1 100%}
+/* Entries: CHECK and REPEAT? strip under the row, the full width of the card */
+#entries .itemMeta:has(.aNote){flex-wrap:wrap;row-gap:4px}
+#entries .aNote{order:5;flex:0 0 calc(100% + 58px);min-width:0;margin:0 0 0 -58px;padding:7px 10px;border-radius:var(--r-sm);background:rgba(var(--warn-rgb),.09);font-size:var(--fs-foot);line-height:1.4;color:#FDE29A}
+#entries .aNote .aWhy{display:inline;margin:0;padding:0;background:none}
+#entries .aNote .reviewBadge{margin:0 4px 0 0;vertical-align:1px}
+@media (max-width:374px){
+  .ex-find,.ex-chips,#add .addActions,#add #recentShops .chips{margin-left:-12px;margin-right:-12px;padding-left:12px;padding-right:12px}
+  .wDockCap{display:none}
+}
+@media (max-height:790px){#add .addActions{margin:22px 0 0;padding:0}}
 </style>
 </head>
 <body>
@@ -6727,10 +6774,15 @@ body:has(#wsSeg[data-ws="second"]) .hbThumb{background:linear-gradient(135deg,#B
         <div id="fuelTidyText"></div>
         <button id="fuelTidyBtn" onclick="tidyFuel()">Move them out of Fuel</button>
       </div>
+      <div class="fuelTidy aDupCard hidden" id="dupTidy" role="status">
+        <div id="dupTidyText"></div>
+        <button id="dupTidyBtn" onclick="aDupPreview()">Remove doubles</button>
+      </div>
 
       <div class="card">
         <h2 id="entriesListTitle">All Entries</h2>
         <div id="entriesList"></div>
+        <div id="dupHid" class="hidden"></div>
       </div>
 
     </section>
@@ -6889,7 +6941,7 @@ body:has(#wsSeg[data-ws="second"]) .hbThumb{background:linear-gradient(135deg,#B
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
-import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+import { initializeAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, setPersistence, indexedDBLocalPersistence, browserLocalPersistence, browserSessionPersistence } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 import { getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, doc, addDoc as fsAddDoc, setDoc as fsSetDoc, deleteDoc, arrayUnion, onSnapshot, getDocs, getDocsFromServer, getDoc, getDocFromServer, writeBatch, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 // increment(), query() and limit() are read from the namespace so a test stub without them still loads (the fallbacks are used there).
 import * as FSX from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
@@ -6904,7 +6956,21 @@ const firebaseConfig = {
 };
 
 const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
+// Not getAuth(): on an iPhone that first loads Google's pop-up sign-in helper and waits for it, so weak reception left the app on the loading
+// screen. The login is email and password only. These are the same three places getAuth looks for the saved login, in the same order.
+const auth = initializeAuth(app, { persistence: [indexedDBLocalPersistence, browserLocalPersistence, browserSessionPersistence] });
+// Until the saved login is known, the two account checks Google is asked for get 4 seconds each. A check cut short counts as "no signal", which
+// keeps the person signed in. Logging in is a different request and is never cut short.
+const START_CHECK_MS = 4000, START_CHECK = /^https:\/\/(securetoken\.googleapis\.com\/v1\/token|identitytoolkit\.googleapis\.com\/v1\/accounts:lookup)\b/;
+let startChecks = true;
+{
+  const plainFetch = window.fetch;
+  window.fetch = function(u, o){
+    if(!startChecks || !START_CHECK.test(String(u && u.url || u)) || (o && o.signal)) return plainFetch.apply(this, arguments);
+    const c = new AbortController(); setTimeout(() => c.abort(), START_CHECK_MS);
+    return plainFetch.call(this, u, { ...o, signal: c.signal });
+  };
+}
 // Keep a copy of the data on the phone so the app works with bad or no reception;
 // saves made offline are queued and sent when the connection comes back.
 let db;
@@ -6915,9 +6981,9 @@ catch(e){ db = getFirestore(app); window.bNoSavedCopy = true; }
 // and its settings live in meta/second_settings.
 const WORKSPACES = {
   main:   { prefix:"",        title:"Hugo Budget" },
-  second: { prefix:"second_", title:"Hugo Budget · Second" }
+  second: { prefix:"second_", title:"Hugo Budget · Second", heading:"Second Budget" }   // heading: the short words shown on Home
 };
-const APP_VERSION = "v14.24";
+const APP_VERSION = "v14.25";
 appVersionTop.textContent = APP_VERSION;
 let workspace = "main";
 try{ if(WORKSPACES[localStorage.getItem("hbWorkspace")]) workspace = localStorage.getItem("hbWorkspace"); }catch(e){}
@@ -6951,7 +7017,9 @@ let addBucket = "food";
 let entriesBucket = "food";
 let entriesCategory = null; // e.g. "Fuel" when the entries screen is filtered to one category
 let editingSavingsEntryId = null;
+let savingsStart = null;   // the savings entry as it was when Edit opened: { item, v } (v: what the boxes showed)
 let editingPurchaseId = null;
+let editStart = null;   // what the Edit Purchase form showed when it opened, so a save sends only what was changed in it
 let categoryBucket = null;
 let unsubscribers = [];
 let sharedUnsubs = [];   // the purchases and cards listeners: the same in both budgets, so they stay on when you switch tabs
@@ -6997,21 +7065,41 @@ function guarded(fn, name){
 // which never happens offline. So saves don't wait; a real rejection still gets reported.
 // While a save is still open (the server has not confirmed it) the sync line must not say "Cloud synced".
 let unsyncedWrites = 0;
-const SYNC_WAITING = "Saved on this phone, waiting to reach the cloud";
+let earlierWrites = false;   // true while saves from before the app was last closed are still waiting. They count as one: how many there are is not known.
+let cardTries = 0;           // card changes still being tried on the server: not yet saved on this phone
+const SYNC_OK = "Cloud synced", SYNC_WAITING = "Saved on this phone, waiting to reach the cloud", SYNC_CARD = "Saving card change, keep the app open", SYNC_OFF = "Offline: changes are saved on this phone and will sync later";
+function syncLine(){ return cardTries ? SYNC_CARD : !navigator.onLine ? SYNC_OFF : unsyncedWrites ? SYNC_WAITING : SYNC_OK; }
+// "Connecting to cloud..." and error lines stay until the next answer from the cloud.
+function syncRefresh(){ if([SYNC_OK, SYNC_WAITING, SYNC_CARD, SYNC_OFF].includes(syncStatus.textContent) && syncStatus.textContent !== syncLine()) syncStatus.textContent = syncLine(); }
+function waitingText(){ return (earlierWrites ? "At least " : "") + unsyncedWrites + (unsyncedWrites === 1 ? " change" : " changes"); }
+function writeSettled(){
+  unsyncedWrites--;
+  syncRefresh();
+  if(!unsyncedWrites && !navigator.onLine) renderNetwork();   // redraws the offline strip, which says how many are waiting
+}
 function write(promise){
   unsyncedWrites++;
-  if(syncStatus.textContent === "Cloud synced") syncStatus.textContent = SYNC_WAITING;
-  const settled = ()=>{ if(--unsyncedWrites === 0 && syncStatus.textContent === SYNC_WAITING) syncStatus.textContent = "Cloud synced"; };
-  promise.then(settled, settled);
+  syncRefresh();
+  promise.then(writeSettled, writeSettled);
   promise.catch(e=>alert("Couldn't reach the cloud to save that. (" + e.message + ")"));
   return promise;
+}
+// Saves made before the app was closed may still be queued on this phone. Asked once per app start, not on every budget switch.
+let earlierAsked = false;
+function countEarlierWrites(){
+  if(earlierAsked || typeof FSX.waitForPendingWrites !== "function") return;
+  earlierAsked = true;
+  let p; try{ p = FSX.waitForPendingWrites(db); }catch(e){ return; }
+  earlierWrites = true; unsyncedWrites++;
+  const done = ()=>{ earlierWrites = false; writeSettled(); };
+  p.then(done, done);
 }
 
 function renderNetwork(){
   const offline = !navigator.onLine;
   netBadge.classList.toggle("hidden", !offline);
-  if(offline) syncStatus.textContent = "Offline: changes are saved on this phone and will sync later";
-  else if(syncStatus.textContent.startsWith("Offline:")) syncStatus.textContent = unsyncedWrites ? SYNC_WAITING : "Cloud synced";
+  if(offline) syncStatus.textContent = syncLine();
+  else syncRefresh();
 }
 window.addEventListener("online", renderNetwork);
 window.addEventListener("offline", renderNetwork);
@@ -7053,6 +7141,7 @@ for(const input of [email, password]){
 }
 
 onAuthStateChanged(auth, async user=>{
+  startChecks = false;
   bootMsg.classList.add("hidden");
   if(user){
     loginScreen.classList.add("hidden");
@@ -7060,6 +7149,7 @@ onAuthStateChanged(auth, async user=>{
     tabs.classList.remove("hidden");
     signedInUser.textContent = user.email;
     applyWorkspaceUI();
+    countEarlierWrites();
     startSync();
     renderNetwork();
     bootDefaults();
@@ -7097,13 +7187,14 @@ function bootDefaults(){
 }
 
 function applyWorkspaceUI(){
-  appTitle.textContent = WORKSPACES[workspace].title;
+  appTitle.textContent = WORKSPACES[workspace].heading || WORKSPACES[workspace].title;
   document.title = WORKSPACES[workspace].title;
   Object.keys(WORKSPACES).forEach(ws=>{
     const tab = document.getElementById("tab-ws-"+ws);
     if(tab){ tab.classList.toggle("active", ws === workspace); tab.setAttribute("aria-pressed", ws === workspace); }
   });
   wsSeg.dataset.ws = workspace;
+  document.body.dataset.wsx = workspace;   // the page colours read this. (A CSS :has() here made the phone restyle the whole page on every small change)
 }
 
 function renderCopyCard(){
@@ -7184,9 +7275,9 @@ function startSync(){
       // income, bills, budgets and savings belong to one tab each.
       data[key] = snap.docs.map(d=>withTime({id:d.id,...d.data({ serverTimestamps:"estimate" })}))
         .filter(d => key === "purchases" ? docWs(d) !== "second" : docWs(d) === workspace);
-      if(key === "purchases"){ purchasesLoaded = true; aSyncFail("purchases", null); maybeProcessPay(); }
-      syncStatus.textContent = navigator.onLine ? (unsyncedWrites ? SYNC_WAITING : "Cloud synced") : "Offline: changes are saved on this phone and will sync later";
-      scheduleRender();
+      if(key === "purchases"){ purchasesLoaded = true; aSyncFail("purchases", null); maybeProcessPay(); aDupSoon(); }
+      syncStatus.textContent = syncLine();
+      cloudRender(snap);
     }, err=>{
       syncStatus.textContent = "Sync error: " + err.message;
       if(key === "purchases") aSyncFail("purchases", err);
@@ -7201,13 +7292,13 @@ function startSync(){
   }
   unsubscribers.push(onSnapshot(familyDoc("settings"), snap=>{
     if(snap.exists()) data.settings = {...data.settings,...snap.data()};
-    scheduleRender();
+    cloudRender(snap);
   }, err=>{ syncStatus.textContent = "Sync error (settings): " + err.message; }));
   // The card list is shared by both budgets.
   if(shared) sharedUnsubs.push(onSnapshot(cardsDoc(), snap=>{
     cards = snap.exists() ? dedupeCards(snap.data().list || []) : [];
     cardsLoaded = true; aSyncFail("cards", null);
-    scheduleRender();
+    cloudRender(snap);
     maybeProcessPay();
   }, err=>{
     syncStatus.textContent = "Sync error (cards): " + err.message;
@@ -7217,7 +7308,7 @@ function startSync(){
   // The silent-capture record (phone codes, names, last capture per person), shared by both budgets.
   if(shared) sharedUnsubs.push(onSnapshot(captureDoc(), snap=>{
     capMeta = snap.exists() ? snap.data({ serverTimestamps:"estimate" }) : null;
-    scheduleRender();
+    cloudRender(snap);
   }, err=>{ capMeta = null; }));
 }
 
@@ -7327,15 +7418,12 @@ function matchMerchant(name, purchases){
       || null;
 }
 
-// Shortcuts can fire twice for one tap: same amount at the same shop within 3 minutes, on the same card and by the same person, is a duplicate.
-// (A purchase with no card or no person on it, like a hand-typed one, can't rule a match out.)
-function isDuplicatePay(amount, merchant, purchases, now, cardName, by){
-  const nk = m => merchantWords(m).join(" ") || String(m ?? "").trim().toLowerCase();
-  const key = nk(merchant);
-  return purchases.some(p => Math.abs(Number(p.amount) - amount) < 0.005
-    && nk(p.merchant) === key
-    && (!p.card || !cardName || p.card === cardName) && (!p.createdBy || !by || p.createdBy === by || String(p.createdBy).startsWith("inbox:"))
-    && Math.abs(now - dateOf(p)) < 3 * 60 * 1000);
+// Does purchase p look like this new payment (same amount and shop, within 3 minutes)? Only ever used to put a REPEAT? mark on the new one,
+// never to drop or hide it, so the card is not compared. sent = the shop as Wallet sent it (payShopKey), because the family's history can rename it.
+function looksLikeRepeat(p, amount, merchant, sent, when){
+  if(aDupHid(p) || !(Math.abs(Number(p.amount) - amount) < 0.005) || !(Math.abs(when - dateOf(p)) < 3 * 60 * 1000)) return false;
+  const k = payShopKey(p.merchant);
+  return k === payShopKey(merchant) || (p.tapShop ? p.tapShop === sent : !!k && (sent + " ").startsWith(k + " "));   // older purchases have no tapShop
 }
 
 // Tidy shop name for display when we have never seen it: "WOOLWORTHS 1234 SYDNEY" -> "Woolworths Sydney"
@@ -7353,12 +7441,12 @@ function tidyMerchant(name){
 
 // Common Australian shops -> bucket + category, for shops the family has never logged before.
 const KNOWN_SHOPS = [
-  { words:["bp","shell","coles express","ampol","caltex","eleven","united petroleum","metro petroleum","puma","liberty","eg group","eg australia","mobil","speedway","otr","on the run","costco fuel","fuel","petrol"], bucket:"spending", category:"Fuel" },
+  { words:["bp","shell","coles express","ampol","caltex","eleven","united petroleum","metro petroleum","puma","liberty","eg group","eg australia","mobil","speedway","otr","on the run","costco fuel","reddy express","fuel","petrol"], bucket:"spending", category:"Fuel" },
   { words:["woolworths","woolies","coles","aldi","iga","foodworks","costco","harris farm","drakes","spudshed","friendly grocer","fruit","butcher","bakery","bakers delight"], bucket:"food", category:"Groceries" },
   { words:["mcdonald","maccas","kfc","hungry jack","domino","pizza","subway","guzman","zambrero","nando","red rooster","grilld","oporto","sushi","uber eats","ubereats","doordash","menulog","cafe","coffee","starbucks","gelato","boost juice","schnitz","chicken"], bucket:"food", category:"Takeaway" },
   { words:["bunnings","mitre","total tools","beaumont","ikea","spotlight","freedom","adairs","harvey norman","the good guys","amart","fantastic furniture","bed bath"], bucket:"spending", category:"House" },
   { words:["chemist","pharmacy","priceline","terry white","amcal","doctor","medical","dental","dentist","physio","baby bunting","school"], bucket:"spending", category:"Family" },
-  { words:["kmart","target","big w","jb hi","officeworks","myer","david jones","rebel","bcf","anaconda","best less","best&less","cotton on","uniqlo","h&m","zara","apple store","jb hifi","dan murphy","bws","liquorland","amazon","ebay","temu","shein"], bucket:"spending", category:"Shopping" },
+  { words:["kmart","target","big w","jb hi","officeworks","myer","david jones","rebel","bcf","anaconda","best less","best&less","cotton on","uniqlo","h&m","zara","apple store","jb hifi","dan murphy","bws","liquorland","amazon","ebay","temu","shein","toymate","toyworld"], bucket:"spending", category:"Shopping" },
   { words:["hoyts","event cinema","village cinema","reading cinema","timezone","holey moley","strike","bowling","netflix","spotify","disney","steam","playstation","xbox","ticketek","ticketmaster","zoo","aquarium"], bucket:"spending", category:"Fun" },
 ];
 
@@ -7377,14 +7465,25 @@ function shopRule(name, ok){
 // Order: the family's own history (in that budget), then the shop list, then a default.
 function classifyPay(merchant, purchases, forcedBucket){
   const bucketOk = b => !forcedBucket || b === forcedBucket;
-  const seen = matchMerchant(merchant, purchases.filter(p => cleanPurchaseBucket(p) && bucketOk(cleanPurchaseBucket(p))));
+  const seen = matchMerchant(merchant, purchases.filter(p => !aDupHid(p) && cleanPurchaseBucket(p) && bucketOk(cleanPurchaseBucket(p))));
   if(seen){
     // "Woolworths" vs "WOOLWORTHS 1234 SYDNEY" is the same shop. A first-word-only match ("Coles Penrith" vs "COLES EXPRESS")
     // (or a prefix match: "Coles" vs "Coles Express") is trusted only when the built-in list reads both names the same way,
     // and it never renames the new purchase.
+    // When neither name is on the list, a first word alone ("Metro Grocer" vs "Metro Servo") is not enough.
     const sameShop = (merchantWords(merchant).join(" ") + " ").startsWith(merchantWords(seen.merchant).join(" ") + " ");
-    if(merchantWords(merchant).join(" ") === merchantWords(seen.merchant).join(" ") || shopRule(seen.merchant, () => true) === shopRule(merchant, () => true))
-      return { merchant: sameShop ? seen.merchant : tidyMerchant(merchant), bucket: cleanPurchaseBucket(seen), category: seen.category || "Other", needsReview: !!seen.needsReview };
+    const ruleSeen = shopRule(seen.merchant, () => true), ruleNew = shopRule(merchant, () => true);
+    if(merchantWords(merchant).join(" ") === merchantWords(seen.merchant).join(" ") || (ruleSeen === ruleNew && (ruleNew || sameShop))){
+      const shown = sameShop ? seen.merchant : tidyMerchant(merchant), out = { merchant: shown, bucket: cleanPurchaseBucket(seen), category: seen.category || "Other", needsReview: !!seen.needsReview };
+      if(seen.category === "Fuel"){
+        // Before v13.5 Fuel was the default, so an old Fuel entry is not proof: a shop the list knows as something else follows the list,
+        // and one the list does not know keeps Fuel with a CHECK until a person has saved it as Fuel once.
+        const own = shopRule(merchant, b => b === "spending");
+        if(own && own.category !== "Fuel") return { ...out, category: own.category, needsReview: false };
+        if(!ruleNew && !purchases.some(p => p.category === "Fuel" && (p.updatedBy || p.by) && payShopKey(p.merchant) === payShopKey(seen.merchant))) out.needsReview = true;
+      }
+      return out;
+    }
   }
   const rule = shopRule(merchant, bucketOk);
   if(rule) return { merchant: tidyMerchant(merchant), bucket: rule.bucket, category: rule.category, needsReview: forcedBucket === "food" && shopRule(merchant, () => true) !== rule };
@@ -7445,7 +7544,14 @@ window.addCardManual = function(){
 }
 
 // ---------- Apple Pay link: ?pay=1&m=<shop>&a=<amount>&c=<card> ----------
-let pendingPay = null;
+// Payments from links that nobody has answered yet, oldest first. Kept in this tab (sessionStorage) until Add or Cancel is tapped, so a second
+// link, a reload or Back cannot lose the first one. Not shared between tabs: two tabs could each add the same payment.
+let pendingPay = null, payLinks = [];
+function payLinksSaved(){
+  try{ const v = JSON.parse(sessionStorage.getItem("hbPendingPay") || "[]"); return (Array.isArray(v) ? v : [v]).filter(x => x && typeof x === "object"); }catch(e){ return []; }
+}
+function payLinksSave(){ try{ if(payLinks.length) sessionStorage.setItem("hbPendingPay", JSON.stringify(payLinks)); else sessionStorage.removeItem("hbPendingPay"); }catch(e){} }
+function payLinkDone(link){ payLinks = payLinks.filter(x => x !== link); payLinksSave(); pendingPay = payLinks[0] || null; }
 (function readPayLink(){
   try{
     // Shortcuts pastes the shop name in as typed, so a "&" or "#" in it (H&M, Shop #5) can arrive unencoded and would cut the
@@ -7458,13 +7564,12 @@ let pendingPay = null;
     const q = new URLSearchParams(location.search);
     if(t || q.get("pay") === "1" || q.has("a")){
       const f = t ? [dec(t[1]), dec(t[2]), dec(t[3].replace(/&[A-Za-z]{1,8}=[^&#]*$/, ""))] : [q.get("m") || "", q.get("a") || "", q.get("c") || ""];
-      pendingPay = { merchant: clip(f[0], 80), amount: clip(f[1], 30), card: clip(f[2], 80), at: Date.now() };   // at = when the link was opened
+      payLinks = payLinksSaved();
+      payLinks.push({ merchant: clip(f[0], 80), amount: clip(f[1], 30), card: clip(f[2], 80), at: Date.now() });   // at = when the link was opened
       try{ history.replaceState(history.state, "", location.pathname); }catch(e){}   // so a refresh can't add it twice (also drops a "#..." tail)
-      try{ sessionStorage.setItem("hbPendingPay", JSON.stringify(pendingPay)); }catch(e){}
-    }else{
-      const saved = sessionStorage.getItem("hbPendingPay");
-      if(saved) pendingPay = JSON.parse(saved);
-    }
+      payLinksSave();
+    }else payLinks = payLinksSaved();
+    pendingPay = payLinks[0] || null;
   }catch(e){}
 })();
 
@@ -7472,10 +7577,9 @@ let payBusy = false;
 function maybeProcessPay(){
   maybeDrain();
   qaMaybeLaunch();   // v14 Quick add: ?add= link
-  if(!pendingPay || payBusy || !auth.currentUser || !purchasesLoaded || !cardsLoaded || !defaultsChecked) return;
+  if(!pendingPay || payBusy || !auth.currentUser || !purchasesLoaded || !cardsLoaded || !defaultsChecked || aAsk) return;   // aAsk: another question is open, this one waits its turn
   payBusy = true;
   const link = pendingPay; pendingPay = null;
-  try{ sessionStorage.removeItem("hbPendingPay"); }catch(e){}
   try{ aAskLink(link); } finally { payBusy = false; }
 }
 
@@ -7504,15 +7608,17 @@ function addApplePayPurchase(link){
   }
   const forced = payForcedBucket(card);
   const r = classifyPay(shop, data.purchases, forced);
-  if(isDuplicatePay(amount, r.merchant, data.purchases, when, card ? card.name : cardName, auth.currentUser.email))
-    return notifyLong("Skipped a repeat: " + money(amount) + " at " + brief(r.merchant) + " was just added. Not a repeat? Add it by hand.");
+  const sent = payShopKey(shop), repeat = data.purchases.some(p => looksLikeRepeat(p, amount, r.merchant, sent, when));   // the person tapped Add, so it is added and marked, never refused
   const reasons = [];
+  if(repeat) reasons.push("It looks like the same payment came in twice.");
   if(payAmountIsForeign(link.amount)) reasons.push("Not in Australian dollars.");
   const cw = aCardWhy(rc); if(cw) reasons.push(cw);
   if(aBlankShop(link.merchant)) reasons.push("No shop name came with it.");
   if(r.needsReview && !reasons.length) reasons.push("Not sure which category it belongs in.");
   const ref = doc(familyCol("purchases"));
   const docData = applePayDoc(r, amount, when, cardName, card, reasons.length > 0, auth.currentUser.email, aClip(reasons.join(" "), 240));
+  if(repeat) docData.possibleRepeat = true;
+  if(!aBlankShop(link.merchant)) docData.tapShop = sent;
   write(setDoc(ref, docData));
   const { createdAt: _c, ...saved } = docData;
   showUndo("Apple Pay: " + money(amount) + " · " + brief(r.merchant) + " → " + (r.bucket === "food" ? "Food" : "Spending") + " · " + r.category, () => aUndoFiled(ref, ref.id, "", saved));
@@ -7591,13 +7697,14 @@ function removeInboxItem(id){ return withTimeout(deleteDoc(inboxItem(id)), INBOX
 
 // Files what is waiting in the inbox. Returns what happened ({ filed, held, repeats, ignored, rejected, failed, error ... }),
 // or null when it was busy or the app was not ready. opts: { manual, quiet }.
+// Each tap is filed in one transaction (purchase in, inbox item out, see aFileTx): it needs signal and is never queued, so a failed one just stays in the inbox.
 // Nothing leaves the inbox unless it was filed as a purchase, or a copy was saved first (ignored card, impossible amount, dismissed by hand).
 // Every network step has a 15 second limit, and the whole run stops after 2 minutes, so one slow call can never block the next run.
 async function drainInbox(opts){
   opts = opts || {};
   if(inboxBusy || !canDrain()) return null;
   inboxBusy = true;
-  const run = { filed: [], held: [], newHeld: 0, repeats: 0, ignored: 0, rejected: 0, failed: 0, already: 0, gone: 0, burst: false, error: null };
+  const run = { filed: [], held: [], newHeld: 0, ignored: 0, rejected: 0, failed: 0, already: 0, gone: 0, hid: 0, burst: false, error: null };
   const started = Date.now();
   const late = () => Date.now() - started > A_RUN_MS;
   try{
@@ -7639,56 +7746,61 @@ async function drainInbox(opts){
     }
     const burst = fileable.length > INBOX_BURST;
     run.burst = burst;
-    const pool = data.purchases.slice();                               // plus what this run files, so two taps in one run can see each other
-    let remembered = 0;
+    const pool = data.purchases.slice(), newCards = [];                // plus what this run files, so two taps in one run can see each other
     for(const { it, amount } of fileable.slice(0, INBOX_FILE_MAX)){
       if(late()){ run.failed++; continue; }
       const refId = "ap_" + it.id, ref = doc(familyCol("purchases"), refId);   // fixed id: two phones filing the same item write the same purchase
       try{
-        // Another phone may have filed it (and the person may have edited it) since this list was read: look at the server just before writing.
-        const there = await withTimeout(getDocFromServer(ref), A_TIMEOUT);
-        if(there.exists()){ await removeInboxItem(it.id); run.already++; continue; }
         const when = payWhen(it.at, now);
-        const rc = resolvePayCard(it.card, !it.test && cards.length < A_CARD_CAP && remembered < A_REMEMBER_RUN);   // a test card is never added to the Cards list
-        if(rc.saved) remembered++;
+        const rc = resolvePayCard(it.card, false);
+        if(rc.isNew && !it.test && cards.length < A_CARD_CAP && newCards.length < A_REMEMBER_RUN && !aDupOnlyLabel(rc.cardName)){   // a test card is never added to the Cards list
+          rc.saved = true; cards = [...cards, rc.card]; newCards.push(rc.card);   // on this phone for now; saved after the run, when a counted purchase uses it (aNewCards)
+        }
         const { cardName, card } = rc;
         const blankShop = !it.test && aBlankShop(it.merchant);
         const shop = it.test ? "TEST - " + (it.merchant || "Test shop") : (blankShop ? "Apple Pay" : it.merchant);
-        const r = classifyPay(shop, pool, it.test ? "spending" : payForcedBucket(card));
-        const cn = card ? card.name : cardName;
-        let possibleRepeat = false;
-        if(!it.test && when.exact){                                    // a guessed time can't tell a repeat from a new tap
-          const same = pool.filter(p => p.id !== refId && !p.timeGuess && Math.abs(Number(p.amount) - amount) < 0.005 && payShopKey(p.merchant) === payShopKey(r.merchant)
-            && (!p.card || !cn || p.card === cn) && Math.abs(when.ms - dateOf(p)) < 3 * 60 * 1000);
-          if(same.some(p => p.source === "applepay" && p.via !== "inbox" && p.via !== "hand")){   // the old link already filed this tap: drop this copy
-            await removeInboxItem(it.id); run.repeats++; bump(it.who, when.ms); continue;
+        const r = classifyPay(shop, pool, it.test ? "spending" : payForcedBucket(card)), sent = payShopKey(shop);
+        const make = repeat => {
+          const reasons = [];
+          if(!it.test){
+            if(when.review) reasons.push(when.why);
+            if(repeat) reasons.push("It looks like the same payment came in twice.");
+            const cw = aCardWhy(rc); if(cw) reasons.push(cw);
+            if(blankShop) reasons.push("No shop name came with it.");
+            if(amount > 1000) reasons.push("Over " + money(1000) + ", please check it.");
+            if(burst) reasons.push("Many payments arrived at once.");
+            if(r.needsReview && !reasons.length) reasons.push("Not sure which category it belongs in.");
           }
-          possibleRepeat = same.length > 0;                            // two inbox taps for the same thing: keep both, flag the second
-        }
-        const reasons = [];
-        if(!it.test){
-          if(when.review) reasons.push(when.why);
-          if(possibleRepeat) reasons.push("It looks like the same payment came in twice.");
-          const cw = aCardWhy(rc); if(cw) reasons.push(cw);
-          if(blankShop) reasons.push("No shop name came with it.");
-          if(amount > 1000) reasons.push("Over " + money(1000) + ", please check it.");
-          if(burst) reasons.push("Many payments arrived at once.");
-          if(r.needsReview && !reasons.length) reasons.push("Not sure which category it belongs in.");
-        }
-        const checkWhy = aClip(reasons.join(" "), 240);
-        const docData = applePayDoc(r, amount, when.ms, cardName, card, reasons.length > 0, "inbox:" + it.who, checkWhy);
-        docData.via = "inbox";
-        if(possibleRepeat) docData.possibleRepeat = true;
-        if(!when.exact) docData.timeGuess = true;
-        if(when.raw && (when.review || !when.exact)) docData.tapAt = when.raw;   // the tap time exactly as the phone sent it
-        await withTimeout(setDoc(ref, docData), INBOX_WAIT_MS);
-        pool.push({ id: refId, amount, merchant: r.merchant, bucket: r.bucket, category: r.category, card: cn, date: docData.date, source: "applepay", via: "inbox", createdBy: docData.createdBy, needsReview: !!r.needsReview, timeGuess: !when.exact });   // only the sorting doubt is passed on to later look-alikes
-        const { createdAt: _c, ...saved } = docData;
-        run.filed.push({ id: it.id, who: it.who, amount, merchant: r.merchant, bucket: r.bucket, category: r.category, test: it.test, ref, refId, saved, why: checkWhy });
+          const d = applePayDoc(r, amount, when.ms, cardName, card, reasons.length > 0, "inbox:" + it.who, aClip(reasons.join(" "), 240));
+          d.via = "inbox";
+          if(!it.test && !blankShop) d.tapShop = sent;                  // the shop as Wallet sent it, for telling a double from a new purchase
+          if(repeat) d.possibleRepeat = true;
+          if(!when.exact) d.timeGuess = true;
+          if(when.raw && (when.review || !when.exact)) d.tapAt = when.raw;   // the tap time exactly as the phone sent it
+          return d;
+        };
+        // skip: a purchase that is not to be compared (the other copy of this same tap)
+        const looks = skip => !it.test && pool.some(p => p.id !== refId && p.id !== skip && looksLikeRepeat(p, amount, r.merchant, sent, when.ms));
+        const twin = it.test ? null : aDupTwin({ ...make(false), id: refId }, pool);
+        const res = await withTimeout(aFileTx(ref, it.id, make, looks, twin, pool), A_TIMEOUT);
+        if(res.kind === "gone"){ run.gone++; continue; }                 // dismissed, or filed and deleted, on another phone since the list was read
+        const at = pool.findIndex(p => p.id === refId);
+        if(at >= 0) pool.splice(at, 1);
+        if(res.kind === "already"){ pool.push({ ...res.d, id: refId }); run.already++; continue; }   // another phone filed it: later look-alikes in this run still see it
+        const d = res.d;
+        if(res.kind === "swap") pool.forEach((p, i) => { if(p.id === twin.id) pool[i] = { ...p, excluded: true, dupOf: refId }; else if(p.dupOf === twin.id) pool[i] = { ...p, dupOf: refId }; });
+        pool.push({ ...d, id: refId, needsReview: !!r.needsReview });   // only the sorting doubt is passed on to later look-alikes
         if(!it.test) bump(it.who, when.ms);
-        try{ await removeInboxItem(it.id); }catch(e){ run.failed++; }   // the next run sees ap_<id> already filed and only removes the item
+        const was = res.kind === "swap" ? run.filed.findIndex(f => f.refId === twin.id) : -1;
+        if(was >= 0) run.filed.splice(was, 1);
+        if(res.kind !== "new") run.hid++;
+        if(res.kind === "new" || was >= 0){
+          const { createdAt: _c, ...saved } = d;
+          run.filed.push({ id: it.id, who: it.who, amount, merchant: d.merchant, bucket: d.bucket, category: d.category, test: it.test, ref, refId, saved, why: d.checkWhy || "" });
+        }
       }catch(e){ run.failed++; }                                       // not filed: it stays in the inbox for the next run
     }
+    aNewCards(newCards, run.filed);
     const before = new Set(inboxHeld.map(h => h.id));
     for(let i = held.length - 1; i >= 0; i--) if(aDismissedIds.has(held[i].id)) held.splice(i, 1);   // dismissed a moment ago: gone from the inbox already
     inboxHeld = held; run.held = held; run.newHeld = held.filter(h => !before.has(h.id)).length;   // held items are never deleted, however many
@@ -7708,6 +7820,7 @@ async function drainInbox(opts){
     if(Object.keys(patch).length){ try{ await withTimeout(setDoc(captureDoc(), patch, { merge: true }), INBOX_WAIT_MS); }catch(e){} }
     aPrune();
     if(!opts.quiet) aRunToast(run, opts);
+    aDupSoon();
     scheduleRender();
     return run;
   }catch(e){                                                            // anything unexpected is shown like a failed read, never silent
@@ -7758,7 +7871,7 @@ window.inboxHand = function(x){
   try{ clearTimeout(toastTimer); toast.classList.add("hidden"); }catch(e){}   // a Dismissed toast and its Undo must not sit over the Add form
   const { card } = resolvePayCard(h.card, false);
   const r = classifyPay(h.merchant && !aBlankShop(h.merchant) ? h.merchant : "Apple Pay", data.purchases, payForcedBucket(card));
-  openAdd(r.bucket);
+  openAdd(r.bucket, h.id);
   purchaseMerchant.value = h.merchant && !aBlankShop(h.merchant) ? r.merchant : "";
   const a = payAmountRead(h.amt);
   if(!a.unclear && a.n > 0 && a.n < 100000 && !payAmountIsForeign(h.amt)) purchaseAmount.value = a.n;
@@ -7919,9 +8032,17 @@ window.sendCaptureTest = async function(){
   } finally { capTestBusy = false; capTestBtn.disabled = false; }
 }
 
+// One redraw asks for this cycle's purchases many times, so the answer for each pair of dates is kept with the list it came from.
+// Every change from the cloud makes a new list, and a new day or pay cycle asks with new dates, so an old answer is never used.
+let rangeMemo = { list:null, out:new Map() };
 function inRange(arr, s, e){
   const from = s.getTime(), to = e.getTime();
-  return arr.filter(x=>{ const t = dateOf(x); return t >= from && t < to; });
+  const find = () => arr.filter(x=>{ const t = dateOf(x); return t >= from && t < to; });
+  if(arr !== data.purchases) return find();
+  if(rangeMemo.list !== arr || rangeMemo.out.size > 20) rangeMemo = { list:arr, out:new Map() };
+  const key = from + "/" + to;
+  if(!rangeMemo.out.has(key)) rangeMemo.out.set(key, find());
+  return rangeMemo.out.get(key).slice();   // a copy: callers sort it
 }
 function inCycle(arr){ return inRange(arr, currentCycleStart(), currentCycleEnd()); }
 
@@ -8173,6 +8294,7 @@ function displayScreen(id){
   closeBudgetSheet();
   currentScreen = id;
   document.body.dataset.screen = id;
+  document.documentElement.dataset.hs = id === "home" ? "1" : "0";
   screenCtx.textContent = WORKSPACES[workspace].title;
   screenTitle.textContent = id === "add" ? addTitle.textContent : (SCREEN_TITLES[id] || (V14_SCREENS[id] && V14_SCREENS[id].title) || "");
   ["home","add","budget","debit","future","south","savings","entries","recap","activity","cards","paysetup","capture", ...Object.keys(V14_SCREENS)].forEach(s=>{
@@ -8207,12 +8329,14 @@ window.addEventListener("popstate", e=>{
   if(bhHandlePop(e)) return;   // v14.12: Delete question, whose-phone picker, account picker, budget editor, our small question sheet
   navDepth = e.state?.depth || 0;
   if(document.getElementById("add") && !add.classList.contains("hidden")){ bDraftSave(); resetPurchaseForm(); }
+  // showScreen("home") has already drawn Home when the browser reports the step back, so it is not drawn a second time.
+  if((e.state?.screen || "home") === "home" && currentScreen === "home" && !document.getElementById("home").classList.contains("hidden")){ window.scrollTo(0, 0); return; }
   displayScreen(e.state?.screen || "home");
 });
 
 window.setAddBucket = function(bucket){ addBucket = bucket; renderAddButtons(); }
 // Focus straight after the tap so the phone keyboard opens on the amount.
-function openAdd(bucket){ resetPurchaseForm(); addBucket = bucket; showScreen("add"); pickCategory(bucket === "food" ? "Groceries" : "Other"); bDraftRestore(bucket); purchaseAmount.focus(); }
+function openAdd(bucket, heldId){ resetPurchaseForm(); addBucket = bucket; showScreen("add"); pickCategory(bucket === "food" ? "Groceries" : "Other"); bDraftRestore(bucket, heldId); purchaseAmount.focus(); }
 window.startFoodPurchase = function(){ openAdd("food"); }
 window.startSpendingPurchase = function(){ openAdd("spending"); }
 window.openEntries = function(bucket, category){ entriesBucket = bucket; entriesCategory = category || null; showScreen("entries"); }
@@ -8301,13 +8425,24 @@ window.savePurchase = async function(){
       merchant:purchaseMerchant.value.trim() || "Unknown",
       category:purchaseCategory.value
     };
-    const wasEditing = editingPurchaseId;
+    // the copy that is open was hidden as a double meanwhile: the change goes to the copy that counts
+    const opened = editingPurchaseId, wasEditing = aDupOther(opened)?.id || opened;
+    let stored = fields;
     if(wasEditing){
       const original = data.purchases.find(x => x.id === wasEditing);
       const date = dateFromInput(purchaseDate.value, original ? new Date(dateOf(original)).toISOString() : new Date().toISOString());
       const payload = { ...fields, needsReview:false, date, ...stamp() };
       if(!original) return bGonePurchase(wasEditing, payload, null, () => { bDraft = null; resetPurchaseForm(); entriesBucket = addBucket; goBack(); });
+      const st = editStart && editStart.id === opened ? editStart : null, blank = k => original[k] === undefined || original[k] === null || original[k] === "";
+      if(st){   // a box nobody touched is left out, so it keeps what another phone saved meanwhile (a value the record never had is still filled in)
+        if(amount === st.amount && !blank("amount")) delete payload.amount;
+        if(fields.merchant === st.merchant && !blank("merchant")) delete payload.merchant;
+        if((!purchaseDate.value || purchaseDate.value === st.date) && !blank("date")) delete payload.date;
+        // these two go together: Food and Spending have different categories
+        if(fields.bucket === st.bucket && fields.category === st.category && cleanPurchaseBucket(original) && !blank("category")){ delete payload.bucket; delete payload.category; }
+      }
       bWritePurchase(wasEditing, payload, original);
+      stored = { ...original, ...payload };
     }else{
       write(aHandAdd(handInboxId, {
         ...fields,
@@ -8320,16 +8455,16 @@ window.savePurchase = async function(){
     }
     bDraft = null;
     resetPurchaseForm();
-    if(wasEditing){ entriesBucket = addBucket; goBack(); }
+    if(wasEditing){ entriesBucket = cleanPurchaseBucket(stored) || addBucket; goBack(); }
     else showScreen("home");
-    notify((wasEditing ? "Updated " : "Saved ") + money(amount) + (fields.merchant !== "Unknown" ? " • " + fields.merchant : ""));
+    notify((wasEditing ? "Updated " : "Saved ") + money(stored.amount) + (stored.merchant !== "Unknown" ? " • " + stored.merchant : ""));
   }catch(e){
     alert("That didn't save. Check your signal and try again. (" + e.message + ")");
   }
 }
 
 function resetPurchaseForm(){
-  editingPurchaseId = null; handInboxId = null;
+  editingPurchaseId = null; editStart = null; handInboxId = null;
   purchaseAmount.value="";
   purchaseMerchant.value="";
   purchaseDate.value = localDateValue(new Date());
@@ -8354,6 +8489,7 @@ window.editPurchase = function(id){
   purchaseCategory.value = item.category || purchaseCategory.options[0].value;
   renderCategoryChips();
   purchaseDate.value = localDateValue(new Date(dateOf(item)));
+  editStart = { id, bucket: addBucket, amount: Math.round(Number(purchaseAmount.value) * 100) / 100, merchant: purchaseMerchant.value.trim() || "Unknown", category: purchaseCategory.value, date: purchaseDate.value };
   addTitle.textContent = "Edit Purchase";
   savePurchaseBtn.textContent = "Update Purchase";
   showScreen("add");
@@ -8387,10 +8523,12 @@ window.saveSavingsEntry = async function(){
   });
 
   if(editingSavingsEntryId){
-    // Keep the original date; only the type, amount and note change.
-    const sid = editingSavingsEntryId;
-    editingSavingsEntryId = null;
-    bWriteItem("transfers", sid, payload, { merge: true, readd: { ...payload, date: new Date().toISOString(), createdAt: serverTimestamp(), createdBy: auth.currentUser?.email || "" } });
+    // Only what was changed in the form is sent, so a box nobody touched keeps what another phone saved meanwhile. The date is never changed.
+    const sid = editingSavingsEntryId, st = savingsStart && savingsStart.item.id === sid ? savingsStart : null;
+    const cur = (data.transfers || []).find(x => x.id === sid) || (st ? st.item : { id: sid, date: new Date().toISOString() }), was = st ? { ...st.v } : {};
+    for(const k of Object.keys(was)) if(cur[k] === undefined || cur[k] === null || cur[k] === "") delete was[k];   // a value the record never had is filled in
+    editingSavingsEntryId = null; savingsStart = null;
+    bUpdateChanged("transfers", cur, payload, was);
   }else{
     write(addDoc(familyCol("transfers"), {
       ...payload,
@@ -8417,6 +8555,7 @@ window.editSavingsEntry = function(id){
   savingEntryType.value = item.type || "Savings Deposit";
   savingEntryAmount.value = Number(item.amount || 0);
   savingEntryNote.value = item.note || "";
+  savingsStart = { item, v: { type: savingEntryType.value, amount: Number(savingEntryAmount.value), note: savingEntryNote.value.trim() || savingEntryType.value } };
 
   if(document.getElementById("savingEntrySaveBtn")) savingEntrySaveBtn.textContent = "Update Savings Entry";
   if(document.getElementById("savingEntryCancelEditBtn")) savingEntryCancelEditBtn.classList.remove("hidden");
@@ -8424,7 +8563,7 @@ window.editSavingsEntry = function(id){
 }
 
 window.cancelSavingsEntryEdit = function(){
-  editingSavingsEntryId = null;
+  editingSavingsEntryId = null; savingsStart = null;
   savingEntryAmount.value = "";
   savingEntryNote.value = "";
   savingEntryType.value = "Savings Deposit";
@@ -8440,6 +8579,7 @@ window.editFixedItem = function(id){
   fixedName.value = item.name || "";
   fixedAmount.value = item.amount || "";
   fixedDay.value = item.dueDay || "";
+  bFormOpened("fixedItems", id, { name: fixedName.value.trim(), amount: Number(fixedAmount.value), dueDay: Number(fixedDay.value) || undefined, from: acClean(item.from) || undefined });
   fixedName.dataset.editingId = id;
 
   if(document.getElementById("fixedSaveBtn")) fixedSaveBtn.textContent = "Update Fixed Debit Order";
@@ -8465,6 +8605,7 @@ window.editIncomeItem = function(id){
 
   incomeName.value = item.name || "";
   incomeAmount.value = item.amount || "";
+  bFormOpened("incomeItems", id, { name: incomeName.value.trim(), amount: Number(incomeAmount.value), from: acClean(item.from) || undefined });
   incomeName.dataset.editingId = id;
 
   if(document.getElementById("incomeSaveBtn")) incomeSaveBtn.textContent = "Update Income Item";
@@ -8579,6 +8720,7 @@ window.editFutureItem = function(id){
   futureAmount.value = item.amount || "";
   futureEvery.value = String(billEvery(item));
   futureDue.value = item.nextDue || "";
+  bFormOpened("futureItems", id, { name: futureName.value.trim(), amount: Number(futureAmount.value), every: Number(futureEvery.value) || 1, nextDue: futureDue.value || undefined, from: acClean(item.from) || undefined });
   futureName.dataset.editingId = id;
   futureSaveBtn.textContent = "Update Future Payment";
   futureCancelEditBtn.classList.remove("hidden");
@@ -8615,6 +8757,7 @@ window.editSAItem = function(id){
 
   saName.value = item.name || "";
   saAmount.value = item.zarAmount || "";
+  bFormOpened("saItems", id, { name: saName.value.trim(), zarAmount: Number(saAmount.value) });
   saName.dataset.editingId = id;
 
   if(document.getElementById("saSaveBtn")) saSaveBtn.textContent = "Update South Africa Item";
@@ -8693,6 +8836,7 @@ window.toggleExcluded = function(col, id){
   const item = (data[col] || []).find(x => x.id === id);
   if(!item) return notify("That one was deleted on another phone.");
   const payload = { excluded: !item.excluded, excludedBy: auth.currentUser?.email || "", excludedAt: serverTimestamp() };
+  if(item.dupOf) payload.dupKeep = true;                               // once a person decides about a double, it is never changed by itself again
   const { id:_id, ...rest } = item;
   bWriteItem(col, id, payload, { merge: true, readd: { ...rest, ...payload } });   // updateDoc: a doc another phone deleted is never recreated half-empty
   whLogExclude(col, item, !item.excluded);
@@ -8716,7 +8860,7 @@ function itemRowHtml(o){
         ${o.tile}
         <div class="itemBody">
           <div class="itemTop"><div class="merchant">${o.name}</div><strong class="itemAmt${o.amountClass ? " " + o.amountClass : ""}">${o.amount}</strong></div>
-          <div class="itemMeta"><div class="small">${o.meta}</div><div class="itemActions">${o.actions}</div></div>
+          <div class="itemMeta"><div class="small">${o.meta}</div>${o.note || ""}<div class="itemActions">${o.actions}</div></div>
         </div>
       </div>`;
 }
@@ -8824,17 +8968,20 @@ window.deleteItem = async function(col,id){
   const item = (data[col] || []).find(x => x.id === id);
   if(!item) return;
   const { id:_id, ...saved } = item;
+  const other = col === "purchases" ? aDupOther(id) : null;            // it was hidden as a double while the question was open
+  const back = col === "purchases" ? aDupRelease(id) : null;           // its hidden double takes its place, so the money is not lost
   write(deleteDoc(familyItem(col, id)));
   const delLog = whLogDelete(col, id, saved);
   const label = item.merchant || item.name || item.note || item.type || "item";
   toast.classList.remove("isWarn");
-  toastText.textContent = "Deleted " + label;
+  toastText.textContent = "Deleted " + label + (back ? ". The same tap came in twice, so its double is counted now. Delete that one too if you don't want it." : other && !other.excluded ? A_DUP_LEFT : "");
   toastUndo.classList.remove("hidden");
   toastUndo.onclick = ()=>{
     if(bHere(col, id)) setTimeout(() => notify("It is already back, so nothing was changed."), 60);
     else{
       write(fsSetDoc(familyItem(col, id), saved));   // the raw call: the Firestore hook would log this restore a second time
       whLogRestore(col, id, saved, delLog);
+      if(back) back.undo();
     }
     toast.classList.add("hidden");
     clearTimeout(toastTimer);
@@ -9196,7 +9343,7 @@ function renderHome(){
   if(document.getElementById("homeSavingsPlan")){
     const plan = Number(data.settings.savingsPlan || 0);
     const short = Math.abs(plan - Math.round(plan)) < 0.005 ? "$" + Math.round(plan).toLocaleString("en-AU") : money(plan);   // whole dollars when it is a whole number: fits one line in the tile
-    homeSavingsPlan.textContent = plan > 0 ? "Plan " + short + "/month" : "No plan yet";
+    homeSavingsPlan.textContent = plan > 0 ? "Plan " + short : "No plan yet";
   }
 }
 
@@ -9428,7 +9575,7 @@ function renderEntries(){
   const bucket = entriesBucket === "spending" ? "spending" : "food";
   const title = entriesCategory || (bucket === "food" ? "Food" : "Spending");
   const entries = inCycle(data.purchases)
-    .filter(x => cleanPurchaseBucket(x) === bucket && (!entriesCategory || x.category === entriesCategory))
+    .filter(x => !aDupHid(x) && cleanPurchaseBucket(x) === bucket && (!entriesCategory || x.category === entriesCategory))
     .sort(newestFirst);
   const total = bSumC(counted(entries)) / 100;
   const badHere = counted(entries).filter(x => !Number.isFinite(bAmtC(x))).length;
@@ -9462,6 +9609,7 @@ function renderEntries(){
   if(document.getElementById("entriesAddBtn")) entriesAddBtn.textContent = "+ Add " + title;
 
   renderFuelTidy();
+  aDupRender();
   const entriesSection = document.getElementById("entries");
   if(entriesSection) entriesSection.dataset.tone = entriesCategory === "Fuel" ? "fuel" : bucket === "food" ? "food" : "spend";
   if(document.getElementById("entriesList")){
@@ -9473,11 +9621,16 @@ function renderEntries(){
       if(!days.length || days[days.length - 1].heading !== heading) days.push({ heading, items: [] });
       days[days.length - 1].items.push(e);
     });
+    let room = window.cxEntCap ? cxEntCap() : Infinity;   // a long list draws its first rows only ("Show more" adds the rest); every total above counts all of them
+    entriesList._n = entries.length;
     entriesList.innerHTML = days.map(d => {
-      const dayTotal = d.items.length > 1 ? `<span class="dayTotal">${money(bSumC(counted(d.items)) / 100)}</span>` : "";
-      return `<div class="dayGroup"><div class="feedDay"><span>${d.heading}</span>${dayTotal}</div><div class="dayRows">` + d.items.map(e => itemRowHtml({
+      if(room <= 0) return "";
+      const cut = d.items.length > room, items = cut ? d.items.slice(0, room) : d.items;   // a day cut part way shows no day total
+      room -= items.length;
+      const dayTotal = !cut && d.items.length > 1 ? `<span class="dayTotal">${money(bSumC(counted(d.items)) / 100)}</span>` : "";
+      return `<div class="dayGroup"><div class="feedDay"><span>${d.heading}</span>${dayTotal}</div><div class="dayRows">` + items.map(e => itemRowHtml({
         excluded: e.excluded, tile: categoryChip(e.category, bucket), name: esc(e.merchant || "Unknown Store"), amount: bAmtCell(e),
-        meta: excludedBadge(e) + reviewBadge(e) + esc(e.category || "Other") + (e.card ? ` · <span title="${esc(e.card)}">${esc(shortCard(e.card))}</span>` : "") + `<span class="srOnly"> · ${fmtDate(new Date(dateOf(e)))}</span>`,
+        note: reviewNote(e), meta: excludedBadge(e) + esc(e.category || "Other") + (e.card ? ` · <span title="${esc(e.card)}">${esc(shortCard(e.card))}</span>` : "") + `<span class="srOnly"> · ${fmtDate(new Date(dateOf(e)))}</span>`,
         actions: excludeButton("purchases", e) + editButton("editPurchase", e.id) + deleteButton("purchases", e.id)
       })).join("") + "</div></div>";
     }).join("") || `<div class="small listEmpty emptyState"><span class="emptyIc">${ico("receipt")}</span><b>No ${title.toLowerCase()} entries yet.</b><span>Tap Add above to log the first one.</span></div>`;
@@ -9486,32 +9639,44 @@ function renderEntries(){
 window.renderEntries = renderEntries;
 
 // Before v13.5 a Spending purchase added by hand was filed under Fuel by default. Fuel entries from a shop that is not a fuel
-// station (Bunnings, Choice...) can be moved out in one tap: to the category the shop list suggests, else Other.
+// station (Bunnings, Kmart...) can be moved out together, to the category the shop list gives. A shop the list does not know may be a
+// real station, so it is never offered here (Edit changes one).
 function notFuelMoves(){
   return data.purchases
-    .filter(p => cleanPurchaseBucket(p) === "spending" && p.category === "Fuel")
+    .filter(p => cleanPurchaseBucket(p) === "spending" && p.category === "Fuel" && !aDupHid(p))
     .map(p => {
-      const any = shopRule(p.merchant, () => true);
-      if(any && any.category === "Fuel") return null;                         // a real fuel station: leave it
       const own = shopRule(p.merchant, b => b === "spending");
-      return { p, to: own && own.category !== "Fuel" ? own.category : "Other" };
+      return own && own.category !== "Fuel" ? { p, to: own.category } : null;
     })
     .filter(Boolean);
 }
 function renderFuelTidy(){
   if(!document.getElementById("fuelTidy")) return;
-  const moves = entriesCategory === "Fuel" ? notFuelMoves() : [];
+  const moves = entriesBucket === "spending" && (!entriesCategory || entriesCategory === "Fuel") ? notFuelMoves() : [];
   fuelTidy.classList.toggle("hidden", !moves.length);
   if(!moves.length) return;
   const names = [...new Set(moves.map(m => m.p.merchant || "Unknown"))];
-  fuelTidyText.innerHTML = "<b>" + moves.length + (moves.length === 1 ? " entry here is" : " entries here are") + " not from a fuel station:</b> "
-    + esc(names.slice(0, 6).join(", ")) + (names.length > 6 ? " and " + (names.length - 6) + " more" : "") + ".";
+  fuelTidyText.innerHTML = "<b>" + moves.length + (moves.length === 1 ? " entry is" : " entries are") + " saved as Fuel but not from a fuel station:</b> "
+    + esc(names.slice(0, 6).join(", ")) + (names.length > 6 ? " and " + (names.length - 6) + " more" : "") + ". You see the full list first.";
 }
+// Shows every shop that would move (none left off), then moves them on the tap.
 window.tidyFuel = function(){
   const moves = notFuelMoves();
   if(!moves.length) return;
-  const list = moves.slice(0, 8).map(m => (m.p.merchant || "Unknown") + " \u2192 " + m.to).join("\n") + (moves.length > 8 ? "\n...and " + (moves.length - 8) + " more" : "");
-  if(!confirm("Move " + moves.length + (moves.length === 1 ? " entry" : " entries") + " out of Fuel?\n\n" + list)) return;
+  const by = new Map();
+  for(const m of moves){ const k = (m.p.merchant || "Unknown") + " \u2192 " + m.to, x = by.get(k) || { n: 0, c: 0 }; x.n++; x.c += bz(m.p.amount); by.set(k, x); }
+  const older = moves.filter(m => dateOf(m.p) < currentCycleStart().getTime()).length;
+  aSheetOpen({
+    title: "Move " + (moves.length === 1 ? "this" : "these " + moves.length) + " out of Fuel?",
+    lines: [...by].map(([k, x]) => k + " (" + (x.n === 1 ? "1 entry" : x.n + " entries") + ", " + money(x.c / 100) + ")")
+      .concat(older ? [older + (older === 1 ? " is" : " are") + " from an earlier pay cycle."] : [], ["Only the category changes. You can undo it."]),
+    yes: "Move " + (moves.length === 1 ? "it" : "them"), no: "Not now",
+    onYes: async () => { window.tidyFuelDo(moves); }
+  });
+}
+window.tidyFuelDo = function(list){
+  const still = new Map(notFuelMoves().map(m => [m.p.id, m.to])), moves = (list || []).filter(m => still.get(m.p.id) === m.to);   // changed on another phone since the list was shown: left alone
+  if(!moves.length) return notify("Those were already sorted.");
   moves.forEach(m => bWriteItem("purchases", m.p.id, { category: m.to, ...stamp() }, { merge: true, quiet: true }));
   showUndo("Moved " + moves.length + (moves.length === 1 ? " entry" : " entries") + " out of Fuel.", () => {
     let back = 0, left = 0;
@@ -10097,6 +10262,7 @@ function qaPlace(){
   fab.style.setProperty("--qa-nudge", best + "px");
 }
 new MutationObserver(qaSync).observe(mainApp, { attributes:true, attributeFilter:["class"] });
+{ const up = () => document.body.classList.toggle("toastUp", !toast.classList.contains("hidden")); new MutationObserver(up).observe(toast, { attributes:true, attributeFilter:["class"] }); up(); }   // hides the + while a message shows
 new MutationObserver(qaLift).observe(toast, { attributes:true, attributeFilter:["class"], childList:true, subtree:true, characterData:true });
 V14_ALWAYS.push(qaSync);
 
@@ -10811,7 +10977,7 @@ function bkCsvText(list){
     const bucket = cleanPurchaseBucket(p), amount = bkAmount(p.amount);
     // A purchase added by hand for an earlier day is stored at exactly 12:00: its real time is not known, so no time is exported.
     const noon = d && p.source !== "applepay" && d.getHours() === 12 && d.getMinutes() === 0 && d.getSeconds() === 0 && d.getMilliseconds() === 0;
-    const notes = [p.note, p.notes].filter(x => typeof x === "string" && x.trim()).concat(p.possibleRepeat ? ["Possible repeat"] : [], bucket ? [] : ["Not sorted into Food or Spending"], amount ? [] : ["Amount could not be read"]).join("; ");
+    const notes = [p.note, p.notes].filter(x => typeof x === "string" && x.trim()).concat(aDupHid(p) ? ["Hidden double, not counted"] : p.possibleRepeat ? ["Possible repeat"] : [], bucket ? [] : ["Not sorted into Food or Spending"], amount ? [] : ["Amount could not be read"]).join("; ");
     out.push([
       bkCell(d ? localDateValue(d) : ""), bkCell(d && !noon ? z(d.getHours()) + ":" + z(d.getMinutes()) : ""),
       bkCell(p.merchant, true), bkCell(amount), bkCell(bucket === "food" ? "Food" : bucket === "spending" ? "Spending" : "", true),
@@ -11152,7 +11318,7 @@ function bpListen(){
       bp.live = snap.docs.map(d => ({ ...d.data({ serverTimestamps:"estimate" }), id: d.id }));
       bp.got = true; bp.v++;
       if(!bp.lateT) bp.lateT = setTimeout(() => { bp.late = true; scheduleRender(); }, BP_LATE_MS);   // a slow server read must not hide the Home line for ever
-      scheduleRender();
+      cloudRender(snap);
     }, err => { console.warn("bills: could not follow billPayments:", err && err.message); });
   }catch(e){ console.warn("bills:", e && e.message); return; }
   bpServerRead();
@@ -11782,8 +11948,8 @@ function whOnUndo(fn){
   }catch(e){}
 }
 {
-  const orig = window.tidyFuel;
-  window.tidyFuel = function(){
+  const orig = window.tidyFuelDo;
+  window.tidyFuelDo = function(){
     wh.batch = [];
     try{ return orig.apply(this, arguments); }
     finally{
@@ -11957,7 +12123,7 @@ function whListen(){
   wh.startT = 0;
   if(wh.unsub || !auth.currentUser) return;
   try{
-    wh.unsub = onSnapshot(whRef("desc"), snap => { wh.got = true; whIngest(snap.docs); scheduleRender(); },
+    wh.unsub = onSnapshot(whRef("desc"), snap => { wh.got = true; whIngest(snap.docs); cloudRender(snap); },
       () => { whStop(true); wh.failedAt = Date.now(); });   // no access (or signed out): the feed stays as it was before the log
   }catch(e){ wh.failedAt = Date.now(); }
 }
@@ -12081,7 +12247,8 @@ function whCollect(full){
     if(!bucket) continue;
     const label = () => esc(p.merchant && p.merchant !== "Unknown" ? p.merchant : (p.category || "a purchase"));
     const where = (bucket === "food" ? "Food" : "Spending") + (p.source === "applepay" ? " · Apple Pay" : "");
-    add(toDateMaybe(p.createdAt) || toDateMaybe(p.date), p.createdBy, "purchases", p.id, "add", insPurchaseWho(p), () => [categoryChip(p.category, bucket), `added ${label()}`, p.amount, where]);
+    if(aDupHid(p) && p.dupAt) add(toDateMaybe(p.dupAt), p.dupBy, "purchases", p.id, "excl", p.dupBy === "auto" ? insPurchaseWho(p) : null, () => [iconChip("ban", "warn"), (p.dupBy === "auto" ? "sent a double of " : "hid a double of ") + label() + (p.dupBy === "auto" ? " (hidden)" : ""), p.amount]);
+    if(!(aDupHid(p) && p.dupBy === "auto")) add(toDateMaybe(p.createdAt) || toDateMaybe(p.date), p.createdBy, "purchases", p.id, "add", insPurchaseWho(p), () => [categoryChip(p.category, bucket), `added ${label()}`, p.amount, where]);
     add(toDateMaybe(p.updatedAt), p.updatedBy, "purchases", p.id, "edit", null, () => [iconChip("edit", "neutral"), `edited ${label()}`, p.amount, where]);
     add(toDateMaybe(p.excludedAt), p.excludedBy, "purchases", p.id, "excl", null, () => [p.excluded ? iconChip("ban", "warn") : iconChip("check", "ok"), `${p.excluded ? "excluded" : "included again"} ${label()}`, p.amount]);
   }
@@ -12845,7 +13012,7 @@ function acSummary(who){
   const billAll = (data.futureItems || []).filter(x => acOk(x, who)), billLive = counted(billAll);
   const W = wReserves(who), cardC = wSumC(cardRows) + W.foodC + W.spendC;   // v14 who: reserve + the rest, in cents
   const debitC = acCents(total(debitLive));
-  const billC = acCents(billLive.reduce((s, x) => { const v = futureSetAside(x); return s + (isFinite(v) ? v : 0); }, 0));
+  const billC = billLive.reduce((s, x) => s + bz(futureSetAside(x)), 0);   // each row as shown, like futureTotal
   const itemsAll = acItemsOf(who), itemsC = acCents(total(itemsAll));
   const pay = acPayOf(who), outC = cardC + debitC + billC + itemsC;
   return { who, W, off: wOff(who), cardRows, cardC, debitAll, debitC, billAll, billC, itemsAll, itemsC, outC, pay, leftC: pay.valueC === null ? null : pay.valueC - outC };
@@ -13407,7 +13574,7 @@ function aLogStart(){
   try{
     aLogUnsub = onSnapshot(collection(db, "families", FAMILY_ID, "capLog"), snap => {
       aLog = snap.docs.map(x => aLogRow(x.id, x.data({ serverTimestamps: "estimate" }))).filter(Boolean);
-      aLogReady = true; aLogErr = ""; scheduleRender();
+      aLogReady = true; aLogErr = ""; cloudRender(snap);
     }, err => { aLogErr = String(err && err.message || err); aLogReady = true; scheduleRender(); });
   }catch(e){ aLogReady = true; }
 }
@@ -13487,14 +13654,34 @@ function aHandAdd(heldId, d){
     setTimeout(() => notify("That payment was already added on another phone, so it was not added twice."), 60);
     return Promise.resolve();
   }
-  const rc = resolvePayCard(h.card, false);
+  const rc = resolvePayCard(h.card, false), tapShop = aBlankShop(h.merchant) ? "" : payShopKey(h.merchant);
   const out = { ...d, source: "applepay", via: "hand", card: rc.card ? rc.card.name : rc.cardName };
   if(CAPTURE_WHO.includes(h.who)) out.by = h.who;
-  const ref = familyItem("purchases", id), w = fsSetDoc(ref, out);
-  if(typeof whLogAdd === "function") whLogAdd("purchases", id, out);
-  // The tap leaves the inbox only once the server has the purchase (offline it waits; if the save is refused the tap stays).
+  if(tapShop) out.tapShop = tapShop;
+  const ref = familyItem("purchases", id), log = () => { if(typeof whLogAdd === "function") whLogAdd("purchases", id, out); };
   aHandPending.add(heldId);
-  w.then(() => { aHandPending.delete(heldId); try{ deleteDoc(inboxItem(heldId)).catch(() => {}); }catch(e){} }, () => { aHandPending.delete(heldId); });
+  const w = (async () => {
+    // With signal: purchase in and tap out together, and never over a purchase another phone filed (and may have edited) first.
+    if(navigator.onLine && typeof FSX.runTransaction === "function"){
+      let was = null;
+      try{
+        was = await withTimeout(FSX.runTransaction(db, async tx => {
+          const p = await tx.get(ref), i = await tx.get(inboxItem(heldId));
+          if(!p.exists()) tx.set(ref, out);
+          if(i.exists()) tx.delete(inboxItem(heldId));
+          return p.exists();
+        }), 9000);
+      }catch(e){ /* no signal, or it took too long: saved on this phone below, so what was typed is kept */ }
+      if(was === true) return notifyLong("That payment was already added on another phone, so it was not added twice. If the amount there is wrong, edit it in Entries.");
+      if(was === false) return log();
+    }
+    // The tap leaves the inbox only once the server has the purchase (offline it waits; if the save is refused the tap stays).
+    log();
+    await fsSetDoc(ref, out);
+    try{ deleteDoc(inboxItem(heldId)).catch(() => {}); }catch(e){}
+  })();
+  const done = () => { aHandPending.delete(heldId); };
+  w.then(done, done);
   return w;
 }
 function aHandNoteSync(){
@@ -13514,7 +13701,7 @@ function aSheetOpen(o){
   aAsk = { ...o, busy: false };
   document.getElementById("aSheetTitle").textContent = o.title;
   document.getElementById("aSheetWhat").textContent = o.what || "";
-  document.getElementById("aSheetSub").innerHTML = (o.lines || []).map(l => `<div>${esc(l)}</div>`).join("");
+  document.getElementById("aSheetSub").innerHTML = o.html || (o.lines || []).map(l => `<div>${esc(l)}</div>`).join("");   // html: already escaped by the caller
   const msg = document.getElementById("aSheetMsg"); msg.classList.add("hidden"); msg.textContent = "";
   const yes = document.getElementById("aSheetYes"), no = document.getElementById("aSheetNo");
   yes.textContent = o.yes; yes.className = o.danger ? "cdDel" : "blue"; yes.disabled = false;
@@ -13522,7 +13709,7 @@ function aSheetOpen(o){
   document.getElementById("aSheet").classList.remove("hidden");
   try{ no.focus({ preventScroll: true }); }catch(e){}
 }
-function aSheetClose(){ aAsk = null; document.getElementById("aSheet").classList.add("hidden"); }
+function aSheetClose(){ aAsk = null; document.getElementById("aSheet").classList.add("hidden"); setTimeout(() => { if(pendingPay) maybeProcessPay(); }, 60); }
 window.aSheetNo = function(){
   const o = aAsk;
   if(!o || o.busy) return;
@@ -13542,12 +13729,18 @@ window.aSheetYes = async function(){
     const msg = document.getElementById("aSheetMsg"); msg.textContent = (e && e.message) || "Something went wrong. Try again."; msg.classList.remove("hidden");
   }
 }
-window.addEventListener("popstate", () => { if(aAsk && !aAsk.busy) aSheetClose(); });
+window.addEventListener("popstate", () => {
+  const o = aAsk;
+  if(!o || o.busy) return;
+  aAsk = null; document.getElementById("aSheet").classList.add("hidden");
+  if(typeof o.onBack === "function") o.onBack();
+});
+document.addEventListener("visibilitychange", () => { if(!document.hidden && pendingPay) maybeProcessPay(); });
 document.addEventListener("keydown", e => {                            // Escape works like Keep it; Tab stays inside the sheet
   if(!aAsk) return;
   if(e.key === "Escape"){ if(!aAsk.busy){ e.preventDefault(); window.aSheetNo(); } return; }
   if(e.key !== "Tab") return;
-  const bs = [document.getElementById("aSheetNo"), document.getElementById("aSheetYes")].filter(b => b && !b.disabled);
+  const bs = [...document.querySelectorAll("#aSheet input, #aSheet button")].filter(b => !b.disabled);
   if(!bs.length){ e.preventDefault(); return; }
   const i = bs.indexOf(document.activeElement);
   if(e.shiftKey && i <= 0){ e.preventDefault(); bs[bs.length - 1].focus(); }
@@ -13603,15 +13796,16 @@ window.aPutBack = async function(recId){
 // ===== The old ?pay= link: asks first =====
 function aAskLink(link){
   const amount = parsePayAmount(link.amount);
-  if(!(amount > 0) || amount >= 100000){ addApplePayPurchase(link); return; }   // those only explain why nothing was added
+  if(!(amount > 0) || amount >= 100000){ addApplePayPurchase(link); payLinkDone(link); if(pendingPay) setTimeout(maybeProcessPay, 4000); return; }   // those only explain why nothing was added
   const shop = aClip(String(link.merchant ?? "").trim() || "Apple Pay", 40), rc = resolvePayCard(link.card, false);
   aSheetOpen({
     title: "Add this Apple Pay payment?",
     what: "Add " + shop + " " + money(amount) + (rc.cardName ? " from " + rc.cardName : "") + "?",
     lines: ["It came from a link that was opened on this phone."],
     yes: "Add", no: "Cancel",
-    onYes: async () => { addApplePayPurchase(link); },
-    onNo: () => notify("Cancelled. Nothing was added.")
+    onYes: async () => { addApplePayPurchase(link); payLinkDone(link); },
+    onNo: () => { payLinkDone(link); notify("Cancelled. Nothing was added."); },
+    onBack: () => { pendingPay = payLinks[0] || null; }                  // not answered: it is asked again the next time the app is opened or gets news
   });
 }
 // Undo of an Apple Pay payment: deletes it and writes a history line so it can be Put back.
@@ -13620,8 +13814,260 @@ function aUndoFiled(ref, id, inboxId, fallback){
   let saved = fallback;
   if(p){ const { id: _i, ...rest } = p; saved = rest; }
   if(inboxId) aTombAdd(inboxId);
+  const back = aDupRelease(id), other = aDupOther(id);
+  if(other && !other.excluded) setTimeout(() => notifyLong("Taken out" + A_DUP_LEFT), 60);
+  if(back) setTimeout(() => notifyLong("Taken out. The same tap came in twice, so its double is counted now. Delete that one too if you don't want it."), 60);
   write(deleteDoc(ref));
   if(typeof whLogDelete === "function") whLogDelete("purchases", id, saved);
+}
+
+// ===== One tap that came in twice (two automations on one phone): one copy counts, the other is kept, hidden and not counted =====
+// A hidden double is a normal purchase with excluded:true and dupOf:<id of the counted copy>. Nothing is ever deleted. More fields, all additive:
+//   tapShop  the shop as Wallet sent it          dupAt, dupBy  when it was hidden, and "auto" or the login that asked for it
+//   dupKeep  a person tapped Undo: it counts and is never hidden by itself again
+//   dupBack  it was brought back because the counted copy was deleted (hidden again if that one is put back)
+const A_DUP_MS = 10000, A_LOOSE_MS = 3 * 60000;
+var aDupBusy = false, aDupTimer = null, aDupShow = false, aDupMemo = null;
+function aDupHid(p){ return !!(p && p.excluded && p.dupOf && !p.dupKeep); }
+// The copy that purchase `id` is a hidden double of, or null (not a hidden double, or that copy is gone).
+function aDupOther(id){
+  const p = id && data.purchases.find(x => x.id === id), q = p && aDupHid(p) && data.purchases.find(x => x.id === p.dupOf);
+  return q || null;
+}
+const A_DUP_LEFT = ". The same tap came in twice, and the other copy is still counted. Delete that one too if you don't want it.";
+const aDupFree = p => !p.excluded && !p.dupOf && !p.dupKeep;           // counted, and never hidden or brought back before
+const aDupKids = (id, list) => (list || data.purchases).filter(p => p.dupOf === id);
+const aDupShop = p => p.tapShop || payShopKey(p.merchant);
+const aDupTagged = p => { const c = findCard(p.card); return !!c && (c.tag === "food" || c.tag === "spending"); };
+// Surely one tap: same person, both from the inbox, both tap times exact and 10 seconds apart or less, same shop and amount, two different card names.
+function aDupSure(a, b){
+  const ka = cardKey(a.card), kb = cardKey(b.card), who = String(a.createdBy || "");
+  return a.id !== b.id && a.via === "inbox" && b.via === "inbox" && who === b.createdBy && CAPTURE_WHO.includes(who.replace(/^inbox:/, "")) && !a.timeGuess && !b.timeGuess
+    && bAmtC(a) === bAmtC(b) && bAmtC(a) > 0 && !!aDupShop(a) && aDupShop(a) === aDupShop(b) && !String(a.merchant).startsWith("TEST - ")
+    && !!ka && !!kb && ka !== kb && Math.abs(dateOf(a) - dateOf(b)) <= A_DUP_MS;
+}
+// One of them already has a hidden copy from the other's card: then this is a second tap, not a second copy.
+const aDupTaken = (a, b, list) => aDupKids(a.id, list).some(k => cardKey(k.card) === cardKey(b.card)) || aDupKids(b.id, list).some(k => cardKey(k.card) === cardKey(a.card));
+// Which of the two is hidden: never the only one a person has corrected; else the one whose card is not tagged on the Cards screen; when that does not decide it, the second one.
+const aDupLoser = (first, second) => !first.updatedBy !== !second.updatedBy ? (first.updatedBy ? second : first) : aDupTagged(second) && !aDupTagged(first) ? first : second;
+const aDupHide1 = (keepId, by) => ({ excluded: true, dupOf: keepId, dupAt: serverTimestamp(), dupBy: by });
+function aDupTwin(me, pool){
+  return pool.filter(p => me.tapShop && p.tapShop && aDupFree(p) && aDupSure(p, me) && !aDupTaken(p, me, pool))
+    .sort((a, b) => Math.abs(dateOf(a) - dateOf(me)) - Math.abs(dateOf(b) - dateOf(me)))[0] || null;
+}
+
+// Files one tap: the purchase goes in and the inbox item goes out together, or nothing happens. Returns { kind, d }:
+// "new" counted, "hidden" a double of twin, "swap" counted with twin now hidden behind it, "already" filed by another phone, "gone" no longer in the inbox.
+function aFileTx(ref, itemId, make, looks, twin, pool){
+  const itemRef = inboxItem(itemId), twinRef = twin && familyItem("purchases", twin.id), kidRefs = twin ? aDupKids(twin.id, pool).map(k => familyItem("purchases", k.id)) : [];
+  return FSX.runTransaction(db, async tx => {
+    const mine = await tx.get(ref), item = await tx.get(itemRef), t = twin ? await tx.get(twinRef) : null, kids = [];
+    for(const r of kidRefs) kids.push([r, await tx.get(r)]);
+    if(mine.exists()){ if(item.exists()) tx.delete(itemRef); return { kind: "already", d: mine.data() }; }
+    if(!item.exists()) return { kind: "gone" };
+    const T = t && t.exists() ? { ...t.data(), id: twin.id } : null;     // the other copy as it is on the server right now
+    let kind = "new", d;
+    if(T && aDupFree(T) && aDupSure(T, { ...make(false), id: ref.id })){
+      if(aDupLoser(T, { ...make(false), id: ref.id }) === T){
+        kind = "swap"; d = make(looks(T.id));
+        if(T.by) d.by = T.by;                                            // who it belongs to, when a person said so on the first copy
+        tx.update(twinRef, aDupHide1(ref.id, "auto"));
+        for(const [r, k] of kids) if(k.exists() && k.data().dupOf === T.id) tx.update(r, { dupOf: ref.id });
+      }else{
+        kind = "hidden"; d = { ...make(false), needsReview: false, ...aDupHide1(T.id, "auto") };
+        delete d.checkWhy;
+      }
+    }else d = make(looks(twin && !T ? twin.id : ""));                    // the other copy was deleted meanwhile: nothing left to compare with
+    tx.set(ref, d);
+    tx.delete(itemRef);
+    return { kind, d };
+  });
+}
+
+// Hides one saved purchase behind another, only when both are still counted and ok(a, b) still holds on the server. Resolves true when it did.
+function aDupHideTx(loseId, keepId, by, ok){
+  const lr = familyItem("purchases", loseId), kr = familyItem("purchases", keepId), kidRefs = aDupKids(loseId).map(k => familyItem("purchases", k.id));
+  return withTimeout(FSX.runTransaction(db, async tx => {
+    const l = await tx.get(lr), k = await tx.get(kr), kids = [];
+    for(const r of kidRefs) kids.push([r, await tx.get(r)]);
+    if(!l.exists() || !k.exists()) return false;
+    const L = { ...l.data(), id: loseId }, K = { ...k.data(), id: keepId };
+    if(!aDupFree(L) || !aDupFree(K) || !ok(L, K)) return false;
+    tx.update(lr, aDupHide1(keepId, by));
+    for(const [r, x] of kids) if(x.exists() && x.data().dupOf === loseId) tx.update(r, { dupOf: keepId });
+    return true;
+  }), A_TIMEOUT);
+}
+
+// Two phones can file the two copies at the same moment, so neither sees the other. This looks again whenever purchases change, and only at
+// payments captured since v14.25 (tapShop) that nobody has touched. Older doubles wait for the Remove doubles card.
+// It also puts right a hidden double whose counted copy was deleted elsewhere (it counts again), or put back (hidden again),
+// or that was edited on another phone just after it was hidden (it counts again, marked REPEAT?, so the change is not lost out of sight).
+// A hidden double that somebody edited after it was hidden (saved on a phone that had no signal or did not know yet), and that now says something else than the counted copy.
+function aDupLateEdit(p, q){
+  const t = k => { const d = toDateMaybe(p[k]); return d ? d.getTime() : 0; }, says = x => [bAmtC(x), x.bucket, x.category, x.merchant, localDateValue(new Date(dateOf(x)))].join("|");
+  return aDupHid(p) && p.dupBy === "auto" && t("dupAt") > 0 && t("updatedAt") > t("dupAt") && !(t("excludedAt") > t("dupAt")) && !q.excluded && says(p) !== says(q);
+}
+function aDupSoon(){ clearTimeout(aDupTimer); aDupTimer = setTimeout(() => { aDupSettle().catch(() => {}); }, 900); }
+async function aDupSettle(){
+  if(aDupBusy || !canDrain() || navigator.onLine === false) return;
+  aDupBusy = true;
+  try{
+    const all = data.purchases, ids = new Map(all.map(p => [p.id, p])), used = new Set(), cut = Date.now() - (A_BACK_DAYS + 5) * 86400000;
+    const fresh = p => aDupFree(p) && p.via === "inbox" && !!p.tapShop && !p.updatedBy && !p.by;
+    const list = all.filter(p => fresh(p) && dateOf(p) >= cut).sort((a, b) => (dateOf(a) - dateOf(b)) || (a.id < b.id ? -1 : 1));
+    for(let i = 0; i < list.length; i++) for(let j = i + 1; j < list.length && dateOf(list[j]) - dateOf(list[i]) <= A_DUP_MS; j++){
+      const a = list[i], b = list[j];
+      if(used.has(a.id) || used.has(b.id) || !aDupSure(a, b) || aDupTaken(a, b)) continue;
+      const lose = aDupLoser(a, b), keep = lose === a ? b : a;
+      used.add(a.id); used.add(b.id);
+      await aDupHideTx(lose.id, keep.id, "auto", (x, y) => fresh(x) && fresh(y) && aDupSure(x, y)).catch(() => {});
+    }
+    const heirs = new Map();
+    for(const p of all){
+      if(!p.dupOf || p.dupKeep) continue;
+      const par = ids.get(p.dupOf);
+      if(p.excluded ? par && !aDupLateEdit(p, par) : !(p.dupBack && par && !par.excluded)) continue;
+      const heir = p.excluded && !par ? heirs.get(p.dupOf) : "";
+      if(p.excluded && !par && !heir) heirs.set(p.dupOf, p.id);
+      await aDupMendTx(p.id, p.dupOf, heir).catch(() => {});
+    }
+  } finally { aDupBusy = false; }
+}
+function aDupMendTx(id, parentId, heir){
+  const ref = familyItem("purchases", id), pr = familyItem("purchases", parentId);
+  return withTimeout(FSX.runTransaction(db, async tx => {
+    const s = await tx.get(ref), q = await tx.get(pr);
+    if(!s.exists()) return;
+    const p = s.data(), up = toDateMaybe(p.updatedAt), hid = toDateMaybe(p.dupAt), out = toDateMaybe(p.excludedAt);
+    if(p.dupOf !== parentId || p.dupKeep || (out && hid && out > hid)) return;   // left out by a person since (from an older version of the app): theirs stays
+    const ask = { dupBack: false, needsReview: true, possibleRepeat: true, checkWhy: "It looks like the same payment came in twice." };   // edited meanwhile: both count and a person decides
+    if(p.excluded){
+      if(!q.exists()) tx.update(ref, heir ? { dupOf: heir } : { excluded: false, dupBack: true });
+      else if(aDupLateEdit(p, q.data())) tx.update(ref, { excluded: false, ...ask });
+      return;
+    }
+    if(!p.dupBack || !q.exists() || q.data().excluded) return;
+    if(up && hid && up > hid) tx.update(ref, ask);
+    else tx.update(ref, { excluded: true, dupBack: false });
+  }), A_TIMEOUT);
+}
+// The purchase `id` is about to be deleted. If it has a hidden double, that one takes its place (counted, or left out if this one was left out).
+// Returns { undo } when a double was brought back. Plain queued writes, so it works offline together with the delete.
+function aDupRelease(id){
+  const p = data.purchases.find(x => x.id === id), kids = aDupKids(id).filter(aDupHid), put = (k, d) => bWriteItem("purchases", k.id, d, { merge: true, quiet: true });
+  if(!p || !kids.length) return null;
+  if(aDupHid(p)){ kids.forEach(k => put(k, { dupOf: p.dupOf })); return null; }
+  const [first, ...rest] = kids.sort((a, b) => (aDupTagged(b) - aDupTagged(a)) || (dateOf(a) - dateOf(b)));
+  put(first, p.excluded ? { dupBack: true, dupKeep: true } : { excluded: false, dupBack: true });
+  rest.forEach(k => put(k, { dupOf: first.id }));
+  return { undo: () => { put(first, { excluded: true, dupBack: false, dupKeep: false }); rest.forEach(k => put(k, { dupOf: id })); } };
+}
+
+// ----- new card names seen in a run: only one that a counted purchase uses is added to the Cards list
+function aNewCards(list, filed){
+  for(const c of list){
+    if(filed.some(f => cardKey(f.saved.card) === cardKey(c.name))) write(setDoc(cardsDoc(), { list: arrayUnion(c) }, { merge: true }));   // adds one entry, never replaces the family's list
+    else cards = cards.filter(x => x !== c);
+  }
+}
+// A name that so far only ever came with hidden doubles (a second automation's label): it is not offered as a new card again.
+function aDupOnlyLabel(name){
+  const mine = data.purchases.filter(p => p.card && cardKey(p.card) === cardKey(name));
+  return mine.some(aDupHid) && mine.every(p => p.excluded);
+}
+
+// ----- Entries: the doubles already saved before v14.25 (offered, never changed without the tap)
+const aDupReal = () => { try{ const a = JSON.parse(aLs("aDupReal") || "[]"); return Array.isArray(a) ? a : []; }catch(e){ return []; } };   // pairs this phone was told are real purchases
+const aDupPairKey = (a, b) => [a.id, b.id].sort().join("|");
+// -> [{ keep, lose, sure }]: sure ones first. Each purchase is in one pair at most.
+function aDupFind(){
+  const m = aDupMemo;
+  if(m && m.list === data.purchases && m.cards === cards) return m.out;
+  const list = data.purchases.filter(p => aDupFree(p) && p.via === "inbox" && cleanPurchaseBucket(p) && bAmtC(p) > 0 && !String(p.merchant).startsWith("TEST - "))
+    .sort((a, b) => (dateOf(a) - dateOf(b)) || (a.id < b.id ? -1 : 1));
+  const real = new Set(aDupReal()), used = new Set(), out = [];
+  const settled = p => p.possibleRepeat !== undefined && !p.needsReview;   // somebody already looked at its REPEAT? mark
+  const near = (a, b) => { const x = aDupShop(a), y = aDupShop(b); return x === y || payShopKey(a.merchant) === payShopKey(b.merchant) || (!a.tapShop || !b.tapShop) && ((x + " ").startsWith(y + " ") || (y + " ").startsWith(x + " ")); };
+  for(const sure of [true, false]) for(let i = 0; i < list.length; i++) for(let j = i + 1; j < list.length && dateOf(list[j]) - dateOf(list[i]) <= A_LOOSE_MS; j++){
+    const a = list[i], b = list[j];
+    if(used.has(a.id) || used.has(b.id) || bAmtC(a) !== bAmtC(b) || a.createdBy !== b.createdBy || real.has(aDupPairKey(a, b))) continue;
+    if(sure ? !aDupSure(a, b) || aDupTaken(a, b) : settled(a) || settled(b) || !near(a, b)) continue;
+    const lose = aDupLoser(a, b);
+    used.add(a.id); used.add(b.id);
+    out.push({ lose, keep: lose === a ? b : a, sure });
+  }
+  aDupMemo = { list: data.purchases, cards, out };
+  return out;
+}
+const aDupWhere = p => (p.card ? "card \u201c" + shortCard(p.card) + "\u201d" : "no card name") + ", in " + (cleanPurchaseBucket(p) === "food" ? "Food" : "Spending");
+function aDupRender(){
+  const card = document.getElementById("dupTidy"), foot = document.getElementById("dupHid");
+  if(!card || !foot) return;
+  const pairs = aDupFind(), n = pairs.filter(x => x.sure).length, m = pairs.length - n;
+  card.classList.toggle("hidden", !pairs.length);
+  if(pairs.length){
+    dupTidyText.innerHTML = (n ? `<b>${n === 1 ? "1 payment was" : n + " payments were"} saved twice,</b> so ${n === 1 ? "it is" : "they are"} counted twice.` : `<b>${m === 1 ? "1 payment" : m + " payments"} may have been saved twice.</b>`) + " Have a look first. Nothing changes until you say so.";
+    dupTidyBtn.textContent = n ? "Remove doubles" : "Have a look";
+  }
+  // the small line under the list: this pay cycle's hidden doubles, else the older ones
+  const mine = data.purchases.filter(p => aDupHid(p) && cleanPurchaseBucket(p) === (entriesBucket === "spending" ? "spending" : "food") && (!entriesCategory || p.category === entriesCategory)).sort(newestFirst);
+  const now = inCycle(mine), old = mine.filter(p => !now.includes(p)), count = now.length || old.length, word = (k, o) => k + (o ? " older" : "") + (k === 1 ? " double" : " doubles") + " hidden.";
+  foot.classList.toggle("hidden", !count);
+  if(!count) aDupShow = false;
+  const row = p => { const c = data.purchases.find(x => x.id === p.dupOf); return `<div class="aDupRow"><div><b>${esc(p.merchant || "Unknown shop")} ${money(p.amount)}</b>${c
+    ? `Double of ${esc(c.merchant || "Unknown shop")} ${money(c.amount)}, ${esc(aTapText(dateOf(c)))} (${esc(aDupWhere(c))}). This copy: ${esc(aDupWhere(p))}.` : "The payment it was a double of is not here any more."}</div>
+    <button type="button" class="tiny ghost" data-id="${esc(p.id)}" onclick="aDupUndo(this.dataset.id)" aria-label="Undo: count ${esc(p.merchant || "this")} again">Undo</button></div>`; };
+  const html = !count ? "" : `<button type="button" class="aLinkBtn" aria-expanded="${aDupShow}" onclick="aDupToggle()">${word(count, !now.length)} ${aDupShow ? "Close" : "See"}</button>`
+    + (aDupShow ? `<div>The same tap came in twice, so only one is counted. If one was a real second payment, tap Undo.</div>` + (now.length ? now : old).slice(0, 100).map(row).join("")
+      + (now.length && old.length ? `<div>${word(old.length, true)}</div>` + old.slice(0, 100).map(row).join("") : "") : "");
+  if(foot._h !== html){ foot._h = html; foot.innerHTML = html; }
+}
+window.aDupToggle = function(){ aDupShow = !aDupShow; aDupRender(); }
+function aDupCount(id){
+  const p = data.purchases.find(x => x.id === id);
+  if(!p || !aDupHid(p)) return false;
+  bWriteItem("purchases", id, { excluded: false, dupKeep: true }, { merge: true, quiet: true });
+  whLogExclude("purchases", p, false);
+  return true;
+}
+window.aDupUndo = function(id){ notify(aDupCount(id) ? "Counted again. It stays that way." : "That one was already changed."); }
+window.aDupPreview = function(){
+  const pairs = aDupFind();
+  if(!pairs.length) return;
+  const row = (x, i) => { const s = Math.round(Math.abs(dateOf(x.keep) - dateOf(x.lose)) / 1000);
+    return `<label class="aDupPick"><input type="checkbox" data-i="${i}"${x.sure ? " checked" : ""}><span><b>${esc(x.keep.merchant || "Unknown shop")} ${money(x.keep.amount)}</b>
+      <small>${esc(aTapText(dateOf(x.keep)))}, ${esc(captureName(insPurchaseWho(x.keep)))}, ${s < 120 ? s + (s === 1 ? " second" : " seconds") : Math.round(s / 60) + " minutes"} apart</small>
+      <small>Keep: ${esc(aDupWhere(x.keep))}</small><small>Hide: ${esc(aDupWhere(x.lose))}</small></span></label>`; };
+  const all = pairs.map((x, i) => [x, i]), sure = all.filter(([x]) => x.sure), loose = all.filter(([x]) => !x.sure);
+  aSheetOpen({
+    title: "Hide these doubles?",
+    html: `<div>The ticked ones stop counting. Nothing is deleted, and you can undo it.</div><div class="aDupList">${sure.map(x => row(...x)).join("")}${loose.length ? `<div class="aDupLoose">Not sure about ${loose.length === 1 ? "this one" : "these"}. Tick only if you paid once.</div>` + loose.map(x => row(...x)).join("") : ""}</div>
+      <button type="button" class="aLinkBtn" onclick="aDupAllReal()">These are all real payments</button>`,
+    yes: "Hide ticked", no: "Not now", busyText: "Hiding...", pairs,
+    onYes: async () => {
+      const picks = [...document.querySelectorAll("#aSheetSub input[data-i]")].filter(b => b.checked).map(b => pairs[Number(b.dataset.i)]), done = [];
+      if(!picks.length) throw new Error("Tick at least one first, or tap Not now.");
+      let failed = 0;
+      for(const x of picks){
+        try{
+          if(await aDupHideTx(x.lose.id, x.keep.id, auth.currentUser?.email || "", (a, b) => bAmtC(a) === bAmtC(b))){ done.push(x.lose.id); whLogExclude("purchases", x.lose, true); }
+        }catch(e){ failed++; }
+      }
+      if(!done.length) throw new Error(failed ? "Couldn't reach the cloud. Check your signal and try again." : "Those were already changed on another phone.");
+      scheduleRender();
+      setTimeout(() => showUndo((done.length === 1 ? "1 double" : done.length + " doubles") + " hidden, not counted any more." + (failed ? " " + failed + " couldn't be done yet, try again later." : ""), () => { done.forEach(aDupCount); }, 12000), 60);
+    }
+  });
+}
+window.aDupAllReal = function(){
+  const o = aAsk;
+  if(!o || o.busy || !o.pairs) return;
+  aLsSet("aDupReal", JSON.stringify(aDupReal().concat(o.pairs.map(x => aDupPairKey(x.keep, x.lose))).slice(-400)));
+  aDupMemo = null;
+  window.aSheetNo();
+  render();
+  notify("OK, they all stay counted.");
 }
 
 // ===== Loading and listeners: capture says so when it is paused =====
@@ -13657,7 +14103,7 @@ function aRunBits(run, opts){
   const bits = [];
   if(run.burst) bits.push(run.filed.length + " payments arrived at once, please check them.");
   if(run.newHeld) bits.push(run.newHeld + (run.newHeld === 1 ? " payment needs" : " payments need") + " a look on Home, nothing was added for " + (run.newHeld === 1 ? "it." : "them."));
-  if(run.repeats) bits.push("Skipped " + run.repeats + (run.repeats === 1 ? " repeat" : " repeats") + " (the old link had added " + (run.repeats === 1 ? "it" : "them") + ").");
+  if(run.hid) bits.push(run.hid === 1 ? "One tap came in twice. It is counted once." : run.hid + " doubles were hidden. Each tap is counted once.");
   if(run.rejected) bits.push(run.rejected + (run.rejected === 1 ? " payment had" : " payments had") + " an impossible amount, so " + (run.rejected === 1 ? "it was" : "they were") + " not added (see the Apple Pay log).");
   if(run.failed) bits.push("Couldn't finish " + run.failed + (run.failed === 1 ? " payment" : " payments") + " yet, it will be tried again.");
   if(run.ignored && opts.manual) bits.push("Ignored " + run.ignored + " (card set to Ignore, see the Apple Pay log).");
@@ -13666,22 +14112,23 @@ function aRunBits(run, opts){
 // A busy run keeps the toast short: the lead payment, then one summary line (the detail is on the Apple Pay card and in its log).
 function aShortBits(run, bits){
   if(bits.length <= 1 && bits.join(" ").length <= 110) return bits;
-  const out = [], look = (run.newHeld || 0) + (run.rejected || 0) + (run.repeats || 0), f = run.filed.length;
+  const out = [], look = (run.newHeld || 0) + (run.rejected || 0), f = run.filed.length;
   if(run.burst) out.push(f + " payments arrived at once, please check them.");
   if(look) out.push(look + (f ? " more " : " ") + (look === 1 ? "needs" : "need") + " a look. See Apple Pay on Home.");
+  if(run.hid) out.push(run.hid === 1 ? "1 double hidden." : run.hid + " doubles hidden.");
   if(run.failed) out.push("Couldn't finish " + run.failed + " yet, will try again.");
   if(run.ignored && !look && !run.failed && !run.burst) out.push("Ignored " + run.ignored + ".");
   return out;
 }
 function aMergeRuns(a, b){
   if(!a) return b;
-  return { ...b, filed: a.filed.concat(b.filed), newHeld: a.newHeld + b.newHeld, repeats: a.repeats + b.repeats, rejected: a.rejected + b.rejected,
+  return { ...b, filed: a.filed.concat(b.filed), newHeld: a.newHeld + b.newHeld, hid: a.hid + b.hid, rejected: a.rejected + b.rejected,
     failed: a.failed + b.failed, ignored: a.ignored + b.ignored, burst: a.burst || b.burst };
 }
 function aRunToast(run, opts){
   opts = opts || {};
   if(!opts.manual && !toast.classList.contains("hidden")){        // a timer run never replaces a message (or an Undo) the person is looking at: it waits
-    const quiet = !run.filed.length && !run.newHeld && !run.repeats && !run.rejected && !run.failed;
+    const quiet = !run.filed.length && !run.newHeld && !run.hid && !run.rejected && !run.failed;
     if(quiet) return;
     aToastWait = aMergeRuns(aToastWait, run);
     if(!aToastTimer) aToastTimer = setInterval(() => {
@@ -13708,6 +14155,7 @@ function aShowRun(run, opts){
     const names = run.filed.slice(0, 3).map(f => brief(f.merchant) + " " + money(f.amount));
     const lead = n > 1 && !run.burst ? n + " Apple Pay payments added: " + names.join(", ") + (n > 3 ? " and " + (n - 3) + " more." : ".") : "";
     notifyLong([lead, bits.join(" ")].filter(Boolean).join("\n"));
+    clearTimeout(toastTimer);                                            // notifyLong just set its own: left running it would hide the next message too early
     toastTimer = setTimeout(() => toast.classList.add("hidden"), 10000);
   }else if(opts.manual) notify("Inbox checked: nothing new.");
 }
@@ -13841,6 +14289,11 @@ function reviewBadge(x, older){
   const badge = x.possibleRepeat ? `<span class="reviewBadge" title="${esc(why)}">REPEAT?</span>` : `<span class="reviewBadge" title="${esc(why || "Tap Edit to choose the right category")}">CHECK</span>`;
   return badge + (why ? `<span class="aWhy">${esc(why)}</span>` : "");
 }
+// Entries: a CHECK or REPEAT? mark and its reason sit in one strip under the row, badge first, so the row itself looks like every other row.
+function reviewNote(x){
+  const h = reviewBadge(x), card = x.possibleRepeat && x.card ? " Card: " + esc(shortCard(x.card)) + "." : "";   // the two copies often differ only in their card
+  return h ? `<div class="aNote">${h.includes('class="aWhy"') ? h.replace('<span class="aWhy">', " $&") + card : h + ' <span class="aWhy">Tap the pencil to pick a category.</span>'}</div>` : "";
+}
 
 // ===== Setting a card to Ignore asks first when it has recent Apple Pay purchases =====
 function aRecentCardPurchases(c){
@@ -13923,7 +14376,14 @@ function bSumC(arr){ let c = 0; for(const x of arr || []){ const v = bAmtC(x); i
 // THE one definition of what counts as spending: in the pay cycle (or the dates given), not excluded, a real Food / Spending entry.
 // Home, the Report, Entries, the payday recap and Where it went all read it. An entry whose amount can't be read is skipped and listed in .bad.
 function bSpend(from, to){
-  const rows = (from ? inRange(data.purchases, from, to) : inCycle(data.purchases)).filter(p => !p.excluded && cleanPurchaseBucket(p));
+  // Added up once per list and pair of dates (see inRange): the callers get their own copy of the rows.
+  const s = from || currentCycleStart(), e = from ? to : currentCycleEnd(), all = inRange(data.purchases, s, e), key = "spend " + s.getTime() + "/" + e.getTime();
+  let r = rangeMemo.out.get(key);
+  if(!r) rangeMemo.out.set(key, r = bSpendSum(all));
+  return { ...r, list: r.list.slice(), bad: r.bad.slice() };
+}
+function bSpendSum(all){
+  const rows = all.filter(p => !p.excluded && cleanPurchaseBucket(p));
   const r = { list: [], bad: [], food: 0, spending: 0, fuel: 0, cents: 0 };
   for(const p of rows){
     const c = bAmtC(p);
@@ -14033,14 +14493,27 @@ function bWriteItem(col, id, doc, o){
     if(!o.quiet && o.readd) bGoneAsk(col, id, o.readd, o.then);
     return "gone";
   }
-  let plan = null; try{ plan = whEditPlan(ref, doc, o.merge ? { merge:true } : undefined); }catch(e){ plan = null; }
+  const cut = {}; if(o.merge) for(const k of o.drop || []) if(!(k in doc)) cut[k] = undefined;   // so the change history sees a cleared value
+  let plan = null; try{ plan = whEditPlan(ref, { ...doc, ...cut }, o.merge ? { merge:true } : undefined); }catch(e){ plan = null; }
   const out = Object.assign({}, plan ? plan.doc : doc);
-  for(const k of o.drop || []) if(!(k in out) && typeof FSX.deleteField === "function") out[k] = FSX.deleteField();
+  for(const k of o.drop || []) if(out[k] === undefined){ if(typeof FSX.deleteField === "function") out[k] = FSX.deleteField(); else delete out[k]; }
   const w = typeof FSX.updateDoc === "function" ? FSX.updateDoc(ref, out) : fsSetDoc(ref, out, { merge:true });
   const p = Promise.resolve(w).then(() => true, e => { if(bNotFound(e)){ if(!o.quiet && o.readd){ const ask = () => bGoneAsk(col, id, o.readd, o.then); if(o.late) setTimeout(ask, o.late); else ask(); } return false; } throw e; });   // late: a screen change in the same tap is finished first
   write(p);
   if(plan){ try{ whLogEdit(plan); }catch(e){} }
   return p;
+}
+// What an edit form showed when it opened, per kind of item (a blank box is undefined).
+const bOpened = {};
+function bFormOpened(col, id, v){ bOpened[col] = { id, v }; }
+// Update of an item opened with Edit: only what was changed in the form is sent, so a box nobody touched keeps what another phone saved meanwhile.
+// A value is removed only when the form showed one and the person cleared it. If the item turns out to be deleted, `readd` is always the full item.
+function bUpdateChanged(col, existing, item, was){
+  const pay = {}, drop = Object.keys(was).filter(k => was[k] !== undefined && item[k] === undefined);
+  for(const k of Object.keys(item)) if(!(k in was) || item[k] !== was[k]) pay[k] = item[k];
+  const { id, ...rest } = existing, readd = { ...rest, ...pay };
+  for(const k of drop) delete readd[k];
+  bWriteItem(col, id, pay, { merge: true, drop, readd });
 }
 // Save of a bill / debit / income / South Africa item. Editing by id updates that one; a new item whose name is already used asks first.
 function bSaveItem(o){
@@ -14056,7 +14529,9 @@ function bSaveItem(o){
     return bAsk({ title: "Already saved", what: "You already have " + existing.name + " (" + o.oldText(existing) + ").", sub: "Replace it, or save as a new one?",
       buttons: [{ t: "Replace with " + o.newText, fn: () => replace(true) }, { t: "Add as new", cls: "ghost", fn: add }, { t: "Cancel", cls: "ghost", cancel: true }], focus: 2 });
   }
-  if(existing) replace(); else add();
+  const was = existing && bOpened[col] && bOpened[col].id === existing.id ? bOpened[col].v : null;
+  if(was){ bUpdateChanged(col, existing, item, was); finish(o.noun + " updated."); }
+  else if(existing) replace(); else add();
 }
 // A purchase edit that finds the entry gone (here or on the server). The form stays until the person chooses.
 function bGonePurchase(id, payload, original, done){
@@ -14075,15 +14550,15 @@ let bDraft = null;
 function bDraftSave(ws){
   try{
     if(editingPurchaseId || !document.getElementById("add") || add.classList.contains("hidden")) return;
-    if(!purchaseAmount.value.trim() && !purchaseMerchant.value.trim()) return;
-    bDraft = { amount: purchaseAmount.value, merchant: purchaseMerchant.value, bucket: addBucket, category: purchaseCategory.value, date: purchaseDate.value, ws: ws || workspace, at: Date.now() };
+    if(!purchaseAmount.value.trim() && (!purchaseMerchant.value.trim() || handInboxId)) return;   // for a held tap the shop is filled in already: without an amount nothing was typed worth keeping
+    bDraft = { amount: purchaseAmount.value, merchant: purchaseMerchant.value, bucket: addBucket, category: purchaseCategory.value, date: purchaseDate.value, ws: ws || workspace, at: Date.now(), held: handInboxId || "" };   // held: the Apple Pay tap this was typed for
   }catch(e){}
 }
-function bDraftRestore(bucket){
+function bDraftRestore(bucket, heldId){
   const d = bDraft;
   if(!d) return;
   if(Date.now() - d.at > B_DRAFT_MS){ bDraft = null; return; }
-  if(d.bucket !== bucket || d.ws !== workspace) return;   // a draft belongs to the budget it was typed in
+  if(d.bucket !== bucket || d.ws !== workspace || (d.held || "") !== (heldId || "")) return;   // a draft belongs to the budget, and to the Apple Pay tap, it was typed in
   bDraft = null;
   purchaseAmount.value = d.amount; purchaseMerchant.value = d.merchant;
   if([...purchaseCategory.options].some(o => o.value === d.category)) pickCategory(d.category);
@@ -14098,6 +14573,14 @@ function bCardsEdit(fn){
   if(!mine) return;
   cards = mine; render();
   const ref = cardsDoc();
+  // While the server is tried the change is only in memory, so nothing may say "saved on this phone" yet.
+  let trying = navigator.onLine, slow = 0, told = false;
+  const tried = msg => {
+    if(!trying) return;
+    trying = false; cardTries--; clearTimeout(slow); syncRefresh();
+    if(told && msg) notify(msg);
+  };
+  if(trying){ cardTries++; slow = setTimeout(() => { if(currentScreen === "cards"){ told = true; notifyLong(SYNC_CARD + "."); } }, 1500); }
   write((async () => {
     if(navigator.onLine && typeof FSX.runTransaction === "function"){
       try{
@@ -14107,6 +14590,7 @@ function bCardsEdit(fn){
           const out = fn(list);
           if(out) tx.set(ref, { list: out }, { merge: true });
         }), 9000);
+        tried("Card change saved.");
         return;
       }catch(e){ /* no signal, or it took too long: fall back to the freshest copy this phone can read */ }
     }
@@ -14115,8 +14599,10 @@ function bCardsEdit(fn){
     if(!snap) snap = await getDoc(ref);
     const list = snap.exists() && Array.isArray(snap.data().list) ? snap.data().list.map(c => ({ ...c })) : [];
     const out = fn(list);
-    if(out) await fsSetDoc(ref, { list: out }, { merge: true });
-  })());
+    const saved = out ? fsSetDoc(ref, { list: out }, { merge: true }) : null;   // on this phone from here on; the promise waits for the server
+    tried(out ? "Card change saved on this phone." : "");
+    await saved;
+  })().finally(() => tried("")));
 }
 // a card is found by its name, never by its place in a list that may be older or newer than the other phone's
 function bCardMap(list, key, change){
@@ -14174,7 +14660,7 @@ function capStepList(os){
     "Open it and tap <b>▶ Play</b> once. The first time the iPhone asks <b>Allow \"Text\" to connect to firestore.googleapis.com</b>: tap <b>Allow</b>. A Play run has no shop or amount, so one blank item may land under <b>Needs a look</b> on Home: tap <b>Dismiss</b>.",
     "<b>Test, phone unlocked:</b> pay a small amount by tapping your <b>phone</b> (not a watch). Nothing should open. Open this app: within a minute the payment is in your list under this person's name.",
     "<b>Test, phone locked:</b> lock the phone, pay another small amount and do not unlock it. Do this twice. If both show up, it works. If one is missing, note what banner you saw.",
-    "<em>Delete the old automation</em> on this phone (the one with <b>Open URLs</b> or <b>Show Notification</b>), only after the tests worked. Left on, it still tries to open Safari on every tap. If both copies of a tap arrive within 3 minutes the app drops the second one.",
+    "<em>Delete the old automation</em> on this phone (the one with <b>Open URLs</b> or <b>Show Notification</b>), only after the tests worked. Left on, it still tries to open Safari on every tap. If both copies of a tap arrive, both are added and the second is marked <b>REPEAT?</b>, so delete one.",
     "After three good payments turn <b>Notify</b> off. <em>Never</em> share a screenshot that shows the Text box or the code. Apple's Wallet sometimes skips a payment or delivers it hours late: the app shows each phone's last capture on Home, and you can always add one by hand."
   ];
 }
@@ -14917,7 +15403,7 @@ function exDaySync(){
   t.setAttribute("aria-pressed", String(el.value === localDateValue(a)));
   y.setAttribute("aria-pressed", String(el.value === localDateValue(b)));
 }
-setInterval(() => { const s = document.getElementById("add"); if(s && !s.classList.contains("hidden")) exDaySync(); }, 400);
+setInterval(() => { const s = document.getElementById("add"); if(!document.hidden && s && !s.classList.contains("hidden")) exDaySync(); }, 400);
 
 /* CX: set-up wizard rail, password eye, checklist progress */
 (function(){
@@ -15018,7 +15504,7 @@ setInterval(() => { const s = document.getElementById("add"); if(s && !s.classLi
       w.classList.toggle("is-off", off);
     });
   }
-  function init(){ build(); sync(); addEventListener("scroll", sync, { passive:true }); addEventListener("resize", sync); setInterval(sync, 600); }
+  function init(){ build(); sync(); addEventListener("scroll", sync, { passive:true }); addEventListener("resize", sync); setInterval(function(){ if(!document.hidden) sync(); }, 600); }
   if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
 /* ---------- v14.15 ma: Ask Hugo - ask a question, say it to add, can we afford it (names start with ma) ---------- */
@@ -15300,7 +15786,7 @@ function maHistShops(){
   const m = new Map();
   for(const p of data.purchases || []){
     const name = String(p.merchant ?? "").trim();
-    if(!name || name === "Unknown" || name.startsWith("TEST - ") || !cleanPurchaseBucket(p)) continue;
+    if(!name || name === "Unknown" || name.startsWith("TEST - ") || !cleanPurchaseBucket(p) || aDupHid(p)) continue;
     const k = qaKey(name);
     let e = m.get(k);
     if(!e){ e = { name, key: k, words: merchantWords(name), n: 0, last: p }; m.set(k, e); }
@@ -15581,7 +16067,7 @@ function maRunSpent(ex, over){
   const sp = bSpend(rg.s, rg.e);
   const rows = maFilterSpend(sp.list, f);
   const totalC = maSum(rows);
-  const excludedN = inRange(data.purchases, rg.s, rg.e).filter(p => p.excluded && cleanPurchaseBucket(p) && maFilterSpend([p], f).length).length;
+  const excludedN = inRange(data.purchases, rg.s, rg.e).filter(p => p.excluded && !aDupHid(p) && cleanPurchaseBucket(p) && maFilterSpend([p], f).length).length;
   const foot = [];
   if(excludedN) foot.push(excludedN + " excluded purchase" + (excludedN === 1 ? "" : "s") + " not counted");
   const labParts = [f.person ? maName(f.person) : (ex.family ? "Whole family" : ""), shopName || (f.category ? f.category : f.fuel ? "Fuel" : f.bucket ? maBname(f.bucket) : ""), rg.label];
@@ -16581,7 +17067,7 @@ function mbSigBill(){
 function mbQuietList(){
   const now = Date.now(), cut = now - 60 * MB_DAY, by = {};
   for(const p of data.purchases || []){
-    const w = acCapturedBy(p); if(!w || !CAPTURE_WHO.includes(w)) continue;
+    const w = acCapturedBy(p); if(!w || !CAPTURE_WHO.includes(w) || aDupHid(p)) continue;
     if(String(p.merchant ?? "").startsWith("TEST - ")) continue;
     const t = dateOf(p); if(!Number.isFinite(t) || t < cut || t > now + MB_DAY) continue;
     (by[w] || (by[w] = [])).push(t);
@@ -17133,7 +17619,7 @@ function mcSortModel(){
     (p.possibleRepeat ? need : items).push(p);   // a possible repeat needs a person: never filed in bulk
   }
   const ids = new Set(items.map(p => p.id)), hist = [], by = new Map();
-  for(const p of data.purchases){
+  for(const p of items.length ? data.purchases : []){   // the history is only needed when there is something to sort
     if(ids.has(p.id) || p.needsReview || p.excluded || !cleanPurchaseBucket(p)) continue;
     const s = String(p.merchant ?? "").trim();
     if(!s || s === "Unknown" || s.startsWith("TEST - ")) continue;
@@ -17485,7 +17971,7 @@ window.mcWarnPick = function(what){
     if(!("IntersectionObserver" in window)){ el.classList.add(cls); return; }
     var io = new IntersectionObserver(function(es){ if(es[0].isIntersecting){ el.classList.add(cls); io.disconnect(); } }, { threshold: th || 0.3 }); io.observe(el);
   };
-  DS.pulse = function(el){ if(!el) return; el.classList.remove("ds-pulse"); void el.offsetWidth; el.classList.add("ds-pulse"); setTimeout(function(){ el.classList.remove("ds-pulse"); }, 700); };
+  DS.pulse = function(el){ if(!el) return; if(el.classList.contains("ds-pulse")){ el.classList.remove("ds-pulse"); void el.offsetWidth; } el.classList.add("ds-pulse"); setTimeout(function(){ el.classList.remove("ds-pulse"); }, 700); };
   DS.success = function(){ var p = document.getElementById("dsPop"); if(!p) return; p.classList.remove("on"); void p.offsetWidth; p.classList.add("on"); setTimeout(function(){ p.classList.remove("on"); }, 1200); };
   DS.state = function(budget, spent, prog){ return budget <= 0 ? "none" : spent > budget ? "over" : (spent - budget * prog) > budget * 0.02 ? "warn" : "ok"; };
 
@@ -17778,8 +18264,9 @@ window.mcWarnPick = function(what){
       const total = fixedTotal(), come = fixedStillToComeTotal(), has = data.fixedItems.some(x => x.dueDay);
       let host = $("hx-fixed-bar");
       if(!host){ body.insertAdjacentHTML("beforeend", '<div class="hx-tilebar" id="hx-fixed-bar"></div>'); host = $("hx-fixed-bar"); }
-      const paid = Math.max(0, total - come);
-      D.mount(host, has && total > 0 ? D.bar({ value: paid / total, tone: "255,111,145", state: "ok", label: money(paid) + " of " + money(total) + " has already gone out" }) : "", [has, total, come].join("|"));
+      const notYet = counted(data.fixedItems).filter(x => !x.dueDay || debitAfterPayday(x)).reduce((s, x) => s + Number(x.amount || 0), 0);   // no day set, or after payday: not gone out (same as the debit screen)
+      const paid = Math.max(0, total - come - notYet);
+      D.mount(host, has && total > 0 ? D.bar({ value: paid / total, tone: "255,111,145", state: "ok", label: money(paid) + " of " + money(total) + " has already gone out" }) : "", [has, total, come, paid].join("|"));
     }catch(e){}
   }
 
@@ -17908,7 +18395,7 @@ function exToastRun(msg, ms, undo){
 let exQ = "", exCat = "", exKey = "";
 function exEntryList(){
   const bucket = entriesBucket === "spending" ? "spending" : "food";
-  return inCycle(data.purchases).filter(x => cleanPurchaseBucket(x) === bucket && (!entriesCategory || x.category === entriesCategory)).sort(newestFirst);
+  return inCycle(data.purchases).filter(x => !aDupHid(x) && cleanPurchaseBucket(x) === bucket && (!entriesCategory || x.category === entriesCategory)).sort(newestFirst);
 }
 function exCycle(){
   const s = currentCycleStart(), e = currentCycleEnd(), day = 86400000;
@@ -17938,15 +18425,15 @@ function exEntEnsure(){
     '<div class="ex-chips" id="exChips" role="group" aria-label="Filter by category"></div></div>');
   const inp = document.getElementById("exSearch");
   if(inp){
-    inp.addEventListener("input", () => { exQ = inp.value.trim().toLowerCase(); document.getElementById("exClear").hidden = !inp.value; exApplyFilter(); });
+    inp.addEventListener("input", () => { exQ = inp.value.trim().toLowerCase(); document.getElementById("exClear").hidden = !inp.value; exApplyFilter(); exToFirst(); });
     inp.addEventListener("keydown", e => { if(e.key === "Enter"){ e.preventDefault(); inp.blur(); } });
   }
   const clr = document.getElementById("exClear");
-  if(clr) clr.addEventListener("click", () => { inp.value = ""; exQ = ""; clr.hidden = true; exApplyFilter(); inp.focus({ preventScroll: true }); });
+  if(clr) clr.addEventListener("click", () => { inp.value = ""; exQ = ""; clr.hidden = true; exApplyFilter(); exToFirst(); inp.focus({ preventScroll: true }); });
   const chips = document.getElementById("exChips");
   if(chips) chips.addEventListener("click", e => {
     const b = e.target.closest("button[data-cat]"); if(!b) return;
-    exCat = b.dataset.cat === exCat ? "" : b.dataset.cat; exDrawChips(); exApplyFilter();
+    exCat = b.dataset.cat === exCat ? "" : b.dataset.cat; exDrawChips(); exApplyFilter(); exToFirst();
   });
   const list = document.getElementById("entriesList");
   if(list && window.DS) DS.bindSwipe(list, {
@@ -17964,6 +18451,14 @@ function exDrawChips(){
   host.hidden = !show;
   host.innerHTML = show ? [...cats.entries()].sort((a, b) => b[1] - a[1]).map(([c, n]) =>
     `<button type="button" class="ds-chip ds-chip--filter ex-chip tone-${categoryTone(c, entriesBucket === "spending" ? "spending" : "food")}" data-cat="${esc(c)}" aria-pressed="${exCat === c}">${categoryIcon(c, entriesBucket === "spending" ? "spending" : "food")}<span>${esc(c)}</span><em>${n}</em></button>`).join("") : "";
+}
+// After a person picks a filter while scrolled down: bring the first match (with its day heading) back under the search bar.
+// Only the tap and typing handlers call this, never a redraw, so a live update does not move the page.
+function exToFirst(){
+  const bar = document.getElementById("exFind"), g = [...document.querySelectorAll("#entriesList .dayGroup")].find(x => x.getClientRects().length);
+  if(!bar || !g) return;
+  const d = g.getBoundingClientRect().top - bar.getBoundingClientRect().bottom;
+  if(d < 0) window.scrollBy({ top: d, behavior: "instant" });
 }
 function exApplyFilter(){
   const list = document.getElementById("entriesList"); if(!list) return;
@@ -18014,7 +18509,7 @@ function exEntries(){
     const lst = document.getElementById("entriesList");
     if(lst){
       const rows = [...lst.querySelectorAll(".dayRows > .itemRow")];
-      if(rows.length === list.length){
+      if(rows.length === list.length || (lst._n === list.length && rows.length < list.length)){   // all of them, or the first part of a long list
         rows.forEach((row, i) => {
           const e = list[i];
           const w = document.createElement("div"); w.innerHTML = DS.swipeRow("", { del: "Delete", alt: e.excluded ? "Count it" : "Leave out" });
@@ -18455,9 +18950,9 @@ function exEmptyFix(root, art, tone){
     var vals = items.map(function(x){ return { n: x.name, v: dynamicMonthlyAudValue(x) }; }).filter(function(o){ return o.v > 0; }).sort(function(a, b){ return b.v - a.v; });
     var segs = vals.map(function(o, i){ return { v: o.v, color: "rgba(var(--sa-rgb)," + f1(Math.max(0.32, 1 - i * 0.17) * 100) / 100 + ")", label: o.n }; });
     var h = '<div class="pxFx" role="img" aria-label="' + E("Exchange rate: R" + rate.toFixed(2) + " buys one Australian dollar. R1,000 is " + money(one) + ".") + '">'
-      + '<div class="pxFx__side"><small>You send</small><b>R1,000</b></div>'
+      + '<div class="pxFx__side"><small>They get</small><b>R1,000</b></div>'
       + '<svg class="pxFx__arrow" viewBox="0 0 120 36" aria-hidden="true"><path class="pxFx__line" d="M4 18h104"/><path class="pxFx__tip" d="M98 8l12 10-12 10"/><circle class="pxFx__pulse" cx="4" cy="18" r="3.2"/></svg>'
-      + '<div class="pxFx__side is-aud"><small>They get</small><b>' + E(money(one)) + "</b></div></div>"
+      + '<div class="pxFx__side is-aud"><small>It costs you</small><b>' + E(money(one)) + "</b></div></div>"
       + '<div class="pxKey"><span>Rate <b>' + E(rate.toFixed(4)) + "</b> rand to $1</span></div>";
     if(segs.length > 1) h += '<div class="pxSaRib">' + DS.ribbon(segs, { label: "Where the South Africa money goes" }) + "</div>";
     DS.mount(host, h, sig + "|" + vals.map(function(o){ return o.n + o.v; }).join(","));
@@ -18589,7 +19084,7 @@ function exEmptyFix(root, art, tone){
 
   /* a gentle pop on the figure when a screen opens */
   var _ds = window.showScreen;
-  window.showScreen = function(id){ var r = _ds.apply(this, arguments); try{ var h = $(id); if(h && /^(debit|future|south|savings|budget|acct|who)$/.test(id)){ h.classList.remove("pxIn"); void h.offsetWidth; h.classList.add("pxIn"); } }catch(e){} return r; };
+  window.showScreen = function(id){ var h = $(id), open = h && !h.classList.contains("hidden"), r = _ds.apply(this, arguments); try{ if(h && /^(debit|future|south|savings|budget|acct|who)$/.test(id)){ if(open){ h.classList.remove("pxIn"); void h.offsetWidth; } h.classList.add("pxIn"); } }catch(e){} return r; };   /* a screen that was hidden plays it by itself when it is shown */
 })();
 
 /* ---- FX: review fixes ---- */
@@ -18664,7 +19159,7 @@ function axStart(){
       const j = snap.exists() ? snap.data().jointAccount : null, on = !!(j && typeof j === "object" && j.on === true);
       ax.known = true;
       if(on !== ax.on){ ax.on = on; axLsSet(AX_LS_JOINT, on ? "1" : "0"); axApply(); }
-      scheduleRender();
+      cloudRender(snap);
     }, () => { /* no access right now: keep the last answer */ });
   }catch(e){}
 }
@@ -18931,9 +19426,10 @@ function axFilterRows(info){
   if(!host || !card) return;
   let bar = document.getElementById("axEntFilter");
   if(!bar){ bar = document.createElement("div"); bar.id = "axEntFilter"; bar.className = "hidden"; (document.getElementById("exFind") || card).insertAdjacentElement("beforebegin", bar); }
-  const counts = { all: info.length, none: 0 };
+  const every = info.length && host._n > info.length ? exEntryList().map(p => ({ who: insPurchaseWho(p) })) : info;   // a long list shows its first rows only: the counts are of all of them
+  const counts = { all: every.length, none: 0 };
   for(const k of CAPTURE_WHO) counts[k] = 0;
-  for(const x of info){ if(x.who) counts[x.who]++; else counts.none++; }
+  for(const x of every){ if(x.who) counts[x.who]++; else counts.none++; }
   if(ax.f !== "all" && !(counts[ax.f] > 0) ) ax.f = "all";
   const keep = x => ax.f === "all" || (ax.f === INS_NONE ? !x.who : x.who === ax.f);
   info.forEach(x => (x.r.closest(".ds-swipe") || x.r).classList.toggle("axHide", !keep(x)));   // the swipe wrapper (stream "ex") goes with its row
@@ -19011,24 +19507,34 @@ function bcDays(at, now){ return Math.max(0, Math.floor(((now === undefined ? Da
 function bcAgo(at, now){ const d = bcDays(at, now); return d === 0 ? "today" : d === 1 ? "1 day ago" : d + " days ago"; }
 
 // What the app already knows went out of this account since `since` (whole cents): spending counted here, newest rules the same as Home.
-function bcSumSince(acct, since){
+// left (optional) collects the entries somebody chose to leave out: never part of the sum, only mentioned when money is missing.
+function bcSumSince(acct, since, left){
   const memo = new Map(); let c = 0;
   for(const p of data.purchases || []){
-    if(p.excluded || cleanPurchaseBucket(p) !== acct.bucket) continue;
+    if(aDupHid(p) || (p.excluded && !left) || cleanPurchaseBucket(p) !== acct.bucket) continue;
     if(String(p.merchant ?? "").startsWith("TEST - ")) continue;
     if(String(p.id || "").startsWith("bc_") || String(p.createdBy || "").startsWith("balance:")) continue;   // what an earlier check filed was already taken off its own gap
-    if(!(dateOf(p) > since)) continue;
+    if(!(dateOf(p) > since) && !bcLateDay(p, since)) continue;
     try{ const card = wCardOf(p, memo); if(card && card.tag === "ignore") continue; }catch(e){}
     const v = bAmtC(p);
-    if(Number.isFinite(v)) c += v;
+    if(!Number.isFinite(v)) continue;
+    if(p.excluded){ left.n++; left.c += v; } else c += v;
   }
   return c;
+}
+// Added by hand for an earlier day, so it is stored at exactly 12:00 (dateFromInput). When that is the day of the last check and it was
+// typed in after the check, it counts as spent after it (its real time is not known).
+function bcLateDay(p, since){
+  if(String(p.createdBy || "").startsWith("inbox:")) return false;
+  const d = new Date(dateOf(p)), made = toDateMaybe(p.createdAt);
+  return d.getHours() === 12 && d.getMinutes() === 0 && d.getSeconds() === 0 && d.getMilliseconds() === 0
+    && localDateValue(d) === localDateValue(new Date(since)) && !!made && made.getTime() > since;
 }
 // The whole answer for one check. prev = the last check of this account (or undefined). Pure: nothing is written here.
 function bcWork(acct, nowC, addedC, prev){
   if(!prev) return { kind: "first", gapC: 0 };
-  const seen = bcSumSince(acct, prev.at), gapC = bcCents(prev.balance) + addedC - nowC - seen;
-  return { kind: gapC > BC_MIN_C ? "gap" : gapC < -BC_MIN_C ? "more" : "match", gapC };
+  const left = { n: 0, c: 0 }, seen = bcSumSince(acct, prev.at, left), gapC = bcCents(prev.balance) + addedC - nowC - seen;
+  return { kind: gapC > BC_MIN_C ? "gap" : gapC < -BC_MIN_C ? "more" : "match", gapC, leftN: left.n, leftC: left.c };
 }
 
 window.bcPick = function(k){ if(!BC_ACCTS.some(a => a.k === k)) return; bc.acct = k; bc.err = ""; bcRender(); };
@@ -19109,7 +19615,8 @@ function bcResultHtml(r){
   if(r.filed) return `<div class="card bcRes">${icon("ok")}<h3>Added.</h3><p>${money(r.gapC / 100)} is now in ${esc(a.name)} as unlisted spending. You can undo it for a few seconds.</p>${done}</div>`;
   const nh = (typeof inboxHeld !== "undefined" && Array.isArray(inboxHeld)) ? inboxHeld.length : 0;   // Apple Pay taps still waiting for a look are money I did hear about
   const heldNote = nh ? `<p class="bcSub">${nh === 1 ? "1 Apple Pay tap is" : nh + " Apple Pay taps are"} still waiting under Needs a look. Some of this may be that. Sort it out first so nothing is counted twice.</p>` : "";
-  return `<div class="card bcRes">${icon("gap")}<h3>About ${money(r.gapC / 100)} is missing</h3><p>About ${money(r.gapC / 100)} left the ${esc(a.name)} account that I didn't see.</p>${heldNote}
+  const leftNote = r.leftN ? `<p class="bcSub" id="bcLeftNote">${r.leftN === 1 ? "1 entry" : r.leftN + " entries"} you left out (${money(r.leftC / 100)}) may be part of this. If so, tap Skip.</p>` : "";
+  return `<div class="card bcRes">${icon("gap")}<h3>About ${money(r.gapC / 100)} is missing</h3><p>About ${money(r.gapC / 100)} left the ${esc(a.name)} account that I didn't see.</p>${heldNote}${leftNote}
     <button type="button" class="bcPrimary" onclick="bcFile()">Add it as unlisted spending</button>
     <button type="button" class="ghost bcSecond" onclick="bcSkip()">Skip</button></div>`;
 }
@@ -19380,7 +19887,7 @@ V14_HOME_RENDERERS.push(bcRenderHome);
       seen.forEach(el => {
         const now = (el.textContent || "").trim(), was = lastTxt[el.id]; lastTxt[el.id] = now;
         if(was === undefined || was === now || /^\$?0(\.00)?$/.test(was) || !/\d/.test(now)) return;
-        el.classList.remove("bxTick"); void el.offsetWidth; el.classList.add("bxTick");
+        if(el.classList.contains("bxTick")){ el.classList.remove("bxTick"); void el.offsetWidth; } el.classList.add("bxTick");
         setTimeout(() => el.classList.remove("bxTick"), 700);
       });
     });
@@ -19651,7 +20158,7 @@ V14_HOME_RENDERERS.push(bcRenderHome);
     n.classList.toggle("hidden", !off);
     if(off){
       const w = (typeof unsyncedWrites === "number" ? unsyncedWrites : 0);
-      n.innerHTML = '<i aria-hidden="true"></i><div><b>You’re offline.</b> Saved on this phone. Will sync when you have signal.' + (w ? " " + w + (w === 1 ? " change is" : " changes are") + " waiting." : "") + "</div>";
+      n.innerHTML = '<i aria-hidden="true"></i><div><b>You’re offline.</b> Saved on this phone. Will sync when you have signal.' + (w ? " " + waitingText() + (w === 1 ? " is" : " are") + " waiting." : "") + "</div>";
     }
   }
   window.addEventListener("online", () => { offRender(); idle(() => cxCheckUpdates(false), 3000); });
@@ -19664,15 +20171,18 @@ V14_HOME_RENDERERS.push(bcRenderHome);
 
   // ---------------------------------------------------------------- 5. Long lists draw in chunks
   const CHUNK = 120; let entLimit = CHUNK, entKey = "";
+  const entKeyNow = () => String(entriesBucket) + "|" + String(entriesCategory || "");
+  const entFiltered = () => !!((typeof exQ === "string" && exQ) || (typeof exCat === "string" && exCat) || (typeof ax === "object" && ax.f !== "all"));
+  // how many rows Entries should draw: all of them while a search or a filter is on, so nothing is missed
+  window.cxEntCap = function(){ const key = entKeyNow(); if(key !== entKey){ entKey = key; entLimit = CHUNK; } return entFiltered() ? Infinity : entLimit; };
   function entTrim(){
     try{
       if(currentScreen !== "entries") return;
       const list = el("entriesList"); if(!list) return;
-      if((typeof exQ === "string" && exQ) || (typeof exCat === "string" && exCat) || (typeof ax === "object" && ax.f !== "all")){ const m0 = list.querySelector(".cxMore"); if(m0) m0.remove(); return; }
-      const key = String(entriesBucket) + "|" + String(entriesCategory || "");
-      if(key !== entKey){ entKey = key; entLimit = CHUNK; }
+      if(entFiltered()){ const m0 = list.querySelector(".cxMore"); if(m0) m0.remove(); return; }
       const groups = Array.prototype.slice.call(list.querySelectorAll(":scope > .dayGroup"));
       let total = 0; groups.forEach(g => { total += g.querySelectorAll(".dayRows > *").length; });
+      total = Math.max(total, list._n || 0);
       const old = list.querySelector(".cxMore"); if(old) old.remove();
       if(total <= entLimit) return;
       let shown = 0;
@@ -19751,7 +20261,7 @@ V14_HOME_RENDERERS.push(bcRenderHome);
     L.push("Hugo Budget report"); L.push("Version: " + f.version + " (" + f.update + ")");
     L.push("Made: " + new Date().toISOString());
     L.push("Online: " + (f.online ? "yes" : "no") + "; sync line: " + f.sync);
-    L.push("Changes waiting to sync: " + f.pending);
+    L.push("Changes waiting to sync: " + (earlierWrites ? "at least " : "") + f.pending);
     L.push("Last cloud update: " + (f.lastData ? clock(f.lastData) : "none yet") + "; last fully synced: " + (f.lastSynced ? clock(f.lastSynced) : "none yet"));
     L.push("Budget tab: " + f.workspace + "; screen: " + f.screen);
     L.push("Counts: " + Object.keys(f.counts).map(k => k + " " + f.counts[k]).join(", "));
@@ -19783,7 +20293,7 @@ V14_HOME_RENDERERS.push(bcRenderHome);
     if(!reloadArmed || Date.now() - reloadArmed > 4000){
       reloadArmed = Date.now(); b.classList.add("isArmed");
       const w = typeof unsyncedWrites === "number" ? unsyncedWrites : 0;
-      b.textContent = w ? "Tap again. " + w + (w === 1 ? " change stays" : " changes stay") + " safe on this phone" : "Tap again to reload your data";
+      b.textContent = w ? "Tap again. " + waitingText() + (w === 1 ? " stays" : " stay") + " safe on this phone" : "Tap again to reload your data";
       setTimeout(() => { if(Date.now() - reloadArmed >= 3900){ reloadArmed = 0; b.classList.remove("isArmed"); b.textContent = "Reload data"; } }, 4100);
       return;
     }
@@ -19798,15 +20308,15 @@ V14_HOME_RENDERERS.push(bcRenderHome);
   function cxDiagRender(){
     const body = el("cxDiagBody"); if(!body) return;
     const f = facts(), bad = !f.online || f.pending > 0 || f.errors.length > 0;
-    const head = !f.online ? ["Offline. Everything is saved on this phone.", f.pending ? f.pending + (f.pending === 1 ? " change is" : " changes are") + " waiting and will sync when you have signal." : "It will sync when you have signal.", true]
-      : f.pending ? [f.pending + (f.pending === 1 ? " change is" : " changes are") + " waiting to sync.", "They're saved on this phone and will go up on their own.", true]
+    const head = !f.online ? ["Offline. Everything is saved on this phone.", f.pending ? waitingText() + (f.pending === 1 ? " is" : " are") + " waiting and will sync when you have signal." : "It will sync when you have signal.", true]
+      : f.pending ? [waitingText() + (f.pending === 1 ? " is" : " are") + " waiting to sync.", "They're saved on this phone and will go up on their own.", true]
       : f.errors.length ? ["All working. A few hiccups were noted.", "Nothing is lost. The list is below if help is needed.", true]
       : ["All good.", "Your data is safe and the app is running well.", false];
     let h = '<div class="cxCard"><div class="cxHero"><span class="cxHi' + (head[2] ? " warn" : "") + '">' + (head[2] ? CX_SVG.warn : CX_SVG.shield) + '</span><div><b role="status">' + esc(head[0]) + '</b><div class="small">' + esc(head[1]) + "</div></div></div></div>";
     h += '<div class="cxCard"><h3>The app</h3>' + row("Version", f.version) + row("Updates", f.update, f.update.indexOf("ready") > 0 ? "isWarn" : "isOk")
       + row("Offline helper", f.sw) + row("Opened", clock(f.opened)) + row("Budget tab", f.workspace === "second" ? "Second" : "Main") + "</div>";
     h += '<div class="cxCard"><h3>Syncing</h3>' + row("Connection", f.online ? "Online" : "Offline", f.online ? "isOk" : "isWarn") + row("Sync line", f.sync || "Waiting")
-      + row("Waiting to sync", f.pending ? f.pending + (f.pending === 1 ? " change" : " changes") : "Nothing", f.pending ? "isWarn" : "isOk")
+      + row("Waiting to sync", f.pending ? waitingText() : "Nothing", f.pending ? "isWarn" : "isOk")
       + row("Last cloud update", f.lastData ? when(f.lastData) : "Not yet") + row("Last fully synced", f.lastSynced ? when(f.lastSynced) : "Not yet") + "</div>";
     h += '<div class="cxCard"><h3>Your data</h3>' + row("Purchases", String(f.counts.purchases)) + row("Income items", String(f.counts.income + f.counts.onceOff))
       + row("Fixed debits", String(f.counts.fixed)) + row("Future bills items", String(f.counts.future)) + row("South Africa items", String(f.counts.south)) + row("Cards", String(f.counts.cards))
@@ -19937,9 +20447,10 @@ V14_HOME_RENDERERS.push(bcRenderHome);
     let tick = false;
     const stuck = () => { tick = false; try{ nav.classList.toggle("hbStuck", nav.getBoundingClientRect().top <= stickTop() + 1); }catch(e){} };
     window.addEventListener("scroll", () => { if(!tick){ tick = true; requestAnimationFrame(stuck); } }, { passive: true });
-    try{ if("ResizeObserver" in window) new ResizeObserver(() => thumb(false)).observe($("hbTrack")); }catch(e){}
+    try{ if("ResizeObserver" in window) { const ro = new ResizeObserver(() => thumb(false)); [$("hbTrack"), ...TABS.map(t => $("hbt-" + t[0]))].forEach(b => b && ro.observe(b)); watched = true; } }catch(e){}
     window.addEventListener("resize", () => thumb(false));
   }
+  let watched = false;
   function thumb(anim){
     const th = $("hbThumb"), b = $("hbt-" + cur); if(!th || !b || !b.offsetWidth) return;
     th.style.transition = anim === false ? "none" : "";
@@ -19956,7 +20467,7 @@ V14_HOME_RENDERERS.push(bcRenderHome);
       if(p){ if(on) p.removeAttribute("hidden"); else p.setAttribute("hidden", ""); }
       if(b){ b.setAttribute("aria-selected", on ? "true" : "false"); b.tabIndex = on ? 0 : -1; b.classList.toggle("on", on); }
     });
-    thumb(user && prev !== id && !calm() ? true : false);
+    if(user || prev !== id || !watched) thumb(user && prev !== id && !calm() ? true : false);   // a plain redraw does not move it, and a change of size is seen by the ResizeObserver
     const p = $("hbp-" + id);
     if(user && prev !== id && p){
       p.style.setProperty("--hb-dx", (dir * 22) + "px"); p.classList.remove("hbIn"); void p.offsetWidth; p.classList.add("hbIn");
@@ -20146,7 +20657,18 @@ let renderQueued = false;
 function scheduleRender(){
   if(renderQueued) return;
   renderQueued = true;
-  requestAnimationFrame(()=>{ renderQueued = false; render(); });
+  requestAnimationFrame(()=>{ renderQueued = false; clearTimeout(cloudWait); cloudWait = 0; drawnAt = performance.now(); render(); });
+}
+// The same, for changes that come from the cloud. The first one is drawn at once. While more keep arriving (another phone catching up,
+// a slow phone, years of purchases) they share a redraw, so taps are not kept waiting. The last change is always drawn, 0.25 s later at most.
+// Something saved on this phone (snap has it waiting to be sent) is never held back.
+let drawnAt = -250, cloudWait = 0;
+function cloudRender(snap){
+  if(snap && snap.metadata && snap.metadata.hasPendingWrites) return scheduleRender();
+  if(renderQueued || cloudWait) return;
+  const wait = drawnAt + 250 - performance.now();
+  if(wait <= 0) return scheduleRender();
+  cloudWait = setTimeout(scheduleRender, wait);
 }
 
 // A home-screen app can sit in the background across midnight or payday. When it comes back, or is still open when the day
@@ -20156,7 +20678,10 @@ let renderedDayKey = dayKey();
 function refreshOnReturn(){
   renderedDayKey = dayKey();
   if(document.hidden || mainApp.classList.contains("hidden")) return;
-  if(purchaseDate.max) purchaseDate.max = localDateValue(new Date());   // the Add form's latest allowed date moves on too
+  const today = localDateValue(new Date()), was = purchaseDate.max;
+  // An Add form left open and still empty moves on to today with it. Once something is typed (or it is an edit, or an Apple Pay tap) its date is left alone.
+  if(was && was !== today && purchaseDate.value === was && !editingPurchaseId && !handInboxId && !purchaseAmount.value && !purchaseAmount.validity.badInput && !purchaseMerchant.value.trim()) purchaseDate.value = today;
+  if(was) purchaseDate.max = today;   // the Add form's latest allowed date moves on too
   scheduleRender();
 }
 document.addEventListener("visibilitychange", refreshOnReturn);

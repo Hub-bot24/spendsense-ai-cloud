@@ -34,21 +34,33 @@ const FRESH_TIMEOUT_MS = 15000;
 function wantsFresh(request){
   return request.cache === "no-store" || request.cache === "reload" || (request.mode === "navigate" && request.cache === "no-cache");
 }
+// The time limits cover the whole page, not just the server's first reply: a page that stalls or is cut off part-way
+// would never finish loading, so the saved copy is shown instead. Page loads only; other files are passed on as they come.
+async function wholePage(request){
+  const response = await fetch(request);
+  return request.mode === "navigate" && response.ok ? cleanCopy(response) : response;
+}
 async function freshFirst(event){
   const request = event.request;
   const key = cacheKey(request);
   const cache = await caches.open(CACHE);
+  // The app's own "check for updates" needs the server's real answer: the saved copy would always say "you have the newest version".
+  const check = request.mode !== "navigate" && request.cache === "no-store";
+  const net = wholePage(request);
   try{
     const response = await Promise.race([
-      fetch(request),
+      net,
       new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), FRESH_TIMEOUT_MS))
     ]);
     if(response.ok){ event.waitUntil(save(cache, key, response.clone())); return response; }
+    if(check) return response;
     return await cache.match(key) || (request.mode === "navigate" ? await mainPage(cache) : undefined) || response;
   }catch(e){
+    if(check) throw e;
+    // Slow connection: keep the late answer, so the next open has the new version.
+    event.waitUntil(net.then(r => r.ok ? save(cache, key, r.clone()) : null).catch(() => {}));
     const cached = await cache.match(key) || (request.mode === "navigate" ? await mainPage(cache) : undefined);
-    if(cached) return cached;
-    throw e;
+    return cached || net;
   }
 }
 
@@ -65,7 +77,7 @@ async function networkFirst(event){
   const request = event.request;
   const key = cacheKey(request);
   const cache = await caches.open(CACHE);
-  const net = fetch(request);
+  const net = wholePage(request);
   try{
     const response = await Promise.race([
       net,
@@ -79,8 +91,7 @@ async function networkFirst(event){
     event.waitUntil(net.then(r => r.ok ? save(cache, key, r.clone()) : null).catch(() => {}));
     // Exactly this address first. A page load with no copy of its own gets the app's main page.
     const cached = await cache.match(key) || (request.mode === "navigate" ? await mainPage(cache) : undefined);
-    if(cached) return cached;
-    throw e;
+    return cached || net;   // nothing saved yet: wait for the network, however long it takes
   }
 }
 
