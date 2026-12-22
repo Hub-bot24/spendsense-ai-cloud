@@ -5872,9 +5872,9 @@ body[data-wsx="second"] .hbPayBar i{background:linear-gradient(90deg,#B197FC,#F0
 /* 2. Food + Spending first */
 #home.hbOn .hbBuckets .trackLegend{padding:14px 2px 8px}
 #home.hbOn .hbBuckets .bucketCard{margin-bottom:12px}
-#home.hbOn .bucketCard.spending #fuelCard{display:none!important}
-.hbFuelRow{grid-column:1 / -1;display:grid;gap:12px;margin-top:12px;min-width:0}
-.hbSplit{position:relative;height:16px;border-radius:99px;background:rgba(var(--ink-rgb),.09);box-shadow:inset 0 1px 3px rgba(0,0,0,.55),inset 0 0 0 1px rgba(var(--ink-rgb),.06)}
+.hbFuelRow{grid-column:1 / -1;min-width:0;margin-top:10px}
+.hbFuelRow.hbNoSlice{display:none}
+.hbSplit{position:relative;height:12px;border-radius:99px;background:rgba(var(--ink-rgb),.09);box-shadow:inset 0 1px 3px rgba(0,0,0,.55),inset 0 0 0 1px rgba(var(--ink-rgb),.06)}
 .hbSplit::before{content:"";position:absolute;left:0;right:0;top:-14px;bottom:-14px}
 .hbSplit[hidden]{display:none}
 .hbClip{position:absolute;inset:0;border-radius:inherit;overflow:hidden}
@@ -5884,20 +5884,6 @@ body[data-wsx="second"] .hbPayBar i{background:linear-gradient(90deg,#B197FC,#F0
 .hbFuelUsed{background:linear-gradient(90deg,#FFC08A,rgb(var(--fuel-rgb)));box-shadow:0 0 14px -2px rgba(var(--fuel-rgb),.9)}
 .hbFuelRes{background:repeating-linear-gradient(135deg,rgba(var(--fuel-rgb),.62) 0 5px,rgba(var(--fuel-rgb),.2) 5px 10px);box-shadow:inset 0 0 0 1.5px rgba(var(--fuel-rgb),.75);border-radius:99px}
 .hbPace{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1.5px;border-radius:2px;background:#fff;box-shadow:0 0 0 2px rgba(8,11,22,.85);pointer-events:none}
-.hbFuelBtns{display:flex;align-items:center;gap:10px;min-width:0}
-#home .hbFuelChip{flex:1 1 auto;width:auto;min-width:0;min-height:48px;height:auto;margin:0;padding:6px 12px 6px 14px;justify-content:flex-start;gap:12px;border-radius:16px;text-align:left;font-weight:600;color:var(--text);
-  background:linear-gradient(135deg,rgba(var(--fuel-rgb),.2),rgba(var(--fuel-rgb),.07));box-shadow:inset 0 0 0 1px rgba(var(--fuel-rgb),.42),0 10px 22px -14px rgba(var(--fuel-rgb),.8)}
-#home .hbFuelChip:active{transform:scale(.98)}
-.hbFuelDot{flex:0 0 auto;width:12px;height:12px;border-radius:50%;background:rgb(var(--fuel-rgb));box-shadow:0 0 0 4px rgba(var(--fuel-rgb),.22),0 0 12px rgba(var(--fuel-rgb),.8)}
-.hbFuelTx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
-.hbFuelTx b{font-size:var(--fs-body);font-weight:720;letter-spacing:-.01em;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.hbFuelTx small{font-size:var(--fs-foot);font-weight:560;color:var(--text-2);line-height:1.2}
-.hbFuelOver .hbFuelTx small{color:var(--bad-text)}
-.hbFuelChip > .ic{opacity:.6;width:18px;height:18px}
-#home .hbFuelAdd{flex:0 0 auto;width:48px;min-width:48px;height:48px;min-height:48px;margin:0;padding:0;border-radius:50%;color:var(--on-accent);background:linear-gradient(145deg,rgb(var(--fuel-rgb)),rgba(var(--fuel-rgb),.72));box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 22px -8px rgba(var(--fuel-rgb),.85)}
-#home .hbFuelAdd .ic{width:23px;height:23px;stroke-width:2.8}
-#home .hbFuelAdd:active{transform:scale(.88) rotate(90deg)}
-.hbNoSlice .hbSplit{display:none}
 
 /* 3. the sticky tab bar */
 .hbTabs{position:sticky;top:calc(46px + env(safe-area-inset-top));z-index:12;margin:0 0 12px;padding:6px 0 8px;isolation:isolate}
@@ -5965,8 +5951,36 @@ body[data-wsx="second"] .hbThumb{background:linear-gradient(135deg,#B197FC,#F0AB
 #home #hbp-bills .miniTotal.future.bpOn > .chev{display:block}
 #home #hbp-bills .miniTotal > .bpChip{grid-area:chip;justify-self:start;margin-top:6px}
 #home #hbp-ask > #hbReportCard{margin:0 0 12px}
-#home.hbOn .bucketCard.spending > .hx-spk{display:none}
-#home.hbOn .hbBuckets .bucketCard > .projLine{margin-top:8px;padding-top:8px}
+/* Food, Spending and Fuel on one screen: the day-by-day line and the "at this pace" line are on the entries screens */
+#home.hbOn .hbBuckets .bucketCard > .hx-spk,#home.hbOn .hbBuckets .bucketCard > .projLine{display:none}
+#home.hbOn .hbBuckets .trackLegend{padding:10px 2px 6px}
+#home.hbOn .hbBuckets .bucketCard{margin-bottom:8px;padding:11px 14px}
+#home.hbOn .hbBuckets .bucketCard .trackHead{min-height:32px;padding-right:56px}
+#home.hbOn .hbBuckets .bucketCard .titleLine .icon{width:30px;height:30px;border-radius:10px}
+#home.hbOn .hbBuckets .bucketCard .titleLine .icon .ic{width:17px;height:17px}
+#home.hbOn .hbBuckets .bucketCard .trackMain{margin-top:0}
+#home.hbOn .hbOf{display:flex;align-items:center;gap:.3em;font-size:var(--fs-foot);color:var(--text-2);white-space:nowrap}
+#home.hbOn .hbOf strong{color:var(--text);font-weight:650}
+#home.hbOn .hbBuckets .bucketCard .trackFoot{margin-top:7px;flex-wrap:nowrap;justify-content:space-between}
+#home.hbOn .hbBuckets .bucketCard .trackFoot > .cardLine:nth-child(2){order:1;flex:0 1 auto}
+/* the small Fuel tile */
+#home.hbOn .hbBuckets #fuelCard{padding:9px 14px;margin-bottom:6px;align-items:center}
+#home.hbOn #fuelCard > .hx-capw{width:34px;margin:0 6px 0 6px}
+#home.hbOn #fuelCard > .hx-capw .ds-capsule{width:32px!important;height:54px!important}
+#home.hbOn .hbBuckets #fuelCard .trackHead{min-height:26px}
+#home.hbOn #fuelCard .titleLine .icon{display:none}
+#home.hbOn .hbBuckets #fuelCard .trackName{display:flex;flex-direction:row;align-items:center;gap:8px;white-space:nowrap}
+#home.hbOn .hbBuckets #fuelCard .trackName b{font-size:var(--fs-lg)}
+#home.hbOn .hbBuckets #fuelCard .fuelTag{display:inline;margin:0}
+#home.hbOn #fuelCard > .trackFoot,#home.hbOn #fuelCard .hbOf strong{display:none}
+#home.hbOn #fuelCard:not(.noBudget) .trackMain{display:flex;justify-content:flex-start;align-items:center;gap:0 6px;padding-right:50px}
+#home.hbOn #fuelCard .trackLeft{flex-wrap:nowrap;gap:0 6px}
+#home.hbOn #fuelCard.noBudget .hbOf{display:none}
+#home.hbOn #fuelCard.noBudget .trackMain{padding-right:54px;margin-top:4px}
+#home.hbOn #fuelCard .hbOf{min-width:0}
+/* narrow phone, or Large text: the amount and the pencil stay, "of $200" goes (it is on the Fuel screen) */
+html.xcLarge #home.hbOn #fuelCard .hbOf{font-size:0;gap:0}
+@media (max-width:380px){#home.hbOn #fuelCard .hbOf{font-size:0;gap:0}}
 
 /* ================= v14.25: phone fit. Nothing slides sideways, nothing is cut off, near misses still land ================= */
 #capture .stepList li b{white-space:normal}
@@ -6983,7 +6997,7 @@ const WORKSPACES = {
   main:   { prefix:"",        title:"Hugo Budget" },
   second: { prefix:"second_", title:"Hugo Budget · Second", heading:"Second Budget" }   // heading: the short words shown on Home
 };
-const APP_VERSION = "v14.25";
+const APP_VERSION = "v14.26";
 appVersionTop.textContent = APP_VERSION;
 let workspace = "main";
 try{ if(WORKSPACES[localStorage.getItem("hbWorkspace")]) workspace = localStorage.getItem("hbWorkspace"); }catch(e){}
@@ -18254,7 +18268,7 @@ window.mcWarnPick = function(what){
     card.__hxSpent = spent;
     // long numbers must still fit next to the capsule
     const big = card.querySelector(".trackLeft .big");
-    if(big && budget > 0){ const base = fuel ? 30 : 38; big.style.fontSize = D.fmt.fit(left, base) + "px"; } else if(big) big.style.fontSize = "";
+    if(big && budget > 0){ const base = fuel ? 25 : 34; big.style.fontSize = D.fmt.fit(left, base) + "px"; } else if(big) big.style.fontSize = "";
   }
 
   /* ---- the "Other planned totals" tiles ---- */
@@ -20405,8 +20419,10 @@ V14_HOME_RENDERERS.push(bcRenderHome);
     hero.insertAdjacentElement("afterend", bk);
     if(legend) bk.appendChild(legend);
     bk.appendChild(grid);
-    // Fuel stays in the page as a hidden data holder (its numbers are still written to it); the visible Fuel is the slice
-    if(fuel) spend.appendChild(fuel);
+    // Fuel is a small tile of its own under Spending. Its money is still part of Spending: the orange slice in the Spending bar.
+    if(fuel) bk.appendChild(fuel);
+    // "$395.18 of $2,200" sits right under the big figure, beside the jar, so the three tiles fit on one screen
+    bk.querySelectorAll(".bucketCard").forEach(c => { const l = c.querySelector(".trackFoot > .cardLine"), m = c.querySelector(".trackMain"); if(l && m){ l.classList.add("hbOf"); m.insertBefore(l, m.children[1] || null); } });
     // the tab bar
     const nav = document.createElement("nav"); nav.id = "hbTabs"; nav.className = "hbTabs"; nav.setAttribute("aria-label", "Home sections");
     nav.innerHTML = '<div class="hbTrack" role="tablist" id="hbTrack"><i class="hbThumb" id="hbThumb" aria-hidden="true"></i>' +
@@ -20546,19 +20562,15 @@ V14_HOME_RENDERERS.push(bcRenderHome);
     let row = $("hbFuelRow");
     if(!row){
       row = document.createElement("div"); row.id = "hbFuelRow"; row.className = "hbFuelRow";
-      row.innerHTML = '<div class="hbSplit" id="hbSplit" role="img"><div class="hbClip"><i class="hbSeg hbBlue"></i><i class="hbSeg hbFuelUsed" data-hb-fuel="1"></i><i class="hbSeg hbFuelRes" data-hb-fuel="1"></i></div><i class="hbPace"></i></div>' +
-        '<div class="hbFuelBtns"><button type="button" class="hbFuelChip" id="hbFuelChip"><i class="hbFuelDot" aria-hidden="true"></i><span class="hbFuelTx"><b id="hbFuelT"></b><small id="hbFuelS"></small></span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chev-r"/></svg></button>' +
-        '<button type="button" class="hbFuelAdd" id="hbFuelAdd" aria-label="Add fuel purchase"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg></button></div>';
+      row.innerHTML = '<div class="hbSplit" id="hbSplit" role="img"><div class="hbClip"><i class="hbSeg hbBlue"></i><i class="hbSeg hbFuelUsed" data-hb-fuel="1"></i><i class="hbSeg hbFuelRes" data-hb-fuel="1"></i></div><i class="hbPace"></i></div>';
       const anchor = card.querySelector(".hx-spk") || card.querySelector(".trackMain");
       if(anchor) anchor.insertAdjacentElement("afterend", row); else card.appendChild(row);
       const go = e => { e.stopPropagation(); const f = Number(data.settings.fuelBudget || 0) > 0 || fuelSpent() > 0; if(f) openEntries("spending", "Fuel"); else openFuelBudget(); };
-      $("hbFuelChip").addEventListener("click", go);
       // the orange part of the bar opens Fuel (a finger-wide area around it); the blue part falls through to the Spending card
       row.querySelector(".hbSplit").addEventListener("click", e => {
         const hit = [...row.querySelectorAll("[data-hb-fuel]")].some(s => { if(s.hidden) return false; const r = s.getBoundingClientRect(); return e.clientX >= r.left - 6 && e.clientX <= r.right + 6; });
         if(hit) go(e);
       });
-      $("hbFuelAdd").addEventListener("click", e => { e.stopPropagation(); qaOpen({ bucket: "spending", cat: "Fuel" }); });
     } else if(row.previousElementSibling && row.nextElementSibling && row.nextElementSibling.classList.contains("hx-spk")){
       row.nextElementSibling.insertAdjacentElement("afterend", row);
     }
@@ -20571,15 +20583,10 @@ V14_HOME_RENDERERS.push(bcRenderHome);
     sp.hidden = !(B > 0);
     setW(".hbBlue", 0, a); setW(".hbFuelUsed", a, hasSlice ? b : 0); setW(".hbFuelRes", rs, hasSlice ? res : 0);
     sp.querySelector(".hbPace").style.left = (pace * 100).toFixed(2) + "%";
-    const t = hasF ? "Fuel " + mon(F) + " set aside" : Fs > 0 ? "Fuel " + money(Fs) + " so far" : "Set a fuel budget";
-    const s = hasF ? (left >= 0 ? mon(left) + " left" : mon(-left) + " over") : Fs > 0 ? "No fuel budget set" : "Part of Spending";
-    const lab = t + ". " + s + ". Open Fuel entries.";
-    if($("hbFuelT").textContent !== t) $("hbFuelT").textContent = t;
-    if($("hbFuelS").textContent !== s) $("hbFuelS").textContent = s;
-    $("hbFuelChip").setAttribute("aria-label", hasF || Fs > 0 ? lab : "Set a fuel budget");
+    const fc = $("fuelCard"), lab = hasF ? "Fuel, part of Spending. " + (left >= 0 ? mon(left) + " left" : mon(-left) + " over") + " of " + mon(F) + ". Open Fuel entries." : "Open Fuel entries";
+    if(fc && fc.getAttribute("aria-label") !== lab) fc.setAttribute("aria-label", lab);
     sp.setAttribute("aria-label", "Spending bar. " + mon(Math.max(0, S - Fs)) + " other spending, " + mon(Fs) + " fuel spent" + (hasF ? ", " + mon(Math.max(0, F - Fs)) + " fuel still set aside" : "") + ", of " + mon(B) + ".");
     row.classList.toggle("hbNoSlice", !hasSlice);
-    row.classList.toggle("hbFuelOver", hasF && left < 0);
   }
 
   /* ---- little dots and counts on the tabs ---- */
