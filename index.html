@@ -6002,7 +6002,7 @@ html.xcLarge .wSeg:not(.wWide) button{font-size:15px;padding:4px}   /* names sta
 @media (max-width:389px){.wSeg:not(.wWide) button{font-size:var(--fs-foot);padding:4px}}
 /* v14.27: the title is never cut inside a word; the login page says the name once and has no box edge */
 .appTitleWrap h1 #appTitle{overflow-wrap:normal;word-break:normal;padding-bottom:.14em;margin-bottom:-.14em}   /* the padding keeps the tail of the g; the margin keeps the layout */
-body:has(#loginScreen:not(.hidden)) :is(.appTitleWrap,#bxToday,#dsBar){display:none}   /* after Logout no family figure stays on the login page */
+body.loggedOut .appTitleWrap,body.loggedOut.loggedOut #bxToday.on,body.loggedOut #dsBar{display:none}   /* after Logout no family figure stays on the login page. A class, not body:has(): that one made every redraw twice as slow */
 #loginScreen:not(.hidden){background:none}
 .cxBtns #cxCheckBtn,.cxBtns #cxDiagBtn{white-space:nowrap;padding:0 8px;font-size:var(--fs-body)}   /* one line each */
 :is(#debit,#future,#south,#budget) .formBlock[data-chg]::before{content:attr(data-chg);overflow-wrap:anywhere}
@@ -7190,7 +7190,7 @@ onAuthStateChanged(auth, async user=>{
   startChecks = false;
   bootMsg.classList.add("hidden");
   if(user){
-    loginScreen.classList.add("hidden");
+    loginScreen.classList.add("hidden"); document.body.classList.remove("loggedOut");
     mainApp.classList.remove("hidden");
     tabs.classList.remove("hidden");
     signedInUser.textContent = user.email;
@@ -7205,7 +7205,7 @@ onAuthStateChanged(auth, async user=>{
     sharedUnsubs.forEach(u=>u());
     sharedUnsubs=[];
     capMeta = null; inboxHeld = []; drainedFor = ""; aSignedOut();
-    loginScreen.classList.remove("hidden");
+    loginScreen.classList.remove("hidden"); document.body.classList.add("loggedOut");
     mainApp.classList.add("hidden");
     tabs.classList.add("hidden");
   }
@@ -20318,23 +20318,23 @@ V14_HOME_RENDERERS.push(bcRenderHome);
     }finally{ clearTimeout(timer); }
   }
   function updUi(){
-    const u = cx.update, ready = u.state === "ready";
+    const u = cx.update, st = u.state === "checking" && !u.asked ? u.before : u.state, ready = st === "ready";   // a check the app does by itself never hides the last answer
     const big = el("cxVerBig"), stat = el("cxVerStat"), msg = el("cxVerMsg"), btn = el("cxCheckBtn");
     if(big) big.textContent = APP_VERSION;
     if(stat){
-      stat.className = "cxVerStat" + (ready ? " isNew" : u.state === "offline" ? " isOff" : "");
-      stat.textContent = ready ? "Update ready" : u.state === "offline" ? "Can't check" : u.state === "checking" ? "Checking" : u.state === "latest" ? "Up to date" : "Installed";
+      stat.className = "cxVerStat" + (ready ? " isNew" : st === "offline" ? " isOff" : "");
+      stat.textContent = ready ? "Update ready" : st === "offline" ? "Can't check" : st === "checking" ? "Checking" : st === "latest" ? "Up to date" : "Installed";
     }
     if(msg) msg.textContent = ready ? "Version " + u.remote + " is ready. Tap Update now. Your data is safe."
-      : u.state === "latest" ? "You have the newest version. Checked just now."
-      : u.state === "checking" ? "Checking for a newer version…"
-      : u.state === "offline" ? "Couldn't check just now. Try again when you have signal."
+      : st === "latest" ? "You have the newest version. Checked just now."
+      : st === "checking" ? "Checking for a newer version…"
+      : st === "offline" ? "Couldn't check just now. Try again when you have signal."
       : "The app checks for updates each time you open it.";
     if(btn){
-      btn.disabled = u.state === "checking";
-      btn.setAttribute("aria-busy", u.state === "checking" ? "true" : "false");
-      btn.innerHTML = (u.state === "checking" ? '<svg class="ic cxSpin" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 11a8 8 0 10-2.3 5.7"/><path d="M20 4v7h-7"/></svg>' : CX_SVG.refresh.replace("<svg", '<svg class="ic" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"'))
-        + (ready ? "Update now" : u.state === "checking" ? "Checking…" : "Check now");
+      btn.disabled = st === "checking";
+      btn.setAttribute("aria-busy", st === "checking" ? "true" : "false");
+      btn.innerHTML = (st === "checking" ? '<svg class="ic cxSpin" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 11a8 8 0 10-2.3 5.7"/><path d="M20 4v7h-7"/></svg>' : CX_SVG.refresh.replace("<svg", '<svg class="ic" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"'))
+        + (ready ? "Update now" : st === "checking" ? "Checking…" : "Check now");
     }
     const b = el("cxUpd");
     if(b){
@@ -20347,24 +20347,27 @@ V14_HOME_RENDERERS.push(bcRenderHome);
   // Check once per open (and again when the app comes back after a few hours). manual=true shows every answer.
   window.cxCheckUpdates = async function(manual){
     const u = cx.update;
-    if(u.state === "ready" && manual){ return cxApplyUpdate(); }
-    if(u.state === "checking") return;
-    u.state = "checking"; updUi();
+    if(manual && (u.state === "ready" || (u.state === "checking" && !u.asked && u.before === "ready"))){ return cxApplyUpdate(); }
+    if(u.state === "checking"){ if(manual && !u.asked){ u.asked = true; updUi(); } return u.job; }   // the app was already checking by itself: the tap still gets its answer
+    u.asked = !!manual; u.before = u.state; u.state = "checking"; updUi();
+    return u.job = cxCheckRun(u);
+  };
+  async function cxCheckRun(u){
     try{
       if(navigator.onLine === false) throw new Error("offline");
       try{ const reg = await navigator.serviceWorker.getRegistration(); if(reg){ cx.reg = reg; reg.update().catch(() => {}); if(reg.waiting) u.waiting = true; } }catch(e){}
       const remote = await fetchRemoteVersion();
       u.remote = remote; u.checkedAt = Date.now(); u.error = "";
       u.state = verNewer(remote, APP_VERSION) ? "ready" : "latest";
-      if(u.state === "ready"){ lsSet("xcUpdSeen", remote); if(manual) u.dismissed = false; }
+      if(u.state === "ready"){ lsSet("xcUpdSeen", remote); if(u.asked) u.dismissed = false; }
     }catch(e){
       u.state = "offline"; u.error = String(e && e.message || e).slice(0, 120);
-      if(!manual) u.state = "idle";
+      if(!u.asked) u.state = u.before;
     }
     updUi();
-    if(manual && cx.update.state === "latest") notify("You're up to date. " + APP_VERSION);
-    return cx.update.state;
-  };
+    if(u.asked && u.state === "latest") notify("You're up to date. " + APP_VERSION);
+    return u.state;
+  }
   // Tap to update: make the new copy the one this phone keeps, then reload. Pending saves live on the phone and are not lost.
   window.cxApplyUpdate = async function(){
     const u = cx.update;
