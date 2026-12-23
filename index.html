@@ -2546,10 +2546,10 @@ html.xcLarge .acPeople button{font-size:15px}
 #entries .itemMeta > .small:has(.aWhy){flex-wrap:wrap;row-gap:2px}
 .aSheetMsg{margin-top:10px;padding:8px 10px;border-radius:var(--r-sm);color:var(--bad-text);background:rgba(var(--over-rgb),.1)}
 #aSheetSub div{margin-top:4px}
-#aold .itemMeta{flex-direction:column;align-items:stretch;gap:6px}
-#aold .itemMeta > .small{flex:none;min-width:0}
-#aold .itemActions{align-self:flex-start}
-#aold .itemActions button{min-height:44px;height:44px}
+:is(#aold,#ollist) .itemMeta{flex-direction:column;align-items:stretch;gap:6px}
+:is(#aold,#ollist) .itemMeta > .small{flex:none;min-width:0}
+:is(#aold,#ollist) .itemActions{align-self:flex-start}
+:is(#aold,#ollist) .itemActions button{min-height:44px;height:44px}
 #aplog .card h3{margin:0 0 4px}
 #aplog .aLogRow .btnRow{margin-top:8px}
 #aplog .aLogRow .btnRow button{flex:0 0 auto;min-height:44px;height:44px}
@@ -3222,10 +3222,10 @@ body.qaFabOn .tabs{padding-right:calc(16px + 52px + 10px)}
 .inboxRow .btnRow button{min-height:48px;height:48px;margin:0;border-radius:var(--r-pill);font-size:var(--fs-body)}
 .inboxRow .btnRow button:first-child:not(:last-child){color:var(--on-accent);background:var(--brand-grad);box-shadow:var(--brand-glow)}
 .aLogRow .btnRow{grid-template-columns:1fr}
-#aplog .card,#aold .card{border-radius:var(--r-xl)}
+#aplog .card,:is(#aold,#ollist) .card{border-radius:var(--r-xl)}
 #aplog .card h3{font-size:var(--fs-lg);letter-spacing:-.01em}
-#aold .itemRow{padding:14px 0}
-#aold .itemActions{margin-left:0;margin-top:8px}
+:is(#aold,#ollist) .itemRow{padding:14px 0}
+:is(#aold,#ollist) .itemActions{margin-left:0;margin-top:8px}
 /* ex7. Delete asks first + Undo toast */
 #cdSheet .cdPanel{padding:22px 20px 20px;border-radius:var(--r-xl);box-shadow:var(--e2),0 -30px 70px -30px rgba(var(--over-rgb),.35)}
 #cdSheet #cdTitle{font-size:var(--fs-h);font-weight:720;letter-spacing:-.02em}
@@ -4636,15 +4636,24 @@ input:focus,select:focus,textarea:focus{border-color:rgba(var(--tone-rgb),.95);b
 .inboxRow .btnRow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
 .inboxRow .btnRow button{min-height:48px;height:48px;margin:0;border-radius:var(--r-pill);font-size:var(--fs-body)}
 .inboxRow .btnRow button:first-child:not(:last-child){color:var(--on-accent);background:var(--brand-grad);box-shadow:var(--brand-glow)}
-#aplog .card,#aold .card{padding:16px;border-radius:var(--r-xl)}
+#aplog .card,:is(#aold,#ollist) .card{padding:16px;border-radius:var(--r-xl)}
 #aplog .card h3{font-size:var(--fs-lg);font-weight:750;letter-spacing:-.01em}
-#aold > .card,#aold #aoldBody > .card{background:none;border:0;box-shadow:none;padding:4px 0}
-#aold #aoldBody > .card::before,#aold #aoldBody > .card::after{display:none}
-#aold .dayRows{margin-top:14px;display:grid;gap:8px;background:none;border:0;box-shadow:none;padding:0}
-#aold .itemRow{padding:14px;border-radius:var(--r-lg);background:linear-gradient(90deg,rgba(var(--tone-rgb),.1),transparent 50%),var(--surface-2);box-shadow:inset 0 0 0 1px var(--hairline)}
-#aold .itemRow::before{display:none}
-#aold .itemActions{display:flex;gap:8px;margin:8px 0 0}
-#aold .itemActions button.tiny{min-height:44px;height:44px;padding:0 16px;border-radius:var(--r-pill);background:rgba(var(--ink-rgb),.08);color:var(--text)}
+:is(#aold,#ollist) > .card,:is(#aoldBody,#ollistBody) > .card{background:none;border:0;box-shadow:none;padding:4px 0}
+:is(#aoldBody,#ollistBody) > .card::before,:is(#aoldBody,#ollistBody) > .card::after{display:none}
+:is(#aold,#ollist) .dayRows{margin-top:14px;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;background:none;border:0;box-shadow:none;padding:0}
+#olderBtn,#recapList{margin-top:14px}
+.olHead{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:10px;text-align:center}
+.olHead button{width:44px;min-width:44px;height:44px;min-height:44px;margin:0;padding:0;border-radius:50%}
+.olHead b{display:block;text-wrap:balance;font-size:var(--fs-lg);line-height:1.25}
+.olDay{display:flex;justify-content:space-between;gap:12px;margin:18px 4px 0;font-weight:700}
+.olDay + .dayRows{margin-top:8px!important}
+.olMsg{display:grid;gap:12px;justify-items:center;padding:28px 12px;text-align:center;line-height:1.45;color:var(--text-2)}
+.olMsg button{width:auto;margin:0;padding:0 24px}
+.olSaved{text-align:center;margin-bottom:16px}
+:is(#aold,#ollist) .itemRow{padding:14px;border-radius:var(--r-lg);background:linear-gradient(90deg,rgba(var(--tone-rgb),.1),transparent 50%),var(--surface-2);box-shadow:inset 0 0 0 1px var(--hairline)}
+:is(#aold,#ollist) .itemRow::before{display:none}
+:is(#aold,#ollist) .itemActions{display:flex;gap:8px;margin:8px 0 0}
+:is(#aold,#ollist) .itemActions button.tiny{min-height:44px;height:44px;padding:0 16px;border-radius:var(--r-pill);background:rgba(var(--ink-rgb),.08);color:var(--text)}
 
 /* ---- 7. Delete asks first + Undo toast ---- */
 #cdSheet .cdPanel{position:relative;padding:76px 22px 22px;border-radius:var(--r-xl);text-align:center;box-shadow:var(--e2),0 -30px 70px -30px rgba(var(--over-rgb),.4)}
@@ -6601,6 +6610,7 @@ body[data-screen="entries"]:not([data-screen="home"]) .appBar{background:rgba(va
         <div class="mbRecapGo hidden" id="mbRecapGo"><button type="button" class="ghost" onclick="mbOpenPay()">Payday routine</button></div>
         <div id="recapBody"></div>
       </div>
+      <button type="button" class="ghost hidden" id="recapList" onclick="showScreen('ollist')">See these purchases</button>
     </section>
 
     <section id="activity" class="hidden">
@@ -6785,6 +6795,7 @@ body[data-screen="entries"]:not([data-screen="home"]) .appBar{background:rgba(va
 
     <section id="aplog" class="hidden"><div id="aplogBody"></div></section>
     <section id="aold" class="hidden"><div id="aoldBody"></div></section>
+    <section id="ollist" class="hidden"><div id="ollistBody"></div></section>
     <section id="who" class="hidden"><div id="wBody"></div></section>
     <section id="mbpay" class="hidden"><div id="mbPayBody"></div></section>
     <section id="mbfc" class="hidden"><div id="mbFcBody"></div></section>
@@ -6820,6 +6831,7 @@ body[data-screen="entries"]:not([data-screen="home"]) .appBar{background:rgba(va
         <div id="entriesList"></div>
         <div id="dupHid" class="hidden"></div>
       </div>
+      <button type="button" class="ghost" id="olderBtn" onclick="olOlder()">Older purchases</button>
 
     </section>
 
@@ -7019,7 +7031,7 @@ const WORKSPACES = {
   main:   { prefix:"",        title:"Hugo Budget" },
   second: { prefix:"second_", title:"Hugo Budget · Second", heading:"Second Budget" }   // heading: the short words shown on Home
 };
-const APP_VERSION = "v14.27";
+const APP_VERSION = "v14.28";
 appVersionTop.textContent = APP_VERSION;
 let workspace = "main";
 try{ if(WORKSPACES[localStorage.getItem("hbWorkspace")]) workspace = localStorage.getItem("hbWorkspace"); }catch(e){}
@@ -7309,25 +7321,343 @@ window.switchWorkspace = async function(ws){
   bootDefaults();
 }
 
+// ---------- This pay cycle and the last one stay loaded, older purchases only when asked for (names start with ol) ----------
+// Nothing is moved or deleted: every purchase stays in the cloud exactly where it was. data.purchases = every purchase this phone has loaded, one list by id, fed by
+//   W  everything dated since ol.lo (this cycle, the last one, and the one before it, which the last one is compared with)       R  everything with a CHECK, however old
+//   P  the few records the memory names (odd dates, doubles not settled yet...)   S  older pay cycles, once somebody asks     x  one record that left the others
+// What the app learned from older purchases (shops, usual prices, cards) is in one document, meta/shop_memory. It is only a copy: without it, or when
+// one of these queries is refused, the app listens to every purchase as it did before v14.28 (olFull). off:true in that document switches every phone back.
+const OL_KEY = "olMem", OL_V = 1, OL_DAY = 86400000, OL_WAIT = 12000, OL_PIN_MAX = 100, OL_KEEP = 90, OL_ALL_DAYS = 130, OL_STALE_DAYS = 21, OL_MAX_BYTES = 600000;
+const olFresh = () => ({ dead: false, win: false, full: false, fullOk: false, trust: false, loaded: false, lo: Infinity, from: Infinity, parts: new Map(), seq: 0, tries: 0, subs: [], ids: new Set(),
+  mem: null, pReady: false, named: new Set(), known: new Set(), xn: 0, segs: [], waits: [], want: Infinity, failed: false, asked: new Set(), hist: null });
+let ol = olFresh();
+const olDoc = () => doc(db, "families", FAMILY_ID, "meta", "shop_memory");
+const olBound = ms => new Date(ms - 2 * OL_DAY).toISOString().slice(0, 10);   // 2 days early: a saved date may be a day alone, or carry any time zone
+const olById = (a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
+// This phone's note: { v, at } = the cloud has a memory made at `at`. at 0 = it had one once. No note at all = it always loaded everything.
+function olNote(){ try{ const f = JSON.parse(localStorage.getItem(OL_KEY) || "null"); return f && typeof f === "object" ? f : null; }catch(e){ return null; } }
+function olNoteSet(at){ try{ localStorage.setItem(OL_KEY, JSON.stringify({ v: OL_V, at })); }catch(e){} }
+
+function olStart(){
+  const me = ol = olFresh(), f = olNote();
+  me.trust = !f;
+  me.lo = me.from = Math.min(cycleRange(-2).s.getTime() - 3 * OL_DAY, f && f.at > 0 ? f.at - 2 * OL_DAY : Infinity);
+  if(f && f.v === OL_V && f.at > 0){ try{ olWindow(me); }catch(e){ olFull(me); } } else olFull(me);
+  return () => { me.dead = true; me.subs.splice(0).forEach(u => u()); me.waits.splice(0).forEach(w => w(false)); if(ol === me) ol = olFresh(); };
+}
+// One listener. sure: also hear when the cloud agrees with the saved copy (otherwise it stays silent and "is that all?" is never answered).
+function olPart(me, key, target, sure, then, fail){
+  const next = snap => {
+    if(me.dead) return;
+    const m = new Map();
+    for(const d of target.type === "document" ? (snap.exists() ? [snap] : []) : snap.docs){
+      const p = withTime({ id: d.id, ...d.data({ serverTimestamps: "estimate" }) });
+      if(docWs(p) !== "second") m.set(d.id, p);   // purchases are real spending, so both budget tabs share them (older copies tagged "second" are hidden)
+    }
+    const same = sure && me.loaded && me.parts.has(key) && snap.docChanges && !snap.docChanges().length;   // only "the cloud agrees": the list stays as it is
+    me.parts.set(key, { m, n: ++me.seq });
+    if(then) then(snap);
+    if(same){ aDupSoon(); scheduleRender(); } else olMerge(me, snap);
+  }, bad = err => { if(!me.dead && fail) fail(err); };
+  me.subs.push(sure ? onSnapshot(target, { includeMetadataChanges: true }, next, bad) : onSnapshot(target, next, bad));
+}
+const olQuery = (...w) => FSX.query(familyCol("purchases"), ...w);
+function olWindow(me){
+  me.win = true;
+  const bad = () => olFull(me);
+  olPart(me, "W", olQuery(FSX.where("date", ">=", olBound(me.lo))), false, null, bad);
+  olPart(me, "R", olQuery(FSX.where("needsReview", "==", true)), false, null, bad);
+  me.subs.push(onSnapshot(olDoc(), snap => {
+    if(me.dead) return;
+    const m = snap.exists() ? olRead(snap.data()) : null, fromCloud = !snap.metadata.fromCache && !snap.metadata.hasPendingWrites;
+    if(!m || m.off || m.wide){ if(fromCloud) olNoteSet(0); return olFull(me); }
+    if(fromCloud) olNoteSet(m.at);
+    const first = !me.mem;
+    me.mem = m;
+    if(m.at - 2 * OL_DAY < me.lo) olOpen(m.at - 2 * OL_DAY);   // an older memory than this phone's note said: no gap between it and the list
+    olNamed(me, m.pins);
+    if(first) setTimeout(() => { if(!me.dead && !me.pReady) olFull(me); }, 2000);   // the named records did not answer: a total without them would be wrong
+    if(!me.loaded) olMerge(me, snap);   // later on it changes no figure (olHist reads it by itself): nothing to redraw
+  }, err => { if(!me.dead) bad(err); }));
+  setTimeout(() => { if(!me.dead && !me.mem) olFull(me); }, 4000);
+}
+// The records the memory names, 30 to a query. Only ever added to while the app is open, so an Undo still finds them.
+function olNamed(me, ids){
+  const add = ids.filter(id => !me.named.has(id));
+  if(!add.length){ me.pReady = me.pReady || !me.named.size; return; }
+  let open = 0;
+  for(let i = 0; i < add.length; i += 30){
+    const part = add.slice(i, i + 30); let heard = false; open++;
+    part.forEach(id => me.named.add(id));
+    olPart(me, "P" + part[0], olQuery(FSX.where(FSX.documentId(), "in", part)), true, snap => {
+      if(!snap.metadata.fromCache) part.forEach(id => me.known.add(id));
+      if(!heard){ heard = true; if(!--open) me.pReady = true; }
+    }, () => olFull(me));
+  }
+}
+// One record that is not in any of the lists (its date or its CHECK was changed, or it was deleted and may be put back): it stays in hand until the app is closed.
+function olPin(id){
+  const me = ol;
+  if(!me.win || me.full || me.dead || typeof id !== "string" || !id || id.includes("/") || me.named.has(id)) return;
+  if(++me.xn > OL_PIN_MAX) return olFull(me);
+  me.named.add(id);
+  olPart(me, "x" + id, familyItem("purchases", id), true, snap => { if(!snap.metadata.fromCache) me.known.add(id); }, () => {});
+}
+// Everything, as before v14.28. The short lists stay on until it has arrived, so nothing leaves the screen.
+function olFull(me){
+  if(me.full || me.dead) return;
+  me.full = true;
+  const old = me.subs.splice(0);
+  olPart(me, "F", familyCol("purchases"), !me.trust, snap => {
+    old.splice(0).forEach(u => u());
+    for(const k of [...me.parts.keys()]) if(k !== "F") me.parts.delete(k);
+    if(!me.fullOk && (me.trust || !snap.metadata.fromCache)){ me.fullOk = true; setTimeout(() => olWake(me), 0); }
+  }, err => {
+    syncStatus.textContent = "Sync error: " + err.message;
+    aSyncFail("purchases", err);
+    if(pendingPay) notifyLong("Apple Pay: couldn't load your purchases, so nothing was added yet.");
+  });
+}
+function olMerge(me, snap){
+  if(me !== ol) return;
+  if(!me.loaded && !(me.parts.has("F") || (me.parts.has("W") && me.mem && me.pReady))) return;   // never a part of the list: Home would show a wrong total
+  me.loaded = true;
+  let list;
+  if(me.parts.size === 1 && me.parts.has("F")) list = [...me.parts.get("F").m.values()];
+  else{
+    const all = new Map();
+    for(const p of [...me.parts.values()].sort((a, b) => a.n - b.n)) for(const [id, x] of p.m) all.set(id, x);   // in two lists: the one heard last wins
+    list = [...all.values()].sort(olById);
+    const lost = [...me.ids].filter(id => !all.has(id));
+    me.ids = new Set(all.keys());
+    if(lost.length) setTimeout(() => { if(me === ol) lost.forEach(id => { if(!me.ids.has(id)) olPin(id); }); }, 50);
+  }
+  data.purchases = list;
+  purchasesLoaded = true; aSyncFail("purchases", null); maybeProcessPay(); aDupSoon();
+  syncStatus.textContent = syncLine();
+  cloudRender(snap);
+}
+// Is every purchase since `ms` in the list?
+function olCovers(ms){ return purchasesLoaded && (ol.fullOk || ms >= ol.from); }
+// Is it certain what became of this record? (not in the list can also mean: not loaded)
+const olSure = id => ol.fullOk || ol.known.has(id);
+function olWake(me){ me.waits = me.waits.filter(w => !w()); }
+// Loads everything back to `ms`. Resolves true once the cloud has answered, false when it did not in time. What arrives later still goes in the list.
+function olOpen(ms){
+  const me = ol;
+  if(olCovers(ms)) return Promise.resolve(true);
+  me.failed = false; const n = ++me.tries;
+  if(me.win && !me.full){
+    const last = me.segs[me.segs.length - 1], low = last ? last.ms : me.lo;
+    if(ms < low) me.segs.push({ ms, to: low, on: false, ok: false });
+    for(const g of me.segs) if(!g.on){
+      g.on = true;
+      try{
+        olPart(me, "S" + g.to, olQuery(FSX.where("date", ">=", olBound(g.ms)), FSX.where("date", "<", olBound(g.to))), true, snap => {
+          if(snap.metadata.fromCache || g.ok) return;
+          g.ok = true;
+          for(const s of me.segs){ if(!s.ok) break; me.from = s.ms; }
+          setTimeout(() => olWake(me), 0);   // once the list below has them
+        }, () => { g.on = false; me.failed = true; me.waits.splice(0).forEach(w => w(false)); scheduleRender(); });
+      }catch(e){ g.on = false; }
+    }
+  }
+  if(navigator.onLine === false) return Promise.resolve(false);
+  return new Promise(done => {
+    const end = v => { clearTimeout(t); done(v); return true; };
+    const t = setTimeout(() => { me.waits = me.waits.filter(w => w !== look); if(!olCovers(ms) && me === ol && n === me.tries){ me.failed = true; scheduleRender(); } done(olCovers(ms)); }, OL_WAIT);
+    const look = v => v === false ? end(false) : olCovers(ms) && end(true);
+    me.waits.push(look);
+  });
+}
+// For a screen that shows a total since `ms`: "" = all here. Otherwise it is asked for (once), and this says what to show: load | fail | saved (no signal: the saved copy only).
+function olState(ms, also){
+  const need = Math.min(ms, also === undefined ? ms : also);
+  if(purchasesLoaded && !olCovers(need) && need < ol.want){ ol.want = need; olOpen(need); }
+  return olCovers(ms) ? "" : navigator.onLine === false ? "saved" : ol.failed ? "fail" : "load";
+}
+const olCycle = off => olState(cycleRange(off).s.getTime(), cycleRange(off - 1).s.getTime());   // with the cycle before, which it is compared with
+window.olAgain = function(){ ol.want = Infinity; ol.failed = false; render(); };
+window.addEventListener("online", () => { ol.want = Infinity; scheduleRender(); });
+
+// ----- the shop memory
+// For learning only (which shop is this, what does it usually cost), never for a total or an edit: the list, plus what the memory kept of the older ones.
+function olHist(){
+  const me = ol, list = data.purchases, h = me.hist;
+  if(!me.mem || me.fullOk) return list;
+  if(h && h.list === list && h.mem === me.mem && h.from === me.from && h.known === me.known.size) return h.out;
+  const have = new Set(list.map(p => p.id)), more = me.mem.rows.filter(r => !have.has(r.id) && dateOf(r) < me.from && !me.known.has(r.id));   // in the loaded part but not in the list = deleted
+  me.hist = { list, mem: me.mem, from: me.from, known: me.known.size, out: more.length ? list.concat(more).sort(olById) : list };
+  return me.hist.out;
+}
+// One purchase as a short row: id, time, shop, bucket, category, amount, card, createdBy, by, source, marks. The words sit in a table (T) so each is saved once.
+const OL_WORDS = [2, 3, 4, 6, 7, 8, 9];
+function olSlim(p){
+  const t = v => v === undefined || v === null || v === "" ? null : String(v);
+  return [p.id, dateOf(p).toString(36), t(p.merchant), cleanPurchaseBucket(p), t(p.category), typeof p.amount === "number" || typeof p.amount === "string" ? p.amount : null, t(p.card), t(p.createdBy), t(p.by), t(p.source),
+    (p.needsReview ? 1 : 0) | (p.excluded ? 2 : 0) | (p.dupOf ? 4 : 0) | (p.dupKeep ? 8 : 0) | (p.updatedBy ? 16 : 0) | (p.via === "inbox" ? 32 : 0) | (p.possibleRepeat ? 64 : 0)];
+}
+function olRow(a, T){
+  const r = a.slice(), f = r[10];
+  if(T) for(const i of OL_WORDS) r[i] = r[i] === null ? null : T[r[i]];
+  const p = { id: r[0], date: new Date(parseInt(r[1], 36)).toISOString(), merchant: r[2], bucket: r[3], category: r[4], amount: r[5], card: r[6], createdBy: r[7], needsReview: !!(f & 1), excluded: !!(f & 2) };
+  if(r[8]) p.by = r[8];
+  if(r[9]) p.source = r[9];
+  if(f & 4) p.dupOf = "-"; if(f & 8) p.dupKeep = true; if(f & 16) p.updatedBy = "-"; if(f & 32) p.via = "inbox"; if(f & 64) p.possibleRepeat = true;
+  return withTime(p);
+}
+// The document -> what the app uses, or null when it cannot be used.
+function olRead(d){
+  try{
+    if(!d || d.v !== OL_V || !(d.at > 0) || !Array.isArray(d.pins)) return null;
+    if(d.off || d.wide) return { off: !!d.off, wide: !!d.wide, at: d.at };
+    const j = JSON.parse(d.json), byId = new Map(j.rows.map(a => [a[0], olRow(a, j.words)]));
+    for(const [id, v] of Object.entries(d.fix || {})){ if(v === null) byId.delete(id); else byId.set(id, olRow(JSON.parse(v))); }
+    return { at: d.at, total: Number(d.total) || 0, more: !!d.more, pins: d.pins.filter(x => typeof x === "string" && x && !x.includes("/")), byId, rows: [...byId.values()] };
+  }catch(e){ return null; }
+}
+// A date the range queries cannot find or would misplace: not text, not starting with the day, or saying another day than it means.
+function olOdd(v){
+  const m = typeof v === "string" && /^(\d{4})-(\d{2})-(\d{2})/.exec(v), t = m ? new Date(v).getTime() : NaN;
+  return !m || !(Math.abs(t - Date.UTC(+m[1], m[2] - 1, +m[3])) <= 2 * OL_DAY);
+}
+// Which older purchases are kept: all of the last 130 days, the newest 12 at each shop, and for every question the app asks of its history the newest one that answers it.
+function olPick(list, at, perShop){
+  const seen = new Map(), keep = [];
+  for(const p of list.slice().sort(newestFirst)){
+    const b = cleanPurchaseBucket(p), hid = aDupHid(p), q = qaKey(p.merchant), s = payShopKey(p.merchant), c = p.card ? cardKey(p.card) : "", want = [["q" + q, 1]];
+    if(!hid) want.push(["n" + q, 1]);
+    if(b && !hid) want.push(["b" + b + s, 1]);
+    if(b && !hid && !p.needsReview) want.push(["r" + b + s, 1]);
+    if(b && !p.excluded) want.push(["u" + q, perShop]);
+    if(p.category === "Fuel" && (p.updatedBy || p.by)) want.push(["f" + s, 1], [(p.needsReview ? "f" : "g") + s, 1]);
+    if(c) want.push(["c" + c, 1], [(hid ? "h" : p.excluded ? "c" : "k") + c, 1]);
+    if(p.source === "applepay") want.push(["a", 1]);
+    let yes = dateOf(p) >= at - OL_ALL_DAYS * OL_DAY;
+    for(const [k, n] of want){ const had = seen.get(k) || 0; if(had < n){ seen.set(k, had + 1); yes = true; } }
+    if(yes) keep.push(p);
+  }
+  return keep;
+}
+// Records that still have a job to do and may be older than what is loaded: Fuel tidy, doubles, unlisted money. Newest first; the next weekly look brings the rest.
+function olPins(list, odd, at){
+  const ids = new Map(list.map(p => [p.id, p])), old = p => dateOf(p) < at - 2 * OL_DAY, groups = [], pins = new Set(odd.map(p => p.id));
+  const add = (...g) => { if(g.some(old)) groups.push(g); };
+  for(const m of notFuelMoves(list)) add(m.p);
+  for(const x of aDupFind(list)) add(x.keep, x.lose, ...aDupKids(x.keep.id, list), ...aDupKids(x.lose.id, list));
+  for(const p of list){
+    if(!p.dupOf || p.dupKeep) continue;
+    const par = ids.get(p.dupOf);
+    if(p.excluded ? !par || par.needsReview || aDupLateEdit(p, par) : p.dupBack && par && !par.excluded) add(p, ...(par ? [par] : []));
+  }
+  const q = bcPartNext(list); if(q) add(q.p, q.e);
+  groups.sort((a, b) => dateOf(b[0]) - dateOf(a[0]));
+  let more = false;
+  for(const g of groups){ const add2 = g.filter(p => !pins.has(p.id)); if(pins.size + add2.length > OL_KEEP) more = true; else add2.forEach(p => pins.add(p.id)); }
+  return { pins: [...pins], more };
+}
+// Makes the memory from a full read of the cloud, never from a saved copy or the short list. docs: the documents as read (a date saved as a Timestamp must still be one).
+// The weekly copy, a backup, the spreadsheet and a restore all read everything already, so they call this at no extra cost.
+async function olBuild(docs){
+  try{
+    const at = Date.now(), list = [], odd = [];
+    for(const d of docs){
+      const raw = d.data({ serverTimestamps: "estimate" });
+      if(docWs(raw) === "second") continue;
+      const p = withTime({ id: d.id, ...raw });
+      list.push(p); if(olOdd(raw.date)) odd.push(p);
+    }
+    const strange = new Set(odd), usual = list.filter(p => !strange.has(p)), body = { v: OL_V, at, total: list.length, pins: [], fix: {}, json: "" };
+    if(odd.length > OL_KEEP) body.wide = true;
+    else{
+      const p = olPins(list, odd, at);
+      body.pins = p.pins; if(p.more) body.more = true;
+      for(const n of [12, 6, 3]){
+        const words = [], at2 = new Map(), no = w => { if(w === null) return null; if(!at2.has(w)){ at2.set(w, words.length); words.push(w); } return at2.get(w); };
+        const rows = olPick(usual, at, n).map(x => { const a = olSlim(x); for(const i of OL_WORDS) a[i] = no(a[i]); return a; });
+        body.json = JSON.stringify({ words, rows });
+        if(wbBytes(body.json) <= OL_MAX_BYTES) break;
+      }
+      if(wbBytes(body.json) > 1.5 * OL_MAX_BYTES){ body.json = ""; body.pins = []; body.wide = true; }   // a document holds 1 MB at most
+    }
+    const was = await withTimeout(getDocFromServer(olDoc()), 8000), w = was.exists() ? was.data() : null;   // no answer: nothing is written
+    if(w && (w.off || w.v > OL_V)) return false;
+    await withTimeout(fsSetDoc(olDoc(), body), 20000);
+    olNoteSet(body.wide ? 0 : at);
+    return true;
+  }catch(e){ console.warn("shop memory:", e && e.message); return false; }
+}
+async function olRebuild(){ try{ return await olBuild((await withTimeout(getDocsFromServer(familyCol("purchases")), BK_READ_MS)).docs); }catch(e){ return false; } }
+// A minute after opening: is there a memory in the cloud, and is it fresh? The weekly copy normally makes it; if it did not, this phone does (one try a day).
+let olKept = false;
+async function olUpkeep(){
+  if(olKept || document.hidden || navigator.onLine === false || !auth.currentUser || !purchasesLoaded) return;
+  olKept = true;
+  try{
+    const s = await withTimeout(getDocFromServer(olDoc()), 8000), d = s.exists() ? s.data() : null, m = olRead(d);
+    if(d && (d.off || d.v > OL_V)) return olNoteSet(0);
+    const fresh = m && Math.abs(Date.now() - m.at) < OL_STALE_DAYS * OL_DAY;
+    if(m && !m.wide) olNoteSet(m.at);   // from the next opening on, the short lists are used
+    if(fresh) return;
+    const today = localDateValue(new Date());
+    if(aLs("olTry") === today) return;
+    aLsSet("olTry", today);
+    await olRebuild();
+  }catch(e){ olKept = false; }
+}
+setInterval(olUpkeep, 60000);
+// A purchase older than the memory was changed (p: as it is now) or deleted (null): noted beside the memory, so the next opening still knows it.
+function olFix(id, p){
+  try{
+    const m = ol.mem, at = m ? m.at : (olNote() || {}).at || 0;
+    if(!at || !/^[\w-]{1,100}$/.test(id) || typeof FSX.updateDoc !== "function") return;
+    const had = m && m.byId.get(id), now = p && withTime({ ...p, id });
+    if(now ? !had && dateOf(now) >= at : m && !had) return;
+    const row = now ? JSON.stringify(olSlim(now)) : null;
+    if(now && had && JSON.stringify(olSlim(had)) === row) return;
+    FSX.updateDoc(olDoc(), { ["fix." + id]: row }).catch(() => {});   // never makes a document of its own: with no memory there is nothing to correct
+  }catch(e){}
+}
+// A purchase was added or put back. One from before what is loaded stays in hand, so it can be seen and undone.
+function olBack(id, d){
+  const p = withTime({ ...d, id });
+  if(!olCovers(dateOf(p))) olPin(id);
+  olFix(id, p);
+}
+// The purchase `id` was deleted or put back: its hidden doubles may be older than what is loaded. They are fetched, and aDupSettle puts them right.
+function olKids(id){
+  const me = ol;
+  if(me.win && !me.full && !me.dead && !me.parts.has("k" + id)) olPart(me, "k" + id, olQuery(FSX.where("dupOf", "==", id)), true, null, () => {});
+}
+// Two records that belong together (an unlisted entry and a purchase that turned up later), one of them older than what is loaded: named in the memory, so every opening has both.
+const olPinned = new Set();
+function olKeep(...ps){
+  const m = ol.mem, ids = ps.map(p => p.id).filter(id => !olPinned.has(id) && !(m && m.pins.includes(id)));
+  if(!ids.length || !(m || (olNote() || {}).at > 0) || !ps.some(p => dateOf(p) < ol.lo)) return;
+  ids.forEach(id => olPinned.add(id));
+  try{ FSX.updateDoc(olDoc(), { pins: FSX.arrayUnion(...ids) }).catch(() => {}); }catch(e){}
+}
+// The cloud's own copy of a purchase that is not in the list: the purchase, null when it is not there. Throws when the cloud did not answer.
+async function olAsk(id){
+  const s = await withTimeout(getDocFromServer(familyItem("purchases", id)), 8000);
+  return s.exists() ? withTime({ id, ...s.data() }) : null;
+}
+const OL_NOSIGNAL = "Couldn't check that one. Try again when you have signal.";
+window.olWork = { get s(){ return ol; }, hist: olHist, covers: olCovers, open: olOpen, build: olRebuild, upkeep: () => { olKept = false; return olUpkeep(); } };   // for tests
+
 function startSync(){
   unsubscribers.forEach(u=>u());
   unsubscribers=[];
   const shared = !sharedUnsubs.length;   // false on a tab switch: purchases and cards are already listening
-  if(shared){ purchasesLoaded = false; cardsLoaded = false; }
-  [["purchases","purchases"],["transfers","transfers"],["incomeItems","incomeItems"],["onceOffIncome","onceOffIncome"],["fixedItems","fixedItems"],["futureItems","futureItems"],["saItems","saItems"]].forEach(([key,colName])=>{
-    if(key === "purchases" && !shared) return;
-    (key === "purchases" ? sharedUnsubs : unsubscribers).push(onSnapshot(familyCol(colName), snap=>{
-      // Purchases are real spending, so both budget tabs share them (older copies tagged "second" are hidden);
-      // income, bills, budgets and savings belong to one tab each.
-      data[key] = snap.docs.map(d=>withTime({id:d.id,...d.data({ serverTimestamps:"estimate" })}))
-        .filter(d => key === "purchases" ? docWs(d) !== "second" : docWs(d) === workspace);
-      if(key === "purchases"){ purchasesLoaded = true; aSyncFail("purchases", null); maybeProcessPay(); aDupSoon(); }
+  if(shared){ purchasesLoaded = false; cardsLoaded = false; sharedUnsubs.push(olStart()); }
+  [["transfers","transfers"],["incomeItems","incomeItems"],["onceOffIncome","onceOffIncome"],["fixedItems","fixedItems"],["futureItems","futureItems"],["saItems","saItems"]].forEach(([key,colName])=>{
+    unsubscribers.push(onSnapshot(familyCol(colName), snap=>{
+      // Income, bills, budgets and savings belong to one budget tab each (purchases are shared, see olPart).
+      data[key] = snap.docs.map(d=>withTime({id:d.id,...d.data({ serverTimestamps:"estimate" })})).filter(d => docWs(d) === workspace);
       syncStatus.textContent = syncLine();
       cloudRender(snap);
     }, err=>{
       syncStatus.textContent = "Sync error: " + err.message;
-      if(key === "purchases") aSyncFail("purchases", err);
-      if(key === "purchases" && pendingPay) notifyLong("Apple Pay: couldn't load your purchases, so nothing was added yet.");
     }));
   });
   if(workspace === "second"){
@@ -7658,7 +7988,7 @@ function addApplePayPurchase(link){
     return notify("Ignored " + card.name + " (set to Ignore on the Cards screen).");
   }
   const forced = payForcedBucket(card);
-  const r = classifyPay(shop, data.purchases, forced);
+  const r = classifyPay(shop, olHist(), forced);
   const sent = payShopKey(shop), repeat = data.purchases.some(p => looksLikeRepeat(p, amount, r.merchant, sent, when));   // the person tapped Add, so it is added and marked, never refused
   const reasons = [];
   if(repeat) reasons.push("It looks like the same payment came in twice.");
@@ -7777,6 +8107,10 @@ async function drainInbox(opts){
         }
         if(tombs.has(it.id)){ await removeInboxItem(it.id); run.gone++; continue; }    // its purchase was deleted: it must not come back
         if(data.purchases.some(p => p.id === "ap_" + it.id)){ await removeInboxItem(it.id); run.already++; continue; }   // filed already: only the leftover item goes
+        if(!ol.fullOk && !ol.asked.has(it.id)){                                     // a tap from before what is loaded: it may have been filed already, so the cloud is asked (once). No answer: it waits for the next run
+          const t = payWhen(it.at, now);
+          if(!t.exact || !olCovers(t.ms - OL_DAY)){ if(await olAsk("ap_" + it.id)){ await removeInboxItem(it.id); run.already++; continue; } ol.asked.add(it.id); }
+        }
         const known = it.card && !it.test ? findCard(it.card) : null;
         if(known && known.tag === "ignore"){
           const t = payWhen(it.at, now);
@@ -7797,9 +8131,16 @@ async function drainInbox(opts){
     }
     const burst = fileable.length > INBOX_BURST;
     run.burst = burst;
+    const tapFrom = it => payWhen(it.at, now).ms - OL_DAY, first = Math.min(Infinity, ...fileable.slice(0, INBOX_FILE_MAX).map(x => tapFrom(x.it)));
+    if(!olCovers(first)){                                              // a very late tap: its double or its repeat may be older than what is loaded
+      const got = olOpen(first);
+      if(fileable.slice(0, INBOX_FILE_MAX).some(x => olCovers(tapFrom(x.it)))) got.then(ok => { if(ok) setTimeout(drainInbox, 1500); });   // the others do not wait for it
+      else await got;
+    }
     const pool = data.purchases.slice(), newCards = [];                // plus what this run files, so two taps in one run can see each other
+    const here = new Set(pool.map(p => p.id)), older = olHist().filter(p => !here.has(p.id));   // only for "which shop is this", never for doubles
     for(const { it, amount } of fileable.slice(0, INBOX_FILE_MAX)){
-      if(late()){ run.failed++; continue; }
+      if(late() || !olCovers(tapFrom(it))){ run.failed++; continue; }
       const refId = "ap_" + it.id, ref = doc(familyCol("purchases"), refId);   // fixed id: two phones filing the same item write the same purchase
       try{
         const when = payWhen(it.at, now);
@@ -7810,7 +8151,7 @@ async function drainInbox(opts){
         const { cardName, card } = rc;
         const blankShop = !it.test && aBlankShop(it.merchant);
         const shop = it.test ? "TEST - " + (it.merchant || "Test shop") : (blankShop ? "Apple Pay" : it.merchant);
-        const r = classifyPay(shop, pool, it.test ? "spending" : payForcedBucket(card)), sent = payShopKey(shop);
+        const r = classifyPay(shop, older.length ? pool.concat(older) : pool, it.test ? "spending" : payForcedBucket(card)), sent = payShopKey(shop);
         const make = repeat => {
           const reasons = [];
           if(!it.test){
@@ -7921,7 +8262,7 @@ window.inboxHand = function(x){
   if(!h) return;
   try{ clearTimeout(toastTimer); toast.classList.add("hidden"); }catch(e){}   // a Dismissed toast and its Undo must not sit over the Add form
   const { card } = resolvePayCard(h.card, false);
-  const r = classifyPay(h.merchant && !aBlankShop(h.merchant) ? h.merchant : "Apple Pay", data.purchases, payForcedBucket(card));
+  const r = classifyPay(h.merchant && !aBlankShop(h.merchant) ? h.merchant : "Apple Pay", olHist(), payForcedBucket(card));
   const typed = bDraft && bDraft.held === h.id && bDraft.ws === workspace && Date.now() - bDraft.at <= B_DRAFT_MS;   // left a moment ago: it opens on the budget picked then
   const kept = openAdd(typed ? bDraft.bucket : r.bucket, h.id);
   handInboxId = h.id; aHandItem = { ...h };
@@ -8430,7 +8771,7 @@ window.pickCategory = function(v){ purchaseCategory.value = v; renderCategoryChi
 // Last few different shops used in this bucket, newest first, as one-tap buttons.
 function renderRecentShops(){
   const seen = new Set();
-  const shops = data.purchases
+  const shops = olHist()
     .filter(x => cleanPurchaseBucket(x) === addBucket && x.merchant && x.merchant !== "Unknown")
     .sort(newestFirst)
     .filter(x => { const k = x.merchant.trim().toLowerCase(); if(seen.has(k)) return false; seen.add(k); return true; })
@@ -8503,7 +8844,11 @@ window.savePurchase = async function(){
     const opened = editingPurchaseId, wasEditing = aDupOther(opened)?.id || opened;
     let stored = fields, trying = handTries;
     if(wasEditing){
-      const original = data.purchases.find(x => x.id === wasEditing);
+      let original = data.purchases.find(x => x.id === wasEditing);
+      if(!original && !olSure(wasEditing)){                              // not in the list is not the same as deleted: the cloud is asked first
+        try{ original = await olAsk(wasEditing); }catch(e){ return notify(OL_NOSIGNAL); }
+        if(original) olPin(wasEditing);
+      }
       const date = dateFromInput(purchaseDate.value, original ? new Date(dateOf(original)).toISOString() : new Date().toISOString());
       const payload = { ...fields, needsReview:false, date, ...stamp() };
       if(!original) return bGonePurchase(wasEditing, payload, null, () => { bDraft = null; resetPurchaseForm(); entriesBucket = addBucket; goBack(); });
@@ -9139,7 +9484,7 @@ window.openRecap = function(offset){
 }
 window.recapStep = function(step){
   recapOffset = Math.min(0, Math.max(-24, recapOffset + step));
-  renderRecap();
+  if(currentScreen === "ollist") render(); else renderRecap();
   window.scrollTo(0, 0);
 }
 
@@ -9152,6 +9497,9 @@ function renderRecap(){
     : (r.s.getFullYear() === r.e.getFullYear() ? fmtDate(r.s) : withYear(fmtDate(r.s), r.s)) + " – " + withYear(fmtDate(r.e), r.e);   // one year at the end when both are in it
   recapNewer.disabled = isCurrent;
   recapOlder.disabled = recapOffset <= -24;
+  const st = olCycle(recapOffset);
+  recapList.classList.toggle("hidden", st === "load" || st === "fail" || !inRange(data.purchases, r.s, r.e).some(p => cleanPurchaseBucket(p)));
+  if(st){ const say = olSay(st) + (st === "saved" && r.count ? `<div class="small olSaved">Saved here: <b>${money((bz(r.food) + bz(r.spending)) / 100)}</b> in ${recapCount(r)}.</div>` : ""); if(recapBody._say !== say || !recapBody.querySelector(".olMsg")){ recapBody._say = say; recapBody.innerHTML = say; } return; }
 
   if(!r.count && !r.bad && !r.savings && !r.onceOff){
     recapBody.innerHTML = `<div class="small emptyState"><span class="emptyIc">${ico("chart")}</span><b>Nothing was recorded in this cycle.</b><span>Use the arrows above to look at another cycle.</span></div>`;
@@ -9165,7 +9513,7 @@ function renderRecap(){
 
   const prev = cycleSummary(recapOffset - 1);
   const prevSpent = (bz(prev.food) + bz(prev.spending)) / 100;
-  const compare = !isCurrent && prev.count
+  const compare = !isCurrent && prev.count && olCovers(prev.s.getTime())
     ? (spent <= prevSpent
         ? `<div class="good recapCompare"><span class="cmpArrow" aria-hidden="true">↓</span><span><b>${money(prevSpent - spent)} less</b> on Food + Spending than the cycle before.</span></div>`
         : `<div class="bad recapCompare"><span class="cmpArrow" aria-hidden="true">↑</span><span><b>${money(spent - prevSpent)} more</b> on Food + Spending than the cycle before.</span></div>`)
@@ -9177,7 +9525,7 @@ function renderRecap(){
     return `<div class="catRow">${categoryChip(cat, bucket)}<span>${esc(cat)}<small class="catPct">${spent > 0 ? Math.round(amt / spent * 100) : 0}%</small></span><strong>${money(amt)}</strong><div class="catBar tone-${categoryTone(cat, bucket)}"><div style="width:${maxCat ? amt / maxCat * 100 : 0}%"></div></div></div>`;
   }).join("");
 
-  recapBody.innerHTML = `
+  const html = `
     <div class="recapHero ${isCurrent ? "is-live" : spent <= budget ? "is-good" : "is-bad"}"><div class="recapHeroMain"><div class="recapVerdict">${verdict}</div>
     <div class="small">${recapCount(r)} • compared with your current budgets</div></div>${budget > 0 ? `<div class="recapRing" style="--p:${Math.min(100, Math.round(spent / budget * 100))}" role="img" aria-label="${Math.round(spent / budget * 100)}% of budget used"><b>${Math.min(999, Math.round(spent / budget * 100))}%</b><span>used</span></div>` : ""}</div>
     ${bBadLine(r.bad, isCurrent ? cleanPurchaseBucket(bSpend().bad[0] || {}) : "")}
@@ -9190,6 +9538,9 @@ function renderRecap(){
     ${r.onceOff ? `<div class="row"><span>Once-off income</span><strong class="goodText">+${money(r.onceOff)}</strong></div>` : ""}
     </div>
     ${compare}`;
+  if(recapBody._h === html && recapBody.querySelector(".ex-rhero")) return;   // drawn already (exRecap): a redraw of the same figures must not bring the plain layout back
+  recapBody._h = html; recapBody.__dsSig = undefined;
+  recapBody.innerHTML = html;
 }
 
 // Shows on Home for the first week after payday, until hidden or opened.
@@ -9731,8 +10082,9 @@ window.renderEntries = renderEntries;
 // Before v13.5 a Spending purchase added by hand was filed under Fuel by default. Fuel entries from a shop that is not a fuel
 // station (Bunnings, Kmart...) can be moved out together, to the category the shop list gives. A shop the list does not know may be a
 // real station, so it is never offered here (Edit changes one).
-function notFuelMoves(){
-  return data.purchases
+const olMore = () => ol.mem && ol.mem.more && !ol.fullOk ? " There may be more in older pay cycles." : "";
+function notFuelMoves(from){
+  return (from || data.purchases)
     .filter(p => cleanPurchaseBucket(p) === "spending" && p.category === "Fuel" && !aDupHid(p))
     .map(p => {
       const own = shopRule(p.merchant, b => b === "spending");
@@ -9747,7 +10099,7 @@ function renderFuelTidy(){
   if(!moves.length) return;
   const names = [...new Set(moves.map(m => m.p.merchant || "Unknown"))];
   fuelTidyText.innerHTML = "<b>" + moves.length + (moves.length === 1 ? " entry is" : " entries are") + " saved as Fuel but not from a fuel station:</b> "
-    + esc(names.slice(0, 6).join(", ")) + (names.length > 6 ? " and " + (names.length - 6) + " more" : "") + ". You see the full list first.";
+    + esc(names.slice(0, 6).join(", ")) + (names.length > 6 ? " and " + (names.length - 6) + " more" : "") + ". You see the full list first." + olMore();
 }
 // Shows every shop that would move (none left off), then moves them on the tap.
 window.tidyFuel = function(){
@@ -9810,7 +10162,7 @@ function renderCards(){
 
 window.testSorting = function(){
   // Newest first, so the sort inside classifyPay has little to do. Only the newest 300 are tested (each against the whole history).
-  const history = data.purchases.filter(p => cleanPurchaseBucket(p) && p.merchant && p.merchant !== "Unknown" && !p.source && p.category).sort(newestFirst);
+  const history = olHist().filter(p => cleanPurchaseBucket(p) && p.merchant && p.merchant !== "Unknown" && !p.source && p.category).sort(newestFirst);
   const rows = history.slice(0, 300);
   if(rows.length < 5){ sortResult.innerHTML = `<div class="small" style="margin-top:12px">Not enough past entries yet. It needs at least 5 purchases with shop names.</div>`; return; }
   let listOk = 0, histOk = 0;
@@ -9827,7 +10179,7 @@ window.testSorting = function(){
   sortResult.innerHTML = `
     <div class="row sortRow"><span>Built-in shop list alone (first time at a shop)</span><strong>${listOk} of ${rows.length} · ${pct(listOk)}</strong><span class="sortBar"><i style="width:${pct(listOk)}"></i></span></div>
     <div class="row sortRow"><span>With your own past entries added</span><strong>${histOk} of ${rows.length} · ${pct(histOk)}</strong><span class="sortBar"><i style="width:${pct(histOk)}"></i></span></div>
-    ${history.length > rows.length ? `<div class="small" style="margin-top:10px">Tested on your newest ${rows.length} of ${history.length} entries.</div>` : ""}
+    ${history.length > rows.length ? `<div class="small" style="margin-top:10px">Tested on your newest ${rows.length} entries.</div>` : ""}
     ${top.length ? `<div class="small" style="margin-top:10px">Shops the list would not sort on its own: ${top.map(([m, n]) => esc(m) + " (" + n + ")").join(", ")}</div>` : ""}`;
 }
 
@@ -10035,7 +10387,7 @@ function qaYesterdayIsLastCycle(){ const d = new Date(); d.setDate(d.getDate() -
 // The up-to-8 newest different shops (never "Unknown" or an Apple Pay test shop), newest purchase first.
 function qaShops(){
   const seen = new Set(), out = [];
-  for(const x of data.purchases.slice().sort(newestFirst)){
+  for(const x of olHist().slice().sort(newestFirst)){
     const m = String(x.merchant ?? "").trim();
     if(!m || m === "Unknown" || m.startsWith("TEST - ")) continue;
     const k = qaKey(m);
@@ -10046,25 +10398,25 @@ function qaShops(){
   return out;
 }
 // The newest purchase at exactly this shop (same words, any capital letters).
-function qaLast(m){ const k = qaKey(m); return data.purchases.filter(x => qaKey(x.merchant) === k).sort(newestFirst)[0] || null; }
+function qaLast(m){ const k = qaKey(m); return olHist().filter(x => qaKey(x.merchant) === k).sort(newestFirst)[0] || null; }
 
 // Food/Spending and the category. A person's own tap wins; otherwise the shop decides with the same helpers the Apple Pay capture
 // uses (classifyPay: the family's history, then the built-in shop list); a shop nobody knows follows the screen the sheet was opened from.
 function qaAuto(last){
-  const shop = qaShopText(), seenList = data.purchases.filter(x => cleanPurchaseBucket(x));
+  const shop = qaShopText(), seenList = olHist().filter(x => cleanPurchaseBucket(x));
   const known = !!shop && !!(matchMerchant(shop, seenList) || shopRule(shop, () => true));
   const ctx = qa.ctx;
   let bucket;
   if(qa.bucketPick) bucket = qa.bucket;
   else if(last && cleanPurchaseBucket(last)) bucket = cleanPurchaseBucket(last);
-  else if(known) bucket = classifyPay(shop, data.purchases, null).bucket;
+  else if(known) bucket = classifyPay(shop, olHist(), null).bucket;
   else bucket = ctx ? ctx.bucket : "spending";
   const ctxCat = ctx && ctx.bucket === bucket && ctx.cat ? ctx.cat : null;
   let cat;
   if(qa.catPick && QA_CATS[bucket].includes(qa.cat)) cat = qa.cat;
   else if(last && cleanPurchaseBucket(last) === bucket && last.category) cat = last.category;
   else if(!known && ctxCat) cat = ctxCat;
-  else if(shop) cat = classifyPay(shop, data.purchases, bucket).category;
+  else if(shop) cat = classifyPay(shop, olHist(), bucket).category;
   else cat = ctxCat || (bucket === "food" ? "Groceries" : "Other");
   qa.bucket = bucket;
   qa.cat = QA_CATS[bucket].includes(cat) ? cat : (bucket === "food" ? "Groceries" : "Other");
@@ -10954,7 +11306,7 @@ let bkCool = "";             // the button that just finished: a second tap on i
 let bkReady = null;
 const bkWho = () => (auth.currentUser && auth.currentUser.email) || "";
 let bkSayTimer = null, bkDoneTimer = null;
-const bkPurchaseCount = () => data.purchases.length;
+const bkPurchaseCount = () => Math.max(data.purchases.length, ol.mem ? ol.mem.total : 0);
 const bkMem = {}, bkMemOnly = {};   // a value localStorage would not keep (private window, full) stays here for the session
 
 // ---- the two remembered times (localStorage, always in try/catch)
@@ -11007,6 +11359,7 @@ function bkDoc(d){
 async function bkReadAll(){
   const metas = [familyDoc("settings", "main"), familyDoc("settings", "second"), cardsDoc(), familyDoc("copiedFromMain", "second")];
   const got = await Promise.all([...BK_COLLECTIONS.map(c => getDocsFromServer(familyCol(c))), ...metas.map(r => getDocFromServer(r))]);
+  olBuild(got[BK_COLLECTIONS.indexOf("purchases")].docs);   // everything was just read, so the shop memory is made fresh from it. Not waited for, and it never throws
   const collections = {};
   BK_COLLECTIONS.forEach((c, i) => { collections[c] = got[i].docs.map(bkDoc).sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0); });
   const meta = got.slice(BK_COLLECTIONS.length), one = snap => snap.exists() ? (bkPlain(snap.data({ serverTimestamps:"estimate" })) || {}) : null;
@@ -11276,10 +11629,15 @@ async function bkStart(kind){
   try{
     let file;
     if(kind === "csv"){
-      // The purchases are shared by both budgets and already here, so no read is needed (it works offline too) and the share sheet is
-      // still inside this tap. The old copies tagged "second" are hidden by the app and would count twice in a spreadsheet.
-      if(!purchasesLoaded) return bkSay("warn", "Still loading your purchases. Try again in a moment.");
-      const list = data.purchases.filter(x => docWs(x) !== "second");
+      // Every purchase, so it is read from the cloud: the phone only holds the newest pay cycles. The old copies tagged "second" are hidden by
+      // the app and would count twice in a spreadsheet.
+      if(!navigator.onLine) return bkSay("warn", "You're offline, so the spreadsheet would be missing older purchases. Connect to the internet and try again.");
+      bkSay("", "Getting everything...", true);
+      let snap;
+      try{ snap = await withTimeout(getDocsFromServer(familyCol("purchases")), BK_READ_MS); }
+      catch(e){ return bkSay("warn", "Couldn't get everything from the cloud, so nothing was saved. Check your connection and try again."); }
+      olBuild(snap.docs);
+      const list = snap.docs.map(d => withTime({ id: d.id, ...d.data({ serverTimestamps: "estimate" }) })).filter(x => docWs(x) !== "second").sort(olById);
       if(!list.length) return bkSay("", "There are no purchases to put in a spreadsheet yet.");
       file = bkFile("csv", bkCsvText(list), list.length);
     }else{
@@ -11964,13 +12322,16 @@ const whOf = (col, x) => ({ label: whLabel(col, x), amount: whAmount(col, x), bu
 
 // ---- the calls the app makes, as history lines ----
 function whLogAdd(col, id, d){
+  if(col === "purchases") olBack(id, d);
   try{ return logChange({ kind:"add", col, docId:id, ...whOf(col, d), before:null, after:whCompact(whSnap(col, d)) }); }catch(e){ return null; }
 }
 function whLogDelete(col, id, saved){
+  if(col === "purchases"){ olFix(id, null); olKids(id); }
   try{ return logChange({ kind:"delete", col, docId:id, ...whOf(col, saved), before:saved, after:null }); }catch(e){ return null; }
 }
 // Undo of a delete (or Put back): one "put back" line. Its id comes from the delete line, so two phones doing it at once write one line.
 function whLogRestore(col, id, saved, delRef){
+  if(col === "purchases"){ olBack(id, saved); olKids(id); }
   try{ return logChange({ kind:"add", restored:true, id: delRef ? "restore_" + whIdOf(delRef) : undefined, col, docId:id, ...whOf(col, saved), before:null, after:whCompact(whSnap(col, saved)) }); }catch(e){ return null; }
 }
 function whLogExclude(col, item, nowExcluded){
@@ -12412,8 +12773,8 @@ function renderActivity(full){
     whRenderFilter(all);
     const list = whFilterList(all, wh.filter), shown = whMake(list, 80);
     const empty = !all.length ? ["Nothing yet.", "Anything added, changed or deleted on any phone shows up here."]
-      : ["Nothing " + (wh.filter === "none" ? "without a name" : "from " + esc(captureName(wh.filter))) + " yet.", "Changes show up here as they happen."];
-    whSet(activityList, feedHtml(shown, true) || `<div class="small emptyState"><span class="emptyIc">${ico("receipt")}</span><b>${empty[0]}</b><span>${empty[1]}</span></div>`);
+      : ["Nothing " + (wh.filter === "none" ? "without a name" : "from " + esc(captureName(wh.filter))) + (ol.fullOk ? " yet." : " in the last few pay cycles."), "Changes show up here as they happen."];
+    whSet(activityList, feedHtml(shown, true) + (shown.length && shown.length < 80 && !ol.fullOk ? `<div class="olMsg small">Some older purchases are not shown here.</div>` : "") || `<div class="small emptyState"><span class="emptyIc">${ico("receipt")}</span><b>${empty[0]}</b><span>${empty[1]}</span></div>`);
   }else{
     const shown = whMake(all, 4);
     activityCard.classList.toggle("hidden", !shown.length);
@@ -12433,6 +12794,10 @@ window.whPutBack = guarded(async function(lineId){
   wh.busy.add(L.id); scheduleRender();   // the button reads "Putting back..." at once; the check below can take a few seconds on a weak connection
   try{
     const ref = familyItem(L.col, L.docId);
+    if(L.col === "purchases" && !olSure(L.docId) && !olCovers(dateOf(withTime({ ...L.before })))){   // an old one: it may be back already without being in the list, and changed since. Never written over
+      let there; try{ there = await olAsk(L.docId); }catch(e){ return notify(OL_NOSIGNAL); }
+      if(there) return notify(label + " is already back, so nothing was changed.");
+    }
     if(navigator.onLine){   // another phone may have put it back, or made a newer one, a moment ago: never write over it
       let there = false;
       try{ there = (await withTimeout(getDoc(ref), 4000)).exists(); }catch(e){}
@@ -12982,6 +13347,7 @@ window.wbRestore = async function(){
       try{ logChange({ kind:"add", col:f[0], docId:f[1], label:"restored from weekly copy", id:"wb_restore_" + copy.date + "_" + Date.now() }); }catch(e){}
     }
     if(v === sh.v) sh.busy = false;
+    if(restored.some(x => x[0] === "purchases")) olRebuild();
   }
 };
 // Home Apple Pay card: each card as a small coloured card (the same colours as the Cards screen and the Food / Spending bars).
@@ -14003,7 +14369,7 @@ const A_TWICE = "It looks like the same payment came in twice.";
 function aDupUnmark(K, loseId){
   if(!K.possibleRepeat || !K.needsReview || typeof FSX.deleteField !== "function") return null;
   let why = String(K.checkWhy || "").replace(A_TWICE, "").replace(/\s+/g, " ").trim();
-  if(!why && classifyPay(K.merchant, data.purchases.filter(p => p.id !== K.id && p.id !== loseId), payForcedBucket(findCard(K.card))).needsReview) why = "Not sure which category it belongs in.";
+  if(!why && classifyPay(K.merchant, olHist().filter(p => p.id !== K.id && p.id !== loseId), payForcedBucket(findCard(K.card))).needsReview) why = "Not sure which category it belongs in.";
   return { checkWhy: why, needsReview: !!why };
 }
 // Undo of the hiding: the mark comes back as it was, unless somebody changed the kept copy since.
@@ -14055,6 +14421,8 @@ async function aDupSettle(){
     for(let i = 0; i < list.length; i++) for(let j = i + 1; j < list.length && dateOf(list[j]) - dateOf(list[i]) <= A_DUP_MS; j++){
       const a = list[i], b = list[j];
       if(used.has(a.id) || used.has(b.id) || !aDupSure(a, b) || aDupTaken(a, b)) continue;
+      const from = dateOf(a) - OL_DAY;
+      if(!olCovers(from)){ if(from < ol.want){ ol.want = from; olOpen(from); } continue; }   // a hidden copy may be missing: everything around it is loaded first, then this runs again
       const lose = aDupLoser(a, b), keep = lose === a ? b : a;
       used.add(a.id); used.add(b.id);
       await aDupHideTx(lose.id, keep.id, "auto", (x, y) => fresh(x) && fresh(y) && aDupSure(x, y)).catch(() => {});
@@ -14064,6 +14432,7 @@ async function aDupSettle(){
       if(!p.dupOf || p.dupKeep) continue;
       const par = ids.get(p.dupOf);
       if(p.excluded ? par && !aDupLateEdit(p, par) : !(p.dupBack && par && !par.excluded)) continue;
+      if(!par && !olSure(p.dupOf)){ olPin(p.dupOf); continue; }            // not in the list is not the same as deleted: the cloud is asked first
       const heir = p.excluded && !par ? heirs.get(p.dupOf) : "";
       if(p.excluded && !par && !heir) heirs.set(p.dupOf, p.id);
       await aDupMendTx(p.id, p.dupOf, heir).catch(() => {});
@@ -14109,7 +14478,7 @@ function aNewCards(list, filed){
 }
 // A name that so far only ever came with hidden doubles (a second automation's label): it is not offered as a new card again.
 function aDupOnlyLabel(name){
-  const mine = data.purchases.filter(p => p.card && cardKey(p.card) === cardKey(name));
+  const mine = olHist().filter(p => p.card && cardKey(p.card) === cardKey(name));
   return mine.some(aDupHid) && mine.every(p => p.excluded);
 }
 
@@ -14117,10 +14486,10 @@ function aDupOnlyLabel(name){
 const aDupReal = () => { try{ const a = JSON.parse(aLs("aDupReal") || "[]"); return Array.isArray(a) ? a : []; }catch(e){ return []; } };   // pairs this phone was told are real purchases
 const aDupPairKey = (a, b) => [a.id, b.id].sort().join("|");
 // -> [{ keep, lose, sure }]: sure ones first. Each purchase is in one pair at most.
-function aDupFind(){
+function aDupFind(from){
   const m = aDupMemo;
-  if(m && m.list === data.purchases && m.cards === cards) return m.out;
-  const list = data.purchases.filter(p => aDupFree(p) && p.via === "inbox" && cleanPurchaseBucket(p) && bAmtC(p) > 0 && !String(p.merchant).startsWith("TEST - "))
+  if(!from && m && m.list === data.purchases && m.cards === cards) return m.out;
+  const list = (from || data.purchases).filter(p => aDupFree(p) && p.via === "inbox" && cleanPurchaseBucket(p) && bAmtC(p) > 0 && !String(p.merchant).startsWith("TEST - "))
     .sort((a, b) => (dateOf(a) - dateOf(b)) || (a.id < b.id ? -1 : 1));
   const real = new Set(aDupReal()), used = new Set(), out = [];
   const settled = p => p.possibleRepeat !== undefined && !p.needsReview;   // somebody already looked at its REPEAT? mark
@@ -14128,35 +14497,35 @@ function aDupFind(){
   for(const sure of [true, false]) for(let i = 0; i < list.length; i++) for(let j = i + 1; j < list.length && dateOf(list[j]) - dateOf(list[i]) <= A_LOOSE_MS; j++){
     const a = list[i], b = list[j];
     if(used.has(a.id) || used.has(b.id) || bAmtC(a) !== bAmtC(b) || a.createdBy !== b.createdBy || real.has(aDupPairKey(a, b))) continue;
-    if(sure ? !aDupSure(a, b) || aDupTaken(a, b) : settled(a) || settled(b) || !near(a, b)) continue;
+    if(sure ? !aDupSure(a, b) || aDupTaken(a, b, from) : settled(a) || settled(b) || !near(a, b)) continue;
     const lose = aDupLoser(a, b);
     used.add(a.id); used.add(b.id);
     out.push({ lose, keep: lose === a ? b : a, sure });
   }
-  aDupMemo = { list: data.purchases, cards, out };
+  if(!from) aDupMemo = { list: data.purchases, cards, out };
   return out;
 }
 const aDupWhere = p => (p.card ? "card \u201c" + shortCard(p.card) + "\u201d" : "no card name") + ", in " + (cleanPurchaseBucket(p) === "food" ? "Food" : "Spending");
+const aDupRow = p => { const c = data.purchases.find(x => x.id === p.dupOf); return `<div class="aDupRow"><div><b>${esc(p.merchant || "Unknown shop")} ${money(p.amount)}</b>${c
+    ? `Double of ${esc(c.merchant || "Unknown shop")} ${money(c.amount)}, ${esc(aTapText(dateOf(c)))} (${esc(aDupWhere(c))}). This copy: ${esc(aDupWhere(p))}.` : "The payment it was a double of is not here any more."}</div>
+  <button type="button" class="tiny ghost" data-id="${esc(p.id)}" onclick="aDupUndo(this.dataset.id)" aria-label="Undo: count ${esc(p.merchant || "this")} again">Undo</button></div>`; };
 function aDupRender(){
   const card = document.getElementById("dupTidy"), foot = document.getElementById("dupHid");
   if(!card || !foot) return;
   const pairs = aDupFind(), n = pairs.filter(x => x.sure).length, m = pairs.length - n;
   card.classList.toggle("hidden", !pairs.length);
   if(pairs.length){
-    dupTidyText.innerHTML = (n ? `<b>${n === 1 ? "1 payment was" : n + " payments were"} saved twice,</b> so ${n === 1 ? "it is" : "they are"} counted twice.` : `<b>${m === 1 ? "1 payment" : m + " payments"} may have been saved twice.</b>`) + " Have a look first. Nothing changes until you say so.";
+    dupTidyText.innerHTML = (n ? `<b>${n === 1 ? "1 payment was" : n + " payments were"} saved twice,</b> so ${n === 1 ? "it is" : "they are"} counted twice.` : `<b>${m === 1 ? "1 payment" : m + " payments"} may have been saved twice.</b>`) + " Have a look first. Nothing changes until you say so." + olMore();
     dupTidyBtn.textContent = n ? "Remove doubles" : "Have a look";
   }
-  // the small line under the list: this pay cycle's hidden doubles, else the older ones
+  // the small line under the list: this pay cycle's hidden doubles, else the last one's (older ones are in the list of their own pay cycle)
   const mine = data.purchases.filter(p => aDupHid(p) && cleanPurchaseBucket(p) === (entriesBucket === "spending" ? "spending" : "food") && (!entriesCategory || p.category === entriesCategory)).sort(newestFirst);
-  const now = inCycle(mine), old = mine.filter(p => !now.includes(p)), count = now.length || old.length, word = (k, o) => k + (o ? " older" : "") + (k === 1 ? " double" : " doubles") + " hidden.";
+  const last = cycleRange(-1), now = inCycle(mine), old = inRange(mine, last.s, last.e), count = now.length || old.length, word = (k, o) => k + (k === 1 ? " double" : " doubles") + " hidden" + (o ? " in the last pay cycle." : ".");
   foot.classList.toggle("hidden", !count);
   if(!count) aDupShow = false;
-  const row = p => { const c = data.purchases.find(x => x.id === p.dupOf); return `<div class="aDupRow"><div><b>${esc(p.merchant || "Unknown shop")} ${money(p.amount)}</b>${c
-    ? `Double of ${esc(c.merchant || "Unknown shop")} ${money(c.amount)}, ${esc(aTapText(dateOf(c)))} (${esc(aDupWhere(c))}). This copy: ${esc(aDupWhere(p))}.` : "The payment it was a double of is not here any more."}</div>
-    <button type="button" class="tiny ghost" data-id="${esc(p.id)}" onclick="aDupUndo(this.dataset.id)" aria-label="Undo: count ${esc(p.merchant || "this")} again">Undo</button></div>`; };
   const html = !count ? "" : `<button type="button" class="aLinkBtn" aria-expanded="${aDupShow}" onclick="aDupToggle()">${word(count, !now.length)} ${aDupShow ? "Close" : "See"}</button>`
-    + (aDupShow ? `<div>The same tap came in twice, so only one is counted. If one was a real second payment, tap Undo.</div>` + (now.length ? now : old).slice(0, 100).map(row).join("")
-      + (now.length && old.length ? `<div>${word(old.length, true)}</div>` + old.slice(0, 100).map(row).join("") : "") : "");
+    + (aDupShow ? `<div>The same tap came in twice, so only one is counted. If one was a real second payment, tap Undo.</div>` + (now.length ? now : old).slice(0, 100).map(aDupRow).join("")
+      + (now.length && old.length ? `<div>${word(old.length, true)}</div>` + old.slice(0, 100).map(aDupRow).join("") : "") : "");
   if(foot._h !== html){ foot._h = html; foot.innerHTML = html; }
 }
 window.aDupToggle = function(){ aDupShow = !aDupShow; aDupRender(); }
@@ -14396,7 +14765,7 @@ function aAmtText(t){
 
 // Home: the Apple Pay card
 function renderPayCard(){
-  const pay = data.purchases.filter(p => p.source === "applepay" && !String(p.merchant).startsWith("TEST - "));
+  const pay = olHist().filter(p => p.source === "applepay" && !String(p.merchant).startsWith("TEST - "));
   const last = pay.length ? Math.max(...pay.map(dateOf)) : 0;
   // Entries only lists the current pay cycle: older flagged purchases have their own list (aold)
   const review = inCycle(data.purchases).filter(p => p.needsReview && !p.excluded && cleanPurchaseBucket(p)).length;
@@ -14486,6 +14855,7 @@ window.aClearMark = function(id){
   const p = data.purchases.find(x => x.id === id);
   if(!p) return;
   write(setDoc(familyItem("purchases", id), { needsReview: false, possibleRepeat: false, checkWhy: "", ...stamp() }, { merge: true }));
+  olFix(id, { ...p, needsReview: false, possibleRepeat: false, ...stamp() });
   notify("Mark cleared.");
 }
 function aRenderOldScreen(){
@@ -14501,6 +14871,34 @@ function aRenderOldScreen(){
 }
 V14_SCREENS.aplog = { title: "Apple Pay log", render: aRenderLogScreen };
 V14_SCREENS.aold = { title: "Older purchases to check", render: aRenderOldScreen };
+// ----- the purchases of one pay cycle, however old (from the recap)
+function olSay(st){
+  return st === "load" ? `<div class="olMsg" role="status">Getting this pay cycle...</div>`
+    : st === "fail" ? `<div class="olMsg" role="alert"><span>Couldn't get this pay cycle. Check your signal and try again.</span><button type="button" class="ghost" onclick="olAgain()">Try again</button></div>`
+    : `<div class="olMsg" role="status">No signal. This shows what is saved on this phone, so some may be missing.</div>`;
+}
+window.olOlder = function(){ recapOffset = -1; showScreen("ollist"); };
+function olListRender(){
+  const { s, e } = cycleRange(recapOffset), st = olCycle(recapOffset), all = inRange(data.purchases, s, e).filter(p => cleanPurchaseBucket(p)).sort(newestFirst);
+  const list = all.filter(p => !aDupHid(p)), hid = all.filter(aDupHid), sum = bSpend(s, e), days = [];
+  for(const p of st === "load" || st === "fail" ? [] : list){
+    const h = dayHeading(new Date(dateOf(p)));
+    if(!days.length || days[days.length - 1].h !== h) days.push({ h, items: [] });
+    days[days.length - 1].items.push(p);
+  }
+  const html = `<div class="card"><div class="olHead"><button type="button" class="ghost" aria-label="Older pay cycle" onclick="recapStep(-1)"${recapOffset <= -24 ? " disabled" : ""}><svg class="ic" aria-hidden="true"><use href="#i-chev-l"/></svg></button>
+      <div><b>${withYear(fmtDate(s), s)} – ${withYear(fmtDate(e), e)}</b><div class="small">${st === "load" || st === "fail" ? "&nbsp;" : money(sum.cents / 100) + " in " + insN(sum.list.length, "purchase")}</div></div>
+      <button type="button" class="ghost" aria-label="Newer pay cycle" onclick="recapStep(1)"${recapOffset === 0 ? " disabled" : ""}><svg class="ic" aria-hidden="true"><use href="#i-chev-r"/></svg></button></div>
+    ${st ? olSay(st) : !all.length ? `<div class="olMsg">Nothing was recorded in this cycle.</div>` : ""}
+    ${days.map(d => `<div class="olDay"><span>${d.h}</span>${d.items.length > 1 ? `<span>${money(bSumC(counted(d.items)) / 100)}</span>` : ""}</div><div class="dayRows">` + d.items.map(p => itemRowHtml({
+      excluded: p.excluded, tile: categoryChip(p.category, cleanPurchaseBucket(p)), name: esc(p.merchant || "Unknown shop"), amount: bAmtCell(p), note: reviewNote(p),
+      meta: excludedBadge(p) + esc(p.category || "Other") + (p.card ? ` · <span title="${esc(p.card)}">${esc(shortCard(p.card))}</span>` : ""),
+      actions: excludeButton("purchases", p) + editButton("editPurchase", p.id) + deleteButton("purchases", p.id) })).join("") + "</div>").join("")}
+    ${hid.length && days.length ? `<div class="olDay"><span>${hid.length === 1 ? "1 double" : hid.length + " doubles"} hidden</span></div><div class="olHid">` + hid.map(aDupRow).join("") + "</div>" : ""}
+    ${recapOffset <= -24 ? `<div class="olMsg">Older ones are in your spreadsheet.</div>` : ""}</div>`;
+  if(ollistBody._h !== html){ ollistBody._h = html; ollistBody.innerHTML = html; }
+}
+V14_SCREENS.ollist = { title: "Older purchases", render: olListRender };
 V14_ALWAYS.push(() => { try{ aLogStart(); aLoadWatch(); aHandNoteSync(); }catch(e){ console.warn("Apple Pay (a):", e && e.message); } });
 window.aShowAllHeld = function(on){ aHeldAll = !!on; render(); }
 window.aPay = { payWhen, payAmountRead, aParseTap, findCard };   // for tests
@@ -14637,6 +15035,7 @@ function bWriteItem(col, id, doc, o){
   const w = typeof FSX.updateDoc === "function" ? FSX.updateDoc(ref, out) : fsSetDoc(ref, out, { merge:true });
   const p = Promise.resolve(w).then(() => true, e => { if(bNotFound(e)){ if(!o.quiet && o.readd){ const ask = () => bGoneAsk(col, id, o.readd, o.then); if(o.late) setTimeout(ask, o.late); else ask(); } return false; } throw e; });   // late: a screen change in the same tap is finished first
   write(p);
+  if(col === "purchases"){ const was = data.purchases.find(x => x.id === id); if(was) olFix(id, { ...was, ...doc }); }
   if(plan){ try{ whLogEdit(plan); }catch(e){} }
   return p;
 }
@@ -14678,7 +15077,7 @@ function bGonePurchase(id, payload, original, done){
 }
 function bWritePurchase(id, payload, original){
   const readd = original ? (() => { const { id:_i, ...rest } = original; return { ...rest, ...payload }; })() : null;
-  return bWriteItem("purchases", id, payload, { merge: true, readd, late: 400 });
+  return bWriteItem("purchases", id, payload, { merge: true, readd, late: 400, here: !!original || undefined });
 }
 
 // ----- the Add Purchase form keeps what was typed for two minutes when you leave it by Back or a tab switch
@@ -14954,10 +15353,10 @@ function wNameGuess(name){
   return hit.length === 1 ? { who: hit[0], why: "Its name says " + captureName(hit[0]) + "." } : null;
 }
 function wHistory(){
-  const sig = (data.purchases || []).length + "|" + (cards || []).length + "|" + ((data.purchases || [])[0] || {}).id;
+  const all = olHist(), sig = all.length + "|" + (cards || []).length + "|" + (all[0] || {}).id + "|" + ol.fullOk;
   if(wHist && sig === wHistSig) return wHist;
   const per = new Map(), memo = new Map();
-  for(const p of data.purchases || []){
+  for(const p of all){
     const who = acCapturedBy(p); if(!who) continue;
     const c = wCardOf(p, memo); if(!c) continue;
     const k = cardKey(c.name);
@@ -14968,7 +15367,7 @@ function wHistory(){
   for(const [k, m] of per){
     if(m.n < 3) continue;
     const top = Object.keys(m.by).sort((a, b) => m.by[b] - m.by[a])[0];
-    if(m.by[top] / m.n >= 0.9) out.set(k, { who: top, why: (m.by[top] === m.n ? "Only " : "Mostly ") + acPoss(top) + " phone has used it (" + m.by[top] + " of " + m.n + ")." });
+    if(m.by[top] / m.n >= 0.9) out.set(k, { who: top, why: (m.by[top] !== m.n ? "Mostly " : ol.fullOk ? "Only " : "Lately only ") + acPoss(top) + " phone has used it (" + m.by[top] + " of " + m.n + ")." });
   }
   wHist = out; wHistSig = sig;
   return out;
@@ -15932,7 +16331,7 @@ function maLev1(a, b){
 }
 function maHistShops(){
   const m = new Map();
-  for(const p of data.purchases || []){
+  for(const p of olHist()){
     const name = String(p.merchant ?? "").trim();
     if(!name || name === "Unknown" || name.startsWith("TEST - ") || !cleanPurchaseBucket(p) || aDupHid(p)) continue;
     const k = qaKey(name);
@@ -16000,7 +16399,7 @@ function maResolveShop(text){
 }
 function maShopItems(name){
   const k = qaKey(name);
-  return (data.purchases || []).filter(p => qaKey(p.merchant) === k && !p.excluded && cleanPurchaseBucket(p) && Number.isFinite(bAmtC(p)) && bAmtC(p) > 0);
+  return olHist().filter(p => qaKey(p.merchant) === k && !p.excluded && cleanPurchaseBucket(p) && Number.isFinite(bAmtC(p)) && bAmtC(p) > 0);
 }
 function maMedianC(arr){
   const a = arr.slice().sort((x, y) => x - y), n = a.length;
@@ -16205,6 +16604,22 @@ function maRunSpent(ex, over){
     }else shopName = maTitle(text);
   }
   if(f.shops){ const names = [...f.shops]; const e = maHistShops().find(x => qaKey(x.name) === names[0]); if(e) shopName = e.name; }
+  // compared with the same stretch before (a week or a cycle)
+  let prev = null;
+  if(rg.kind === "week") prev = { s: maAddDays(rg.s, -7), e: maAddDays(rg.e, -7), name: rg.label === "this week" ? "Same days last week" : "The week before" };
+  else if(rg.kind === "cycle0" && rg.label === "this cycle"){ const lc = cycleRange(-1); prev = { s: lc.s, e: new Date(lc.s.getTime() + (Date.now() - currentCycleStart().getTime())), name: "Same point last cycle" }; }
+  else if(rg.kind === "cycle1"){ const s0 = getAdjustedPayday(rg.s.getFullYear(), rg.s.getMonth() - 1); prev = { s: s0, e: rg.s, name: "The cycle before" }; }
+  // older than what is loaded: it is fetched first, and there is no figure without it (without only the comparison, that line is left out)
+  const from = Math.min(rg.s, prev ? prev.s : Infinity);
+  if(!olCovers(from)){
+    if(!ex.olDone){
+      const wait = maCard({ kind: "ask", label: maLab("One moment"), lines: ["One moment. Getting your older purchases..."] });
+      olOpen(from).then(() => { ex.olDone = true; if(ma.open && ma.card === wait) maRunWith(ma.parsed, over); });   // a newer question has its own card: this one is not drawn over it
+      return wait;
+    }
+    if(!olCovers(rg.s.getTime())) return maCard({ kind: "nope", label: maLab("Sorry"), lines: ["I couldn't get your purchases from before " + shortDate(new Date(ol.from)) + ", so I won't guess a total. Try again when you have signal."] });
+    prev = null;
+  }
   const sp = bSpend(rg.s, rg.e);
   const rows = maFilterSpend(sp.list, f);
   const totalC = maSum(rows);
@@ -16225,8 +16640,10 @@ function maRunSpent(ex, over){
   }
   if(!rows.length){
     let line = "Nothing " + (shopName ? "at " + shopName + " " : (f.category || f.fuel || f.bucket) ? "on " + (f.category || (f.fuel ? "Fuel" : maBname(f.bucket))) + " " : "spent ") + rg.label + ".";
-    const later = (data.purchases || []).filter(p => !p.excluded && cleanPurchaseBucket(p) && dateOf(p) < rg.s.getTime() && maFilterSpend([p], f).length).sort(newestFirst)[0];
-    if(later && (f.shops || f.category || f.fuel)) line += " Last time was " + shortDate(new Date(dateOf(later))) + " (" + money(later.amount) + ").";
+    const same = olHist().filter(p => !p.excluded && cleanPurchaseBucket(p) && maFilterSpend([p], f).length).sort(newestFirst), later = same.find(p => dateOf(p) < rg.s.getTime());
+    // the memory surely has the newest at a shop, and everything of its last 130 days: anything else could be the wrong day, so then it is not said
+    const sure = later && (olCovers(dateOf(later)) || (ol.mem && dateOf(later) >= ol.mem.at - OL_ALL_DAYS * OL_DAY) || (later === same[0] && !f.person && !f.bucket && !f.category && !f.fuel));
+    if(sure && (f.shops || f.category || f.fuel)) line += " Last time was " + shortDate(new Date(dateOf(later))) + " (" + money(later.amount) + ").";
     return maCard({ label, big: "$0.00", lines: [line, personLine].filter(Boolean), foot: foot.join(". "), actions: act });
   }
   const lines = [], back = rows.filter(p => bAmtC(p) < 0).length, nTx = recapCount({ buys: rows.length - back, refunds: back });   // counted as the recap does
@@ -16235,11 +16652,6 @@ function maRunSpent(ex, over){
     const top = rows.slice().sort((a, b) => bAmtC(b) - bAmtC(a))[0];
     lines.push(nTx + ". Biggest: " + maClip(top.merchant || "Unknown", 30) + " " + money(top.amount) + ".");
   }
-  // compared with the same stretch before (a week or a cycle)
-  let prev = null;
-  if(rg.kind === "week") prev = { s: maAddDays(rg.s, -7), e: maAddDays(rg.e, -7), name: rg.label === "this week" ? "Same days last week" : "The week before" };
-  else if(rg.kind === "cycle0" && rg.label === "this cycle"){ const lc = cycleRange(-1); prev = { s: lc.s, e: new Date(lc.s.getTime() + (Date.now() - currentCycleStart().getTime())), name: "Same point last cycle" }; }
-  else if(rg.kind === "cycle1"){ const s0 = getAdjustedPayday(rg.s.getFullYear(), rg.s.getMonth() - 1); prev = { s: s0, e: rg.s, name: "The cycle before" }; }
   if(prev){
     const pc = maSum(maFilterSpend(bSpend(prev.s, prev.e).list, f)), diff = totalC - pc;
     if(pc > 0) lines.push(prev.name + ": " + maM(pc) + (diff === 0 ? " (the same)" : " (" + maM(Math.abs(diff)) + (diff < 0 ? " less)" : " more)")));
@@ -16584,7 +16996,7 @@ function maClassify(d, hint){
   const noun = maNounOf(merchantWords(shop));
   const rule = shop ? shopRule(shop, () => true) : null;
   if(hist && cleanPurchaseBucket(hist)){ bucket = cleanPurchaseBucket(hist); category = hist.category; }
-  else if(rule){ const c = classifyPay(shop, data.purchases, null); bucket = c.bucket; category = c.category; }
+  else if(rule){ const c = classifyPay(shop, olHist(), null); bucket = c.bucket; category = c.category; }
   else if(noun){ bucket = noun.bucket; category = noun.category; }
   else{ bucket = "spending"; category = "Other"; d.unknown = true; }
   if(hint.category && (hint.bucket === "food")){ bucket = "food"; category = hint.category; d.unknown = false; }
@@ -17252,7 +17664,7 @@ function mbSigBill(){
 // A phone that normally sends a lot has gone quiet: more than 48 hours AND more than 2.5 times its usual longest gap.
 function mbQuietList(){
   const now = Date.now(), cut = now - 60 * MB_DAY, by = {};
-  for(const p of data.purchases || []){
+  for(const p of olHist()){
     const w = acCapturedBy(p); if(!w || !CAPTURE_WHO.includes(w) || aDupHid(p)) continue;
     if(String(p.merchant ?? "").startsWith("TEST - ")) continue;
     const t = dateOf(p); if(!Number.isFinite(t) || t < cut || t > now + MB_DAY) continue;
@@ -17322,6 +17734,7 @@ function mbSigSoon(){
 function mbSigPart(){
   if(workspace !== "main") return null;
   const q = bcPartNext(); if(!q) return null;
+  olKeep(q.p, q.e);
   return { id: "part", score: 90, title: "Is " + acTrim(q.p.merchant || "this purchase", 40) + " " + money(q.p.amount) + " part of the " + money(q.e.amount) + " unlisted spending?",
     body: "It came in after your " + maBname(cleanPurchaseBucket(q.e)) + " balance check. Tap Yes if it is, so it is not counted twice.", cta: "Yes", pid: q.p.id, eid: q.e.id, sigKey: "part:" + q.p.id };
 }
@@ -17729,7 +18142,7 @@ function mcModeOf(list, pick, order){   // most common value, ties go to whichev
 
 // ----- 1. Usuals: the shops this family keeps going back to, and what they usually spend there
 function mcUsuals(){
-  const list = data.purchases, who = devicePerson(), dk = localDateValue(new Date());
+  const list = olHist(), who = devicePerson(), dk = localDateValue(new Date());
   const m = mc.memoU;
   if(m && m.list === list && m.n === list.length && m.who === who && m.dk === dk) return m.out;
   const now = Date.now(), cut = now - 120 * 86400000, wd = new Date().getDay(), g = new Map(), out = [];
@@ -17816,7 +18229,7 @@ function mcSortModel(){
     (p.possibleRepeat ? need : items).push(p);   // a possible repeat needs a person: never filed in bulk
   }
   const ids = new Set(items.map(p => p.id)), hist = [], by = new Map();
-  for(const p of items.length ? data.purchases : []){   // the history is only needed when there is something to sort
+  for(const p of items.length ? olHist() : []){   // the history is only needed when there is something to sort
     if(ids.has(p.id) || p.needsReview || p.excluded || !cleanPurchaseBucket(p)) continue;
     const s = String(p.merchant ?? "").trim();
     if(!s || s === "Unknown" || s.startsWith("TEST - ")) continue;
@@ -17970,7 +18383,7 @@ window.mcPick = function(id, b){
   const r = mcSortModel().rows.find(x => x.id === id);
   if(!r){ notify("That one was already sorted."); return; }
   let cat = r.cat;
-  if(r.bucket !== b || r.conf < 2){ cat = classifyPay(r.name, data.purchases.filter(p => p.id !== id && !p.needsReview), b).category; if(!QA_CATS[b].includes(cat)) cat = b === "food" ? "Groceries" : "Other"; }
+  if(r.bucket !== b || r.conf < 2){ cat = classifyPay(r.name, olHist().filter(p => p.id !== id && !p.needsReview), b).category; if(!QA_CATS[b].includes(cat)) cat = b === "food" ? "Groceries" : "Other"; }
   mcFile([{ id, bucket: b, category: cat }]);
 };
 // Files the picks. Each one is checked against the live data first: anything fixed or deleted on another phone is skipped and said so.
@@ -18023,7 +18436,7 @@ document.addEventListener("keydown", e => {
 // ----- 3. Gentle double-check in Quick add: catches 1420 typed for 142.0, and the same thing added twice. Never a block.
 function mcCheck(shop, amount){
   const key = qaKey(shop), cents = mcCents(amount), now = Date.now(), who = devicePerson();
-  const mine = data.purchases.filter(p => mcReal(p) && qaKey(p.merchant) === key).sort(newestFirst);
+  const mine = olHist().filter(p => mcReal(p) && qaKey(p.merchant) === key).sort(newestFirst);
   if(!mine.length) return null;
   if(!mc.skipDup){
     for(const p of mine){
@@ -18672,7 +19085,7 @@ function exApplyFilter(){
   const rows = list.querySelector(".ds-swipe");
   if(rows && !any){
     if(!none){ none = document.createElement("div"); none.id = "exNone"; none.className = "ex-none"; list.appendChild(none); }
-    none.innerHTML = DS.empty({ art: "sparkle", tone: exRgbOf(entriesBucket === "spending" ? "spending" : "food"), title: "Nothing matches that.", text: "Try a shorter word, or clear the filter." });
+    none.innerHTML = DS.empty({ art: "sparkle", tone: exRgbOf(entriesBucket === "spending" ? "spending" : "food"), title: "Nothing matches that.", text: "This looks in this pay cycle only. Try a shorter word, or clear the filter." });
   }else if(none) none.remove();
   const f = document.getElementById("exFind"); if(f){ f.classList.toggle("is-on", !!(exQ || exCat)); f.hidden = !list.querySelector(".ds-swipe"); }
 }
@@ -18787,7 +19200,7 @@ function exRecap(){
       ${cats.length ? `<div class="recapSection ex-where"><h3>Where it went</h3><div class="ex-where__grid">${donut}<div class="ex-where__list">${catRows}</div></div></div>` : ""}
       <div class="recapFacts">${facts}</div>
       ${cmp}`;
-    const sig = [recapOffset, spent, budget, r.count, r.buys, String(r.topShop), r.topShopVisits, r.cats.length, r.cats.map(c => c.join(":")).join(","), r.bad, r.savings, r.onceOff].join("|");
+    const sig = [recapOffset, spent, budget, r.count, r.buys, String(r.topShop), r.topShopVisits, r.cats.length, r.cats.map(c => c.join(":")).join(","), r.bad, r.savings, r.onceOff, cmp ? prevSpent : ""].join("|");
     DS.mount(body, html, sig);
   }catch(e){ console.warn("ex recap:", e && e.message); }
 }
@@ -19742,6 +20155,12 @@ const bcCheck = guarded(async function(){
     if(!auth.currentUser || currentScreen !== "bal" || workspace !== "main" || bc.result) return;
     const a = bcAcct(bc.acct), nowEl = document.getElementById("bcNow"), addEl = document.getElementById("bcAdd");
     if(!nowEl) return;
+    const last = bc.checks[a.k];
+    if(last && !olCovers(last.at - OL_DAY)){                                 // a check from long ago: what was spent since then is fetched first
+      notify("One moment. Getting your older purchases...");
+      if(!(await olOpen(last.at - OL_DAY))){ bc.err = "Couldn't get your older purchases. Try again when you have signal."; return bcRender(); }
+      if(currentScreen !== "bal" || workspace !== "main" || bc.result || bc.acct !== a.k || document.getElementById("bcNow") !== nowEl) return;
+    }
     if(!bc.known) return notify("Still loading. Try again in a moment.");   // never decide "first check" before the saved checks have been read, or this phone could overwrite the other phone's starting point
     const nowV = qaParseAmount(nowEl.value);
     if(!(nowV >= 0) || nowV >= 1e9){ bc.err = "Type the balance your bank app shows, like 482.10."; bcRender(); try{ nowEl.focus({ preventScroll:true }); }catch(e){} return; }
@@ -19802,8 +20221,8 @@ window.bcSkip = function(){ bc.result = null; bc.err = ""; goBack(); };
 // ----- a purchase that turns up after its money was filed as unlisted spending: it counts at once, and the Now card asks if it is the same money.
 // Two additive fields on the purchase hold the answer: bcPart ("no", or the id of the unlisted entry it came off) and bcPartC (the cents taken off).
 // Entries filed before v14.27 do not say which two checks they lie between, so nothing is asked about those.
-function bcPartNext(){
-  const all = data.purchases || [], live = p => !p.excluded && bAmtC(p) > 0;
+function bcPartNext(from){
+  const all = from || data.purchases || [], live = p => !p.excluded && bAmtC(p) > 0;
   const filed = all.filter(e => e.source === "balance" && String(e.id).startsWith("bc_") && live(e) && e.bcFrom > 0 && e.bcTo > e.bcFrom);
   if(!filed.length) return null;
   const memo = new Map(), made = p => { const d = toDateMaybe(p.createdAt); return d ? d.getTime() : 0; };
@@ -19813,7 +20232,7 @@ function bcPartNext(){
     const at = dateOf(p), t = made(p), e = filed.find(x => cleanPurchaseBucket(x) === cleanPurchaseBucket(p) && t > x.bcTo && at <= x.bcTo && (at > x.bcFrom || bcLateDay(p, x.bcFrom)));
     if(!e || (best && best.t <= t)) continue;
     const c = wCardOf(p, memo);
-    if((c && c.tag === "ignore") || aDupKids(p.id).some(k => k.bcPart)) continue;
+    if((c && c.tag === "ignore") || aDupKids(p.id, all).some(k => k.bcPart)) continue;
     best = { p, e, t };
   }
   return best;
@@ -20521,6 +20940,7 @@ V14_HOME_RENDERERS.push(bcRenderHome);
     L.push("Last cloud update: " + (f.lastData ? clock(f.lastData) : "none yet") + "; last fully synced: " + (f.lastSynced ? clock(f.lastSynced) : "none yet"));
     L.push("Budget tab: " + f.workspace + "; screen: " + f.screen);
     L.push("Counts: " + Object.keys(f.counts).map(k => k + " " + f.counts[k]).join(", "));
+    L.push("Purchases in the cloud at the last count: " + (ol.mem ? ol.mem.total : "not known") + "; " + (ol.full ? "all loaded" : "this cycle and the last one loaded"));
     L.push("Draw time: average " + f.avg + " ms, slowest " + f.max + " ms; slow moments: " + f.long + (f.longMax ? " (longest " + f.longMax + " ms)" : ""));
     L.push("Storage: " + (f.storage || "unknown") + "; settings on phone " + bytes(f.local));
     L.push("Large text: " + (f.large ? "on" : "off") + "; offline helper: " + f.sw);
@@ -20574,7 +20994,7 @@ V14_HOME_RENDERERS.push(bcRenderHome);
     h += '<div class="cxCard"><h3>Syncing</h3>' + row("Connection", f.online ? "Online" : "Offline", f.online ? "isOk" : "isWarn") + row("Sync line", f.sync || "Waiting")
       + row("Waiting to sync", f.pending ? waitingText() : "Nothing", f.pending ? "isWarn" : "isOk")
       + row("Last cloud update", f.lastData ? when(f.lastData) : "Not yet") + row("Last fully synced", f.lastSynced ? when(f.lastSynced) : "Not yet") + "</div>";
-    h += '<div class="cxCard"><h3>Your data</h3>' + row("Purchases", String(f.counts.purchases)) + row("Income items", String(f.counts.income + f.counts.onceOff))
+    h += '<div class="cxCard"><h3>Your data</h3>' + row("Purchases loaded now", f.counts.purchases.toLocaleString("en-AU")) + (ol.mem ? row("Safe in the cloud (last count)", ol.mem.total.toLocaleString("en-AU")) : "") + row("Income items", String(f.counts.income + f.counts.onceOff))
       + row("Fixed debits", String(f.counts.fixed)) + row("Future bills items", String(f.counts.future)) + row("South Africa items", String(f.counts.south)) + row("Cards", String(f.counts.cards))
       + row("Saved on this phone", f.storage || bytes(f.local)) + "</div>";
     h += '<div class="cxCard"><h3>Speed</h3>' + row("Screen draw (average)", f.avg ? f.avg + " ms" : "Not measured yet") + row("Slowest draw", f.max ? f.max + " ms" : "–")
