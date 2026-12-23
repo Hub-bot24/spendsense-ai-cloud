@@ -3690,6 +3690,8 @@ body.maLock{overflow:hidden}
 .mbCta{flex:1;min-height:52px;margin:0}
 .mbNot{width:auto;flex:0 0 auto;min-height:52px;margin:0;padding:0 16px;background:transparent;box-shadow:none;color:var(--text-2);font-size:var(--fs-body);font-weight:600}
 .mbNot:active{background:var(--press)}
+.mbPart{display:flex;gap:8px}
+.mbPart button{flex:1;margin:0;min-width:64px}
 .mbRest{margin-top:12px;border-top:1px solid var(--hairline)}
 .mbRow{display:flex;align-items:center;gap:12px;min-height:60px;padding:10px 0;border-bottom:1px solid var(--hairline)}
 .mbRow:last-child{border-bottom:0;padding-bottom:0}
@@ -5658,8 +5660,8 @@ body.bxLoading #heroCard::after,body.bxLoading .bucketCard::after{content:"";pos
   .bxTick{animation:bxTick .55s var(--ease-spring) both}
   #bxPtr .bxSpin.go{animation:bxSpin .8s linear infinite}
   body.bxLoading #heroCard::after,body.bxLoading .bucketCard::after{animation:bxShim 1.3s ease-in-out infinite}
-  body[data-bx-dir="fwd"] #mainApp>section:not(.hidden){animation:bxInFwd .3s var(--ease) both}
-  body[data-bx-dir="back"] #mainApp>section:not(.hidden){animation:bxInBack .28s var(--ease) both}
+  body[data-bx-dir="fwd"] #mainApp>section:not(.hidden){animation:bxInFwd .3s var(--ease) backwards;isolation:isolate}   /* not "both": a transform left behind ties the floating + Add button to the page. isolate keeps the screen under the Main/Second switch, as before */
+  body[data-bx-dir="back"] #mainApp>section:not(.hidden){animation:bxInBack .28s var(--ease) backwards;isolation:isolate}
   .sheet{animation:bxSheet .42s var(--ease-spring) both}
   .bxArt .gl{stroke-dasharray:140;stroke-dashoffset:140;animation:bxDraw .9s var(--ease) .1s forwards}
 }
@@ -5979,6 +5981,10 @@ body[data-wsx="second"] .hbThumb{background:linear-gradient(135deg,#B197FC,#F0AB
 #home.hbOn #fuelCard.noBudget .trackMain{padding-right:54px;margin-top:4px}
 #home.hbOn .hbOf .budgetEdit{flex:0 0 auto}   /* never squeezed: its tap area must stay 44px */
 #home.hbOn #fuelCard:not(.noBudget) .hbOf .budgetEdit{margin-left:1px}
+/* over the Fuel budget, or a long amount: the figure and the pencil; "of $200" would not fit beside them */
+#home.hbOn #fuelCard.noOf .hbOf{font-size:0;gap:0}
+#fuelCard .hbC{display:none}   /* "of $200", not "of $200.00": it must not touch the word "left" */
+#home.hbOn #fuelCard:not(.noBudget) .trackLeft{flex:0 0 auto}
 /* narrow phone, or Large text: the amount and the pencil stay, "of $200" goes (it is on the Fuel screen) */
 html.xcLarge #home.hbOn #fuelCard .hbOf{font-size:0;gap:0}
 @media (max-width:380px){#home.hbOn #fuelCard .hbOf{font-size:0;gap:0}}
@@ -5994,6 +6000,12 @@ button.budgetEdit::after,#home button.budgetEdit::after{inset:-9px;width:auto;he
 button.budgetEdit,#home button.budgetEdit{z-index:1}
 html.xcLarge .wSeg:not(.wWide) button{font-size:15px;padding:4px}   /* names stay on one line */
 @media (max-width:389px){.wSeg:not(.wWide) button{font-size:var(--fs-foot);padding:4px}}
+/* v14.27: the title is never cut inside a word; the login page says the name once and has no box edge */
+.appTitleWrap h1 #appTitle{overflow-wrap:normal;word-break:normal;padding-bottom:.14em;margin-bottom:-.14em}   /* the padding keeps the tail of the g; the margin keeps the layout */
+body.loggedOut .appTitleWrap,body.loggedOut.loggedOut #bxToday.on,body.loggedOut #dsBar{display:none}   /* after Logout no family figure stays on the login page. A class, not body:has(): that one made every redraw twice as slow */
+#loginScreen:not(.hidden){background:none}
+.cxBtns #cxCheckBtn,.cxBtns #cxDiagBtn{white-space:nowrap;padding:0 8px;font-size:var(--fs-body)}   /* one line each */
+:is(#debit,#future,#south,#budget) .formBlock[data-chg]::before{content:attr(data-chg);overflow-wrap:anywhere}
 /* Entries: the rows slide under a solid bar, and a line that is too long ends in dots */
 body[data-screen="entries"]:not([data-screen="home"]) .appBar{background:rgba(var(--bg-rgb),.98)}
 #entries .feedDay{background:none}
@@ -6343,7 +6355,7 @@ body[data-screen="entries"]:not([data-screen="home"]) .appBar{background:rgba(va
         <div class="cxVer" id="cxVer">
           <div class="cxVerTop"><div><div class="cxVerLbl">Version</div><div class="cxVerBig" id="cxVerBig"></div></div><span class="cxVerStat" id="cxVerStat">Installed</span></div>
           <div class="small cxVerMsg" id="cxVerMsg" role="status" aria-live="polite">The app checks for updates each time you open it.</div>
-          <div class="cxBtns"><button type="button" id="cxCheckBtn" onclick="cxCheckUpdates(true)">Check for updates</button><button type="button" class="ghost" id="cxDiagBtn" onclick="showScreen('cxdiag')">Diagnostics</button></div>
+          <div class="cxBtns"><button type="button" id="cxCheckBtn" onclick="cxCheckUpdates(true)">Check now</button><button type="button" class="ghost" id="cxDiagBtn" onclick="showScreen('cxdiag')">Diagnostics</button></div>
           <div class="cxSwRow"><div><b id="cxLargeLbl">Large text</b><div class="small">Bigger writing across the app. Only on this phone.</div></div><button type="button" class="cxSw ghost" id="cxLargeBtn" role="switch" aria-checked="false" aria-labelledby="cxLargeLbl" onclick="cxToggleLarge()"></button></div>
         </div>
         <!-- @@V14-APPSTATUS -->
@@ -6408,7 +6420,7 @@ body[data-screen="entries"]:not([data-screen="home"]) .appBar{background:rgba(va
         <div class="small">Open only when income changes. Press Edit to update an amount without deleting the item.</div>
         <div id="incomeList"></div>
         <div class="formBlock">
-          <label for="incomeName">Name</label><input id="incomeName" placeholder="Joel Salary">
+          <label for="incomeName">Name</label><input id="incomeName" placeholder="Salary">
           <label for="incomeAmount">Amount</label><input id="incomeAmount" type="number" inputmode="decimal" step="1" placeholder="4300">
           <div id="acFrom-income"></div><button id="incomeSaveBtn" onclick="saveIncomeItem()" style="margin-top:18px">Save Income Item</button><button id="incomeCancelEditBtn" class="ghost hidden" onclick="cancelIncomeEdit()">Cancel Edit</button>
         </div>
@@ -6560,7 +6572,7 @@ body[data-screen="entries"]:not([data-screen="home"]) .appBar{background:rgba(va
       </div>
 
       <div class="card">
-        <h2>Savings Entry</h2>
+        <h2 id="savingEntryHead">Savings Entry</h2>
         <label for="savingEntryType">Type</label>
         <select id="savingEntryType">
           <option>Savings Deposit</option>
@@ -6685,12 +6697,21 @@ body[data-screen="entries"]:not([data-screen="home"]) .appBar{background:rgba(va
 
       <div class="card" id="capStep1">
         <div class="cardTitle"><span class="icon tone-ok"><svg class="ic" viewBox="0 0 24 24"><circle cx="8" cy="12" r="3.4"/><path d="M11.4 12H21M17.5 12v3M20.5 12v2"/></svg></span><div class="cardTitleText"><h2>1. Make the codes</h2><div class="small">One secret code for each person's phone.</div></div></div>
-        <div class="small">A lost phone is switched off alone by changing its code. The names are only labels.</div>
+        <div class="small">The names are only labels.</div>
         <div class="capPerson"><label for="capName_joel">Person 1</label><div class="capNameRow"><input id="capName_joel" maxlength="20" autocomplete="off" autocapitalize="words" enterkeyhint="done" onchange="capSaveName()"><button class="tiny ghost hidden" id="capNew_joel" onclick="makeCodes('joel')">New code</button></div></div>
           <div class="capPerson"><label for="capName_acama">Person 2</label><div class="capNameRow"><input id="capName_acama" maxlength="20" autocomplete="off" autocapitalize="words" enterkeyhint="done" onchange="capSaveName()"><button class="tiny ghost hidden" id="capNew_acama" onclick="makeCodes('acama')">New code</button></div></div>
           <div class="capPerson"><label for="capName_third">Person 3</label><div class="capNameRow"><input id="capName_third" maxlength="20" autocomplete="off" autocapitalize="words" enterkeyhint="done" onchange="capSaveName()"><button class="tiny ghost hidden" id="capNew_third" onclick="makeCodes('third')">New code</button></div></div>
         <button id="makeCodesBtn" onclick="makeCodes()">Make codes</button>
         <div class="small hidden" id="capCodesNote" style="margin-top:12px">Codes saved in your family's record, which only your logins can read. After you make or change a code, copy the rules again (step 2) and redo the shortcut on that phone (step 4).</div>
+        <details id="capLost" style="margin-top:12px">
+          <summary><strong>Lost phone?</strong></summary>
+          <div class="small" style="margin-top:8px">A new code alone does not log that phone out. Do these three things.</div>
+          <ol class="stepList">
+            <li>Open <b>Find My</b> on another iPhone and mark the phone as lost. Erase it if you won't get it back.</li>
+            <li>Reset the password of the login it used (Firebase console, <b>Authentication</b>). Open the reset email on another device, then log in again on the other phones. The lost phone can stay logged in for up to about an hour.</li>
+            <li>Make a <b>New code</b> for that phone above, then copy the rules into Firebase again (step 2).</li>
+          </ol>
+        </details>
       </div>
 
       <div class="card hidden" id="capStep2">
@@ -6998,7 +7019,7 @@ const WORKSPACES = {
   main:   { prefix:"",        title:"Hugo Budget" },
   second: { prefix:"second_", title:"Hugo Budget · Second", heading:"Second Budget" }   // heading: the short words shown on Home
 };
-const APP_VERSION = "v14.26";
+const APP_VERSION = "v14.27";
 appVersionTop.textContent = APP_VERSION;
 let workspace = "main";
 try{ if(WORKSPACES[localStorage.getItem("hbWorkspace")]) workspace = localStorage.getItem("hbWorkspace"); }catch(e){}
@@ -7039,10 +7060,11 @@ let categoryBucket = null;
 let unsubscribers = [];
 let sharedUnsubs = [];   // the purchases and cards listeners: the same in both budgets, so they stay on when you switch tabs
 
+// Starter lines for a brand-new family only (ensureDefaults); saved records are never touched.
 const defaultIncome = [
-  { name:"Joel Salary", amount:4300 },
-  { name:"Acama Salary", amount:3000 },
-  { name:"Saturday Work", amount:400 }
+  { name:"Salary 1", amount:0 },
+  { name:"Salary 2", amount:0 },
+  { name:"Other work", amount:0 }
 ];
 
 function wsName(name, ws=workspace){ return WORKSPACES[ws].prefix + name; }
@@ -7082,10 +7104,11 @@ function guarded(fn, name){
 let unsyncedWrites = 0;
 let earlierWrites = false;   // true while saves from before the app was last closed are still waiting. They count as one: how many there are is not known.
 let cardTries = 0;           // card changes still being tried on the server: not yet saved on this phone
-const SYNC_OK = "Cloud synced", SYNC_WAITING = "Saved on this phone, waiting to reach the cloud", SYNC_CARD = "Saving card change, keep the app open", SYNC_OFF = "Offline: changes are saved on this phone and will sync later";
-function syncLine(){ return cardTries ? SYNC_CARD : !navigator.onLine ? SYNC_OFF : unsyncedWrites ? SYNC_WAITING : SYNC_OK; }
+let handTries = 0;           // the same for Apple Pay taps added by hand (aHandAdd)
+const SYNC_OK = "Cloud synced", SYNC_WAITING = "Saved on this phone, waiting to reach the cloud", SYNC_CARD = "Saving card change, keep the app open", SYNC_HAND = "Saving a payment, keep the app open", SYNC_OFF = "Offline: changes are saved on this phone and will sync later";
+function syncLine(){ return cardTries ? SYNC_CARD : handTries ? SYNC_HAND : !navigator.onLine ? SYNC_OFF : unsyncedWrites ? SYNC_WAITING : SYNC_OK; }
 // "Connecting to cloud..." and error lines stay until the next answer from the cloud.
-function syncRefresh(){ if([SYNC_OK, SYNC_WAITING, SYNC_CARD, SYNC_OFF].includes(syncStatus.textContent) && syncStatus.textContent !== syncLine()) syncStatus.textContent = syncLine(); }
+function syncRefresh(){ if([SYNC_OK, SYNC_WAITING, SYNC_CARD, SYNC_HAND, SYNC_OFF].includes(syncStatus.textContent) && syncStatus.textContent !== syncLine()) syncStatus.textContent = syncLine(); }
 function waitingText(){ return (earlierWrites ? "At least " : "") + unsyncedWrites + (unsyncedWrites === 1 ? " change" : " changes"); }
 function writeSettled(){
   unsyncedWrites--;
@@ -7148,7 +7171,15 @@ window.login = async function(){
   }
 }
 
-window.logout = async function(){ await signOut(auth); email.value = ""; password.value = ""; }
+// Asks first. A tap by mistake with no signal would lock the family out until there is some.
+window.logout = async function(){
+  const ask = ["Log out on this phone? You will need the email and password to get back in."];
+  if(!navigator.onLine) ask.push("You have no signal, so you cannot log back in until you do.");
+  if(unsyncedWrites > 0) ask.push(waitingText() + (unsyncedWrites === 1 ? " is" : " are") + " not in the cloud yet. Kept on this phone and sent when you log in here again.");
+  ask.push("Giving this phone away? Erase the iPhone (Settings, General, Transfer or Reset). Logging out alone leaves a copy of the budget on it.");
+  if(!confirm(ask.join("\n\n"))) return;
+  await signOut(auth); email.value = ""; password.value = "";
+}
 
 // Enter on the login form logs in.
 for(const input of [email, password]){
@@ -7159,7 +7190,7 @@ onAuthStateChanged(auth, async user=>{
   startChecks = false;
   bootMsg.classList.add("hidden");
   if(user){
-    loginScreen.classList.add("hidden");
+    loginScreen.classList.add("hidden"); document.body.classList.remove("loggedOut");
     mainApp.classList.remove("hidden");
     tabs.classList.remove("hidden");
     signedInUser.textContent = user.email;
@@ -7174,7 +7205,7 @@ onAuthStateChanged(auth, async user=>{
     sharedUnsubs.forEach(u=>u());
     sharedUnsubs=[];
     capMeta = null; inboxHeld = []; drainedFor = ""; aSignedOut();
-    loginScreen.classList.remove("hidden");
+    loginScreen.classList.remove("hidden"); document.body.classList.add("loggedOut");
     mainApp.classList.add("hidden");
     tabs.classList.add("hidden");
   }
@@ -7329,11 +7360,13 @@ function startSync(){
 
 const MONEY_FMT = new Intl.NumberFormat("en-AU", { minimumFractionDigits:2, maximumFractionDigits:2 });
 const DATE_FMT = new Intl.DateTimeFormat("en-AU", { weekday:"short", day:"numeric", month:"short" });
-function money(n){ return "$" + MONEY_FMT.format(Number(n || 0)); }
+function money(n){ const v = Number(n || 0), t = MONEY_FMT.format(Math.abs(v)); return (v < 0 && t !== "0.00" ? "\u2212$" : "$") + t; }   // a refund reads "−$45.50" everywhere
 // Display only: negatives get a true minus sign (U+2212) so "−$3,200.00" sits tight.
 function signedMoney(n){ const c = Math.round(Number(n) * 100); return c < 0 ? "\u2212" + money(-c / 100) : money(c / 100); }   // -0.00 is just $0.00
 const SHORT_DATE_FMT = new Intl.DateTimeFormat("en-AU", { day:"numeric", month:"short" });
 function shortDate(d){ return isNaN(d) ? "" : SHORT_DATE_FMT.format(d); }
+// The year goes after a date only where old dates are listed, and only when it is not this year.
+function withYear(text, d){ return text + (isNaN(d) || d.getFullYear() === new Date().getFullYear() ? "" : " " + d.getFullYear()); }
 function rand(n){ return "R" + MONEY_FMT.format(Number(n || 0)); }
 function zarRateValue(){ return Number(data.settings.zarPerAud || 12) || 12; }
 function zarToAud(zar){ return Number(zar || 0) / zarRateValue(); }
@@ -7358,6 +7391,11 @@ function currentCycleEnd(){
 function daysUntilPayday(){
   return Math.max(1, Math.ceil((currentCycleEnd() - new Date())/(1000*60*60*24)));
 }
+
+// The same countdown in words: calendar days, so payday itself is 0 and the day before is "tomorrow", like the Now card.
+// daysUntilPayday() counts today as well: it is what the per-day sums divide by, never what is shown as "N days to payday".
+function daysToPayday(){ return Math.max(0, daysFromToday(currentCycleEnd())); }
+function paydayText(){ const n = daysToPayday(); return n === 0 ? "Payday today" : n === 1 ? "Payday tomorrow" : n + " days to payday"; }
 
 // Saturdays and Sundays from today up to payday (the owner spends on weekends); 0 when none is left.
 function weekendDaysUntilPayday(){
@@ -7509,11 +7547,9 @@ function classifyPay(merchant, purchases, forcedBucket){
 
 // ---------- Cards: the card decides Food / Spending / Ignore (shared by both budgets) ----------
 const DEFAULT_CARDS = [
-  { name:"Westpac Low Fee Mastercard", tag:"food" },
-  { name:"Westpac Debit Mastercard", tag:"spending" },
-  { name:"FNB Debit Virtual", tag:"spending" },
-  { name:"Wise Card", tag:"spending" },
-  { name:"ANZ Corporate", tag:"ignore" }
+  { name:"Food card", tag:"food" },
+  { name:"Spending card", tag:"spending" },
+  { name:"Work card", tag:"ignore" }
 ];
 let cards = [];
 let cardsLoaded = false, purchasesLoaded = false;
@@ -7866,7 +7902,7 @@ function renderInboxCard(){
       <div class="inboxTop">${esc(h.merchant || "(no shop name)")} · ${esc(h.amt || "(no amount)")}</div>
       <div class="small">${esc(h.card || "no card")} · ${esc(captureName(h.who))} · ${esc(h.why)}</div>
       <div class="small">Tapped ${esc(aTapText(h.tapMs, h.at))}</div>
-      <div class="btnRow"><button class="tiny ghost" data-id="${esc(h.id)}" onclick="inboxHand(this.dataset.id)">Add by hand</button><button class="tiny ghost" data-id="${esc(h.id)}" onclick="inboxDismiss(this.dataset.id)">Dismiss</button></div>
+      <div class="btnRow"><button class="tiny ghost" data-id="${esc(h.id)}" onclick="inboxHand(this.dataset.id)">${aHandRefund(h) ? "Take off as refund" : "Add by hand"}</button><button class="tiny ghost" data-id="${esc(h.id)}" onclick="inboxDismiss(this.dataset.id)">Dismiss</button></div>
     </div>`).join("")
     + (more > 0 ? `<div class="small aMore">and ${more} more. <button type="button" class="aLinkBtn" onclick="aShowAllHeld(true)">Show all</button></div>` : "")
     + (aHeldAll && inboxHeld.length > A_HELD_SHOW ? `<div class="small aMore"><button type="button" class="aLinkBtn" onclick="aShowAllHeld(false)">Show fewer</button></div>` : "");
@@ -7886,13 +7922,16 @@ window.inboxHand = function(x){
   try{ clearTimeout(toastTimer); toast.classList.add("hidden"); }catch(e){}   // a Dismissed toast and its Undo must not sit over the Add form
   const { card } = resolvePayCard(h.card, false);
   const r = classifyPay(h.merchant && !aBlankShop(h.merchant) ? h.merchant : "Apple Pay", data.purchases, payForcedBucket(card));
-  openAdd(r.bucket, h.id);
+  const typed = bDraft && bDraft.held === h.id && bDraft.ws === workspace && Date.now() - bDraft.at <= B_DRAFT_MS;   // left a moment ago: it opens on the budget picked then
+  const kept = openAdd(typed ? bDraft.bucket : r.bucket, h.id);
+  handInboxId = h.id; aHandItem = { ...h };
+  if(aHandRefund(h)) refundForm("Add Refund", "Save Refund");
+  if(kept) return aHandNoteSync();   // everything typed is back: the tap's own shop, category and day must not go over it
   purchaseMerchant.value = h.merchant && !aBlankShop(h.merchant) ? r.merchant : "";
   const a = payAmountRead(h.amt);
-  if(!a.unclear && a.n > 0 && a.n < 100000 && !payAmountIsForeign(h.amt)) purchaseAmount.value = a.n;
+  if(aHandClear(h)) purchaseAmount.value = Math.abs(a.n);   // a refund shows 25, never -25: the iPhone number pad has no minus
   pickCategory(r.category);
-  handInboxId = h.id; aHandItem = { ...h };
-  if(h.tapMs > 0 && h.tapMs <= Date.now() && Date.now() - h.tapMs < A_BACK_DAYS * 86400000) purchaseDate.value = localDateValue(new Date(h.tapMs));
+  if(aHandTapMs(h)) purchaseDate.value = localDateValue(new Date(aHandTapMs(h)));
   aHandNoteSync();
 }
 
@@ -8004,8 +8043,8 @@ window.makeCodes = function(only){
   const have = (capMeta && capMeta.codes) || {}, names = {};
   for(const w of CAPTURE_WHO) names[w] = (document.getElementById("capName_" + w).value || "").trim().slice(0, 20) || CAP_DEFAULT_NAMES[w];
   if(only){
-    if(!confirm("Make a new code for " + names[only] + "?\n\nThe old code stops working at once. Then copy the rules again (step 2) and redo the shortcut on that phone (step 4).")) return;
-  }else if(CAPTURE_WHO.some(w => have[w]) && !confirm("Make three new codes?\n\nEvery phone's shortcut stops working until you copy the rules again (step 2) and redo the shortcut on each phone (step 4).")) return;
+    if(!confirm("Make a new code for " + names[only] + "?\n\nThe old code stops working once you copy the rules again (step 2). Then redo the shortcut on that phone (step 4).")) return;
+  }else if(CAPTURE_WHO.some(w => have[w]) && !confirm("Make three new codes?\n\nThe old codes stop working once you copy the rules again (step 2). Then redo the shortcut on each phone (step 4).")) return;
   const codes = only ? { ...have, [only]: randomCode() } : Object.fromEntries(CAPTURE_WHO.map(w => [w, randomCode()]));
   capMeta = { ...(capMeta || {}), codes, names };
   write(setDoc(captureDoc(), { codes, names }, { merge: true }));
@@ -8305,8 +8344,20 @@ const V14_ALWAYS = [], V14_HOME_RENDERERS = [], V14_SCREENS = {};
 let currentScreen = "home";
 // Sub-screens name themselves in the top bar (display only).
 const SCREEN_TITLES = { cards:"Cards", paysetup:"Apple Pay setup", capture:"Silent Apple Pay", budget:"Report", debit:"Fixed debit orders", future:"Future bills", south:"South Africa", savings:"Savings", recap:"Payday recap", activity:"Activity" };
+// An unfinished edit is dropped when its screen is left, or the next new item would be saved over the old one. A half-typed NEW item stays.
+const EDIT_FORMS = {
+  budget: [() => incomeName.dataset.editingId, "cancelIncomeEdit"], debit: [() => fixedName.dataset.editingId, "cancelFixedEdit"], future: [() => futureName.dataset.editingId, "cancelFutureEdit"],
+  south: [() => saName.dataset.editingId, "cancelSAEdit"], savings: [() => editingSavingsEntryId, "cancelSavingsEntryEdit"]
+};
+function dropEdit(screen){ const f = EDIT_FORMS[screen]; if(f && f[0]()) window[f[1]](); }
+// While one is open the form's heading names it: "Changing Gym".
+for(const el of [incomeName, fixedName, futureName, saName]) new MutationObserver(() => {
+  const b = el.closest(".formBlock"); if(!b) return;
+  if(el.dataset.editingId) b.dataset.chg = "Changing " + (el.value.trim() || "this one"); else delete b.dataset.chg;
+}).observe(el, { attributes: true, attributeFilter: ["data-editing-id"] });
 function displayScreen(id){
   closeBudgetSheet();
+  if(currentScreen !== id) dropEdit(currentScreen);
   currentScreen = id;
   document.body.dataset.screen = id;
   document.documentElement.dataset.hs = id === "home" ? "1" : "0";
@@ -8351,7 +8402,7 @@ window.addEventListener("popstate", e=>{
 
 window.setAddBucket = function(bucket){ addBucket = bucket; renderAddButtons(); }
 // Focus straight after the tap so the phone keyboard opens on the amount.
-function openAdd(bucket, heldId){ resetPurchaseForm(); addBucket = bucket; showScreen("add"); pickCategory(bucket === "food" ? "Groceries" : "Other"); bDraftRestore(bucket, heldId); purchaseAmount.focus(); }
+function openAdd(bucket, heldId){ resetPurchaseForm(); addBucket = bucket; showScreen("add"); pickCategory(bucket === "food" ? "Groceries" : "Other"); const kept = bDraftRestore(bucket, heldId); purchaseAmount.focus(); return kept; }
 window.startFoodPurchase = function(){ openAdd("food"); }
 window.startSpendingPurchase = function(){ openAdd("spending"); }
 window.openEntries = function(bucket, category){ entriesBucket = bucket; entriesCategory = category || null; showScreen("entries"); }
@@ -8428,11 +8479,19 @@ function dateFromInput(v, fallback){
   return new Date(y, m - 1, d, 12).toISOString();
 }
 
+// Is the open form a refund? Only when it was opened from a held refund, or to edit a purchase already saved as one. Nothing else saves a minus amount.
+function formIsRefund(){
+  if(editingPurchaseId) return !!(editStart && editStart.id === editingPurchaseId && editStart.amount < 0);
+  return !!(handInboxId && aHandItem && aHandItem.id === handInboxId && aHandRefund(aHandItem));
+}
+function refundForm(title, save){ addTitle.textContent = title; savePurchaseBtn.textContent = save; if(currentScreen === "add") screenTitle.textContent = title; }
+
 window.savePurchase = async function(){
   try{
-    const amount = Math.round(Number(purchaseAmount.value) * 100) / 100;
-    if(!amount || amount <= 0) return alert("Pop in an amount first, like 12.50.");
-    if(amount >= 1000000) return alert("That looks a bit big. Have another look at the amount.");
+    const typed = Math.round(Number(purchaseAmount.value) * 100) / 100, refund = formIsRefund();
+    const amount = refund ? -Math.abs(typed) : typed;   // typed as 25 or as -25, a refund is always saved as -25
+    if(!amount || (amount < 0 && !refund)) return alert("Pop in an amount first, like 12.50.");
+    if(Math.abs(amount) >= 1000000) return alert("That looks a bit big. Have another look at the amount.");
     if(purchaseDate.value && purchaseDate.value > localDateValue(new Date())) return alert("That date hasn't happened yet. Pick today or earlier.");
     const fields = {
       bucket:addBucket,
@@ -8442,7 +8501,7 @@ window.savePurchase = async function(){
     };
     // the copy that is open was hidden as a double meanwhile: the change goes to the copy that counts
     const opened = editingPurchaseId, wasEditing = aDupOther(opened)?.id || opened;
-    let stored = fields;
+    let stored = fields, trying = handTries;
     if(wasEditing){
       const original = data.purchases.find(x => x.id === wasEditing);
       const date = dateFromInput(purchaseDate.value, original ? new Date(dateOf(original)).toISOString() : new Date().toISOString());
@@ -8472,7 +8531,10 @@ window.savePurchase = async function(){
     resetPurchaseForm();
     if(wasEditing){ entriesBucket = cleanPurchaseBucket(stored) || addBucket; goBack(); }
     else showScreen("home");
-    notify((wasEditing ? "Updated " : "Saved ") + money(stored.amount) + (stored.merchant !== "Unknown" ? " • " + stored.merchant : ""));
+    if(!wasEditing && handTries > trying){   // a held tap still on its way: aHandAdd says "Saved" when it is
+      notify("Saving " + aHandAmt(stored) + ", keep the app open.");
+      clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.add("hidden"), 10000);
+    }else notify(aHandSaid(wasEditing ? "Updated " : "Saved ", stored));
   }catch(e){
     alert("That didn't save. Check your signal and try again. (" + e.message + ")");
   }
@@ -8496,7 +8558,8 @@ window.editPurchase = function(id){
   editingPurchaseId = id;
   addBucket = cleanPurchaseBucket(item) || "food";
   renderAddButtons();
-  purchaseAmount.value = Number(item.amount || 0);
+  const refund = Number(item.amount) < 0;
+  purchaseAmount.value = Math.abs(Number(item.amount || 0));   // a refund shows 25; it stays a refund when saved
   purchaseMerchant.value = item.merchant || "";
   if(item.category && ![...purchaseCategory.options].some(o=>o.value === item.category)){
     purchaseCategory.add(new Option(item.category));
@@ -8504,9 +8567,10 @@ window.editPurchase = function(id){
   purchaseCategory.value = item.category || purchaseCategory.options[0].value;
   renderCategoryChips();
   purchaseDate.value = localDateValue(new Date(dateOf(item)));
-  editStart = { id, bucket: addBucket, amount: Math.round(Number(purchaseAmount.value) * 100) / 100, merchant: purchaseMerchant.value.trim() || "Unknown", category: purchaseCategory.value, date: purchaseDate.value };
+  editStart = { id, bucket: addBucket, amount: Math.round(Number(purchaseAmount.value) * 100) / 100 * (refund ? -1 : 1), merchant: purchaseMerchant.value.trim() || "Unknown", category: purchaseCategory.value, date: purchaseDate.value };
   addTitle.textContent = "Edit Purchase";
   savePurchaseBtn.textContent = "Update Purchase";
+  if(refund) refundForm("Edit Refund", "Update Refund");
   showScreen("add");
 }
 
@@ -8557,6 +8621,7 @@ window.saveSavingsEntry = async function(){
   savingEntryNote.value = "";
   savingEntryType.value = "Savings Deposit";
   if(document.getElementById("savingEntrySaveBtn")) savingEntrySaveBtn.textContent = "Save Savings Entry";
+  savingEntryHead.textContent = "Savings Entry";
   if(document.getElementById("savingEntryCancelEditBtn")) savingEntryCancelEditBtn.classList.add("hidden");
   render();
   if(!bAskCur) notify("Savings entry saved.");
@@ -8573,6 +8638,7 @@ window.editSavingsEntry = function(id){
   savingsStart = { item, v: { type: savingEntryType.value, amount: Number(savingEntryAmount.value), note: savingEntryNote.value.trim() || savingEntryType.value } };
 
   if(document.getElementById("savingEntrySaveBtn")) savingEntrySaveBtn.textContent = "Update Savings Entry";
+  savingEntryHead.textContent = "Changing " + (item.note || item.type || "a savings entry");
   if(document.getElementById("savingEntryCancelEditBtn")) savingEntryCancelEditBtn.classList.remove("hidden");
   savingEntryAmount.scrollIntoView({behavior: SCROLL_BEHAVIOR(), block:"center"});
 }
@@ -8583,6 +8649,7 @@ window.cancelSavingsEntryEdit = function(){
   savingEntryNote.value = "";
   savingEntryType.value = "Savings Deposit";
   if(document.getElementById("savingEntrySaveBtn")) savingEntrySaveBtn.textContent = "Save Savings Entry";
+  savingEntryHead.textContent = "Savings Entry";
   if(document.getElementById("savingEntryCancelEditBtn")) savingEntryCancelEditBtn.classList.add("hidden");
 }
 
@@ -9041,16 +9108,17 @@ function cycleSummary(offset){
   const { s, e } = cycleRange(offset);
   const sp = bSpend(s, e), purchases = sp.list;
   const food = sp.food / 100, spending = sp.spending / 100;
-  const named = purchases.filter(p => p.merchant && p.merchant !== "Unknown");
-  const topShop = sumBy(named, p => p.merchant.trim())[0] || null;
-  const topShopVisits = topShop ? named.filter(p => p.merchant.trim() === topShop[0]).length : 0;
+  const t = insSums(purchases, true), top = insTopShops(t)[0];   // the same "same shop" test as Where it went; a refund is not a visit
+  const topShop = top ? [top.name, top.cents / 100] : null, topShopVisits = top ? top.buys : 0;
   const cats = sumBy(purchases, p => cleanPurchaseBucket(p) + "|" + (p.category || "Other"));
   const savings = inRange(data.transfers || [], s, e)
     .filter(t => t.type === "Savings Deposit" || t.type === "Savings Withdrawal")
     .reduce((sum, t) => sum + (t.type === "Savings Withdrawal" ? -1 : 1) * Number(t.amount || 0), 0);
   const onceOff = total(inRange(data.onceOffIncome || [], s, e));
-  return { s, e, food, spending, count: purchases.length, bad: sp.bad.length, topShop, topShopVisits, cats, savings: Math.round(savings * 100) / 100, onceOff };
+  return { s, e, food, spending, count: purchases.length, buys: t.buys, refunds: t.refunds, bad: sp.bad.length, topShop, topShopVisits, cats, savings: Math.round(savings * 100) / 100, onceOff };
 }
+
+const recapCount = r => r.buys || !r.refunds ? insN(r.buys, "purchase") + (r.refunds ? " and " + insN(r.refunds, "refund") : "") : insN(r.refunds, "refund");
 
 function recapBucketHtml(label, spent, budget, isCurrent){
   const over = spent > budget;
@@ -9080,7 +9148,8 @@ function renderRecap(){
   const r = cycleSummary(recapOffset);
   const isCurrent = recapOffset === 0;
   recapTitle.textContent = isCurrent ? "This cycle so far" : recapOffset === -1 ? "Last cycle" : (-recapOffset) + " cycles ago";
-  recapRange.textContent = fmtDate(r.s) + " – " + fmtDate(r.e);
+  recapRange.textContent = isCurrent ? fmtDate(r.s) + " – " + fmtDate(r.e)
+    : (r.s.getFullYear() === r.e.getFullYear() ? fmtDate(r.s) : withYear(fmtDate(r.s), r.s)) + " – " + withYear(fmtDate(r.e), r.e);   // one year at the end when both are in it
   recapNewer.disabled = isCurrent;
   recapOlder.disabled = recapOffset <= -24;
 
@@ -9110,7 +9179,7 @@ function renderRecap(){
 
   recapBody.innerHTML = `
     <div class="recapHero ${isCurrent ? "is-live" : spent <= budget ? "is-good" : "is-bad"}"><div class="recapHeroMain"><div class="recapVerdict">${verdict}</div>
-    <div class="small">${r.count} purchase${r.count === 1 ? "" : "s"} • compared with your current budgets</div></div>${budget > 0 ? `<div class="recapRing" style="--p:${Math.min(100, Math.round(spent / budget * 100))}" role="img" aria-label="${Math.round(spent / budget * 100)}% of budget used"><b>${Math.min(999, Math.round(spent / budget * 100))}%</b><span>used</span></div>` : ""}</div>
+    <div class="small">${recapCount(r)} • compared with your current budgets</div></div>${budget > 0 ? `<div class="recapRing" style="--p:${Math.min(100, Math.round(spent / budget * 100))}" role="img" aria-label="${Math.round(spent / budget * 100)}% of budget used"><b>${Math.min(999, Math.round(spent / budget * 100))}%</b><span>used</span></div>` : ""}</div>
     ${bBadLine(r.bad, isCurrent ? cleanPurchaseBucket(bSpend().bad[0] || {}) : "")}
     ${recapBucketHtml(iconChip("cart", "food") + "Food", r.food, foodBudget, isCurrent)}
     ${recapBucketHtml(iconChip("card", "spend") + "Spending", r.spending, spendBudget, isCurrent)}
@@ -9284,15 +9353,23 @@ function renderPace(el, bar, mark, budget, spent){
   mark.style.left = "calc(" + (progress * 100) + "% - 1px)";
 }
 
+// The big figure on a budget tile: "$81.75 left", or "$118.25 over" when more was spent than the budget. The word carries the sign.
+function tileLeft(el, left){
+  const over = Math.round(Number(left) * 100) < 0, unit = el.parentNode.querySelector(".unit");
+  el.textContent = money(Math.abs(left));
+  el.classList.toggle("badText", over);
+  if(unit) unit.textContent = over ? "over" : "left";
+}
 function renderFuel(days){
   const budget = Number(data.settings.fuelBudget || 0);
   const spent = fuelSpent();
   const left = (bz(budget) - bz(spent)) / 100;
   homeFuelSpent.textContent = money(spent);
-  homeFuelBudget.textContent = budget > 0 ? money(budget) : "no budget";
-  homeFuelLeft.textContent = budget > 0 ? signedMoney(left) : "—";
+  homeFuelBudget.innerHTML = budget > 0 ? money(budget).replace(/\.00$/, '<span class="hbC">.00</span>') : "no budget";
   fuelCard.classList.toggle("noBudget", !(budget > 0));
-  homeFuelLeft.classList.toggle("badText", budget > 0 && left < 0);
+  fuelCard.classList.toggle("noOf", budget > 0 && (left < 0 || (money(left) + money(budget).replace(/\.00$/, "")).length > 13));
+  if(budget > 0) tileLeft(homeFuelLeft, left); else{ homeFuelLeft.textContent = "—"; homeFuelLeft.classList.remove("badText"); }
+  const tag = fuelCard.querySelector(".fuelTag"); if(tag) tag.textContent = !(budget > 0) && spent > 0 ? money(spent) + " so far" : "Part of Spending";
   homeFuelWeekly.innerHTML = budget > 0 ? "<strong>" + money(Math.max(0, left) / Math.max(1, days / 7)) + "/week</strong> left" : "";
   fuelSetBudgetBtn.classList.toggle("hidden", budget > 0);
   renderPace(homeFuelPace, homeFuelBar, homeFuelMark, budget, spent);
@@ -9327,14 +9404,12 @@ function renderHome(){
   const days = daysUntilPayday();
   const weekdays = weekdaysUntilPayday();
 
-  homeFoodLeft.textContent = signedMoney(p.foodLeft);
-  homeFoodLeft.classList.toggle("badText", p.foodLeft < 0);
+  tileLeft(homeFoodLeft, p.foodLeft);
   homeFoodBudget.textContent = money(p.food);
   homeFoodSpent.textContent = money(p.foodSpent);
   homeFoodDaily.textContent = money(Math.max(0,p.foodLeft)/days) + "/day";
 
-  homeSpendLeft.textContent = signedMoney(p.spendingLeft);
-  homeSpendLeft.classList.toggle("badText", p.spendingLeft < 0);
+  tileLeft(homeSpendLeft, p.spendingLeft);
   homeSpendBudget.textContent = money(p.spending);
   homeSpendSpent.textContent = money(p.spendingSpent);
   const su = spendUnit();
@@ -9578,7 +9653,7 @@ function renderPlan(){
       return itemRowHtml({
         tile: savingsTile(x, isWithdrawal), name: esc(x.note || x.type),
         amount: signedAmount, amountClass: isWithdrawal ? "badText" : "goodText",
-        meta: (isWithdrawal ? "Withdrawal" : "Deposit") + " · " + shortDate(new Date(dateOf(x))) + `<span class="srOnly"> (${esc(x.type)})</span>`,
+        meta: (isWithdrawal ? "Withdrawal" : "Deposit") + " · " + withYear(shortDate(new Date(dateOf(x))), new Date(dateOf(x))) + `<span class="srOnly"> (${esc(x.type)})</span>`,
         actions: editButton("editSavingsEntry", x.id) + deleteButton("transfers", x.id)
       });
     }).join("") : `<div class="small listEmpty">No savings deposits or withdrawals yet.</div>`;
@@ -9707,7 +9782,7 @@ function renderSetup(){
   appVersion.textContent = APP_VERSION;
   signedInUser.textContent = auth.currentUser?.email || "";
   cycleText.textContent = fmtDate(currentCycleStart()) + " to " + fmtDate(new Date(currentCycleEnd().getTime()-1));
-  nextPayday.textContent = "Next reset: " + fmtDate(currentCycleEnd()) + " at 10:00pm • " + daysUntilPayday() + (daysUntilPayday() === 1 ? " day left" : " days left");
+  nextPayday.textContent = "Next reset: " + fmtDate(currentCycleEnd()) + " at 10:00pm • " + (daysToPayday() === 0 ? "today" : daysToPayday() === 1 ? "tomorrow" : daysToPayday() + " days left");
 }
 
 for(const name of ["savePurchase","saveSavingsEntry","saveOnceOffIncome","saveIncomeItem","saveFixedItem","saveFutureItem","saveSAItem","saveZarRate","savePlanSettings","deleteItem","toggleExcluded","copyMainIntoSecond","saveTaxRate","saveBudgetSheet"]){
@@ -11429,8 +11504,9 @@ function bpIsOccurrence(x, key){
   return bpOccs(x, n, n).some(d => bpDay(d) === key);
 }
 // The occurrence from 21 days ago to yesterday that nobody has answered (a bill falls due every 28+ days, so at most one).
+// A bill that comes every 6 months or less often is asked about for 60 days: that is as far back as the Paid sheet takes a date.
 function bpAskFor(x, today = new Date()){
-  const occ = bpOccs(x, -BP_ASK_DAYS, -1, today);
+  const occ = bpOccs(x, -(billEvery(x) >= 6 ? BP_BACK_DAYS : BP_ASK_DAYS), -1, today);
   for(let i = occ.length - 1; i >= 0; i--) if(!bpCovered(x, bpDay(occ[i]))) return occ[i];
   return null;
 }
@@ -12568,11 +12644,11 @@ function wbBuild(all, date){
 // ---- the weekly check and the snapshot ----
 async function wbCheck(){
   if(wb.checked || wb.running) return;
-  wb.checked = true; wb.running = true;
+  wb.checked = true; wb.checkedDay = localDateValue(new Date()); wb.running = true;
   const job = wb.job = {};
   const live = () => wb.job === job && !!auth.currentUser && navigator.onLine !== false;
   try{
-    if(!live()){ wb.fail = !wb.meta; return; }
+    if(!live()){ wb.fail = true; return; }
     let m;
     try{ m = await wbMetaRead(); }catch(e){ wb.fail = true; return; }
     wb.fail = false;
@@ -13440,7 +13516,7 @@ V14_SCREENS.acct = { get title(){ return acPoss(acWho) + " account"; }, render: 
 //   kind "thrown"     a tap with an impossible amount, written BEFORE its inbox item goes: x_<inboxId>
 //   kind "gone"       a tombstone: the person deleted the purchase ap_<inboxId>, so a leftover inbox item must not bring it back: t_<inboxId>
 // Every document has at (server time); the log keeps 30 days.
-const A_LOG_DAYS = 30, A_TIMEOUT = 15000, A_RUN_MS = 120000, A_HELD_SHOW = 5, A_REMEMBER_RUN = 3, A_CARD_CAP = 30, A_BACK_DAYS = 35, A_LOAD_MS = 30000;
+const A_LOG_DAYS = 30, A_TIMEOUT = 15000, A_RUN_MS = 120000, A_HELD_SHOW = 5, A_REMEMBER_RUN = 3, A_CARD_CAP = 30, A_BACK_DAYS = 35, A_BACK_FULL = 400, A_LOAD_MS = 30000;
 var aLog = [], aLogReady = false, aLogUnsub = null, aLogFor = "", aLogErr = "";
 var aChk = { ok: 0, fail: 0 };            // when the inbox was last read well / badly (this phone, this visit)
 var aSyncErr = {};                        // { purchases: "...", cards: "..." } while a listener is dead
@@ -13549,7 +13625,9 @@ function aParseTap(text){
   const out = aMakeTime(y, mo, d, h, mi, s, ms, hasTime ? off : null);
   return isNaN(out) ? null : { ms: out, dateOnly: !hasTime };
 }
-// The date of a capture. A readable tap time that is not in the future is trusted for up to 35 days (marked CHECK when it is over 48 hours old,
+// How far back a tap time is believed: 35 days for a date alone, about 13 months when the time of day came with it.
+const aTapKept = (t, now) => now - t.ms <= (t.dateOnly ? A_BACK_DAYS : A_BACK_FULL) * 86400000;
+// The date of a capture. A readable tap time that is not in the future is trusted that far (marked CHECK when it is over 48 hours old,
 // the original text kept in tapAt). A future, unreadable or older time becomes now, marked CHECK. exact = a real time of day, safe for repeat checks.
 function payWhen(at, now){
   const raw = aClip(String(at ?? "").trim(), 40), t = raw ? aParseTap(raw) : null;
@@ -13557,7 +13635,7 @@ function payWhen(at, now){
   if(!t) return guess(raw ? "The tap time couldn't be read, so the time it reached the app is used." : "No tap time came with it, so the time it reached the app is used.");
   if(t.dateOnly && new Date(t.ms).toDateString() === new Date(now).toDateString()) return { ms: now, review: false, why: "", exact: false, raw };   // a date alone, and it is today
   if(t.ms > now + 10 * 60000) return guess("The tap time was in the future, so the time it reached the app is used.");
-  if(now - t.ms > A_BACK_DAYS * 86400000) return guess("The tap was over 5 weeks ago, so the time it reached the app is used.");
+  if(!aTapKept(t, now)) return guess("The tap was over " + (t.dateOnly ? "5 weeks" : "a year") + " ago, so the time it reached the app is used.");
   const ms = Math.min(now, t.ms);
   if(now - ms > 48 * 3600000) return { ms, review: true, why: "Tapped " + Math.floor((now - ms) / 86400000) + " days ago and only reached the app now.", exact: !t.dateOnly, raw };
   return { ms, review: false, why: "", exact: !t.dateOnly, raw };
@@ -13655,11 +13733,19 @@ function aCardWhy(rc){
 
 // ===== Filing an Apple Pay purchase by hand (from Needs a look) =====
 const aHandNoteText = h => "From an Apple Pay tap: " + (h.merchant || "no shop name") + " · " + (h.amt || "no amount") + " · " + (h.card || "no card") + " · " + captureName(h.who) + " · " + aTapText(h.tapMs, h.at) + ".";
-function aHandDate(){
-  const h = aHandItem;
-  const t = h && h.id === handInboxId ? h.tapMs : 0;
-  return t > 0 && t <= Date.now() && Date.now() - t < A_BACK_DAYS * 86400000 ? new Date(t).toISOString() : new Date().toISOString();
+function aHandTapMs(h){   // the held tap's own time when it is believed (the same rule as payWhen), else 0
+  const t = h && String(h.at ?? "").trim() ? aParseTap(aClip(h.at, 40)) : null, now = Date.now();
+  return t && t.ms > 0 && t.ms <= now && aTapKept(t, now) ? t.ms : 0;
 }
+function aHandDate(){
+  const h = aHandItem, t = h && h.id === handInboxId ? aHandTapMs(h) : 0;
+  return new Date(t || Date.now()).toISOString();
+}
+// "It looks like a refund" on the card; and an amount that can be filled in as it is (clear, and in Australian dollars).
+const aHandRefund = h => { const a = payAmountRead(h.amt); return !a.unclear && a.n < 0; };
+const aHandClear = h => { const a = payAmountRead(h.amt); return !a.unclear && a.n !== 0 && Math.abs(a.n) < 100000 && !payAmountIsForeign(h.amt); };
+const aHandAmt = d => d.amount < 0 ? "refund of " + money(-d.amount) : money(d.amount);
+const aHandSaid = (verb, d) => verb + aHandAmt(d) + (d.merchant !== "Unknown" ? " • " + d.merchant : "");
 // The purchase is written with the same id the drain would use (ap_<inboxId>), so a second phone adding the same held tap writes the same purchase.
 function aHandAdd(heldId, d){
   const h = aHandItem && aHandItem.id === heldId ? aHandItem : null;
@@ -13675,6 +13761,14 @@ function aHandAdd(heldId, d){
   if(tapShop) out.tapShop = tapShop;
   const ref = familyItem("purchases", id), log = () => { if(typeof whLogAdd === "function") whLogAdd("purchases", id, out); };
   aHandPending.add(heldId);
+  // While the server is tried the purchase is only in memory, so nothing may say "Saved" yet (savePurchase says "Saving").
+  let trying = navigator.onLine && typeof FSX.runTransaction === "function";
+  const settled = saved => {
+    if(!trying) return;
+    trying = false; handTries--; syncRefresh();
+    if(saved) notify(aHandSaid("Saved ", out));
+  };
+  if(trying) handTries++;
   const w = (async () => {
     // With signal: purchase in and tap out together, and never over a purchase another phone filed (and may have edited) first.
     if(navigator.onLine && typeof FSX.runTransaction === "function"){
@@ -13687,27 +13781,30 @@ function aHandAdd(heldId, d){
           return p.exists();
         }), 9000);
       }catch(e){ /* no signal, or it took too long: saved on this phone below, so what was typed is kept */ }
+      if(was !== null) settled(!was);
       if(was === true) return notifyLong("That payment was already added on another phone, so it was not added twice. If the amount there is wrong, edit it in Entries.");
       if(was === false) return log();
     }
     // The tap leaves the inbox only once the server has the purchase (offline it waits; if the save is refused the tap stays).
     log();
-    await fsSetDoc(ref, out);
+    const put = fsSetDoc(ref, out);      // on this phone from here on; the promise waits for the server
+    settled(true);
+    await put;
     try{ deleteDoc(inboxItem(heldId)).catch(() => {}); }catch(e){}
   })();
-  const done = () => { aHandPending.delete(heldId); };
+  const done = () => { aHandPending.delete(heldId); settled(false); };
   w.then(done, done);
   return w;
 }
 function aHandNoteSync(){
   if(!handInboxId) aHandItem = null;
   let el = document.getElementById("aHandNote");
-  const show = currentScreen === "add" && handInboxId && aHandItem && aHandItem.id === handInboxId && !editingPurchaseId;
+  const held = handInboxId && aHandItem && aHandItem.id === handInboxId && !editingPurchaseId, refund = formIsRefund();
+  const show = currentScreen === "add" && (held || refund);
   if(!show){ if(el) el.remove(); return; }
-  const a = payAmountRead(aHandItem.amt);
-  const clear = !a.unclear && a.n > 0 && a.n < 100000 && !payAmountIsForeign(aHandItem.amt);
   if(!el){ el = document.createElement("div"); el.id = "aHandNote"; el.className = "aAlert aHandNote"; el.setAttribute("role", "status"); const sec = document.getElementById("add"); sec.insertBefore(el, sec.firstChild); }
-  const text = aHandNoteText(aHandItem) + (clear ? "" : " The amount wasn't clear, so please type it in.");
+  const text = [held ? aHandNoteText(aHandItem) : "", refund ? "This is a refund: it will be taken off the budget you pick." : "",
+    !held || aHandClear(aHandItem) ? "" : payAmountIsForeign(aHandItem.amt) ? "This is not in Australian dollars. Type the Australian dollar amount your bank " + (refund ? "gave back." : "charged.") : "The amount wasn't clear, so please type it in."].filter(Boolean).join(" ");
   if(el.textContent !== text) el.textContent = text;
 }
 
@@ -13899,18 +13996,41 @@ function aFileTx(ref, itemId, make, looks, twin, pool){
   });
 }
 
-// Hides one saved purchase behind another, only when both are still counted and ok(a, b) still holds on the server. Resolves true when it did.
+// The copy that is kept may carry the REPEAT? mark: hiding the other one answers it. Gives the fields to change, or null when there is no mark to clear.
+// The mark goes (taken out, not set to false: false would mean "a person looked", and a third copy would never be offered); another reason stays,
+// and a sorting doubt that the mark had pushed aside comes back.
+const A_TWICE = "It looks like the same payment came in twice.";
+function aDupUnmark(K, loseId){
+  if(!K.possibleRepeat || !K.needsReview || typeof FSX.deleteField !== "function") return null;
+  let why = String(K.checkWhy || "").replace(A_TWICE, "").replace(/\s+/g, " ").trim();
+  if(!why && classifyPay(K.merchant, data.purchases.filter(p => p.id !== K.id && p.id !== loseId), payForcedBucket(findCard(K.card))).needsReview) why = "Not sure which category it belongs in.";
+  return { checkWhy: why, needsReview: !!why };
+}
+// Undo of the hiding: the mark comes back as it was, unless somebody changed the kept copy since.
+function aDupRemark(m){
+  const q = m && data.purchases.find(p => p.id === m.id), t = v => { const d = toDateMaybe(v); return d ? d.getTime() : 0; };
+  if(!q || q.excluded || q.possibleRepeat !== undefined || (q.checkWhy || "") !== m.set.checkWhy || !!q.needsReview !== m.set.needsReview || t(q.updatedAt) !== t(m.up)) return;
+  bWriteItem("purchases", m.id, m.was, { merge: true, quiet: true });
+}
+// Hides one saved purchase behind another, only when both are still counted and ok(a, b) still holds on the server. Resolves true when it did
+// (or, when that also cleared a REPEAT? mark, what aDupRemark needs to put it back).
 function aDupHideTx(loseId, keepId, by, ok){
   const lr = familyItem("purchases", loseId), kr = familyItem("purchases", keepId), kidRefs = aDupKids(loseId).map(k => familyItem("purchases", k.id));
+  const here = data.purchases.find(p => p.id === keepId), alike = q => p => !p.excluded && looksLikeRepeat(p, Number(q.amount), q.merchant, q.tapShop || payShopKey(q.merchant), dateOf(q));
+  const moreRefs = here && here.possibleRepeat ? data.purchases.filter(p => p.id !== loseId && p.id !== keepId && alike(here)(p)).map(p => familyItem("purchases", p.id)) : [];
   return withTimeout(FSX.runTransaction(db, async tx => {
-    const l = await tx.get(lr), k = await tx.get(kr), kids = [];
+    const l = await tx.get(lr), k = await tx.get(kr), kids = [], more = [];
     for(const r of kidRefs) kids.push([r, await tx.get(r)]);
+    for(const r of moreRefs) more.push(await tx.get(r));
     if(!l.exists() || !k.exists()) return false;
     const L = { ...l.data(), id: loseId }, K = { ...k.data(), id: keepId };
     if(!aDupFree(L) || !aDupFree(K) || !ok(L, K)) return false;
     tx.update(lr, aDupHide1(keepId, by));
     for(const [r, x] of kids) if(x.exists() && x.data().dupOf === loseId) tx.update(r, { dupOf: keepId });
-    return true;
+    const set = more.some(x => x.exists() && alike(K)(x.data())) ? null : aDupUnmark(K, loseId);   // a third one that still counts: the question stays
+    if(!set) return true;
+    tx.update(kr, { ...set, possibleRepeat: FSX.deleteField() });
+    return { id: keepId, set, up: K.updatedAt, was: { possibleRepeat: true, needsReview: true, checkWhy: K.checkWhy || "" } };
   }), A_TIMEOUT);
 }
 
@@ -13929,8 +14049,9 @@ async function aDupSettle(){
   aDupBusy = true;
   try{
     const all = data.purchases, ids = new Map(all.map(p => [p.id, p])), used = new Set(), cut = Date.now() - (A_BACK_DAYS + 5) * 86400000;
+    const filed = p => { const d = toDateMaybe(p.createdAt); return d ? d.getTime() : 0; };   // an old tap that was only filed lately is looked at too
     const fresh = p => aDupFree(p) && p.via === "inbox" && !!p.tapShop && !p.updatedBy && !p.by;
-    const list = all.filter(p => fresh(p) && dateOf(p) >= cut).sort((a, b) => (dateOf(a) - dateOf(b)) || (a.id < b.id ? -1 : 1));
+    const list = all.filter(p => fresh(p) && (dateOf(p) >= cut || filed(p) >= cut)).sort((a, b) => (dateOf(a) - dateOf(b)) || (a.id < b.id ? -1 : 1));
     for(let i = 0; i < list.length; i++) for(let j = i + 1; j < list.length && dateOf(list[j]) - dateOf(list[i]) <= A_DUP_MS; j++){
       const a = list[i], b = list[j];
       if(used.has(a.id) || used.has(b.id) || !aDupSure(a, b) || aDupTaken(a, b)) continue;
@@ -14061,17 +14182,18 @@ window.aDupPreview = function(){
       <button type="button" class="aLinkBtn" onclick="aDupAllReal()">These are all real payments</button>`,
     yes: "Hide ticked", no: "Not now", busyText: "Hiding...", pairs,
     onYes: async () => {
-      const picks = [...document.querySelectorAll("#aSheetSub input[data-i]")].filter(b => b.checked).map(b => pairs[Number(b.dataset.i)]), done = [];
+      const picks = [...document.querySelectorAll("#aSheetSub input[data-i]")].filter(b => b.checked).map(b => pairs[Number(b.dataset.i)]), done = [], marks = [];
       if(!picks.length) throw new Error("Tick at least one first, or tap Not now.");
       let failed = 0;
       for(const x of picks){
         try{
-          if(await aDupHideTx(x.lose.id, x.keep.id, auth.currentUser?.email || "", (a, b) => bAmtC(a) === bAmtC(b))){ done.push(x.lose.id); whLogExclude("purchases", x.lose, true); }
+          const hid = await aDupHideTx(x.lose.id, x.keep.id, auth.currentUser?.email || "", (a, b) => bAmtC(a) === bAmtC(b));
+          if(hid){ if(hid.id) marks.push(hid); done.push(x.lose.id); whLogExclude("purchases", x.lose, true); }
         }catch(e){ failed++; }
       }
       if(!done.length) throw new Error(failed ? "Couldn't reach the cloud. Check your signal and try again." : "Those were already changed on another phone.");
       scheduleRender();
-      setTimeout(() => showUndo((done.length === 1 ? "1 double" : done.length + " doubles") + " hidden, not counted any more." + (failed ? " " + failed + " couldn't be done yet, try again later." : ""), () => { done.forEach(aDupCount); }, 12000), 60);
+      setTimeout(() => showUndo((done.length === 1 ? "1 double" : done.length + " doubles") + " hidden, not counted any more." + (failed ? " " + failed + " couldn't be done yet, try again later." : ""), () => { done.forEach(aDupCount); marks.forEach(aDupRemark); }, 12000), 60);
     }
   });
 }
@@ -14372,7 +14494,7 @@ function aRenderOldScreen(){
   const rows = aOldReview();
   el.innerHTML = rows.length ? `<div class="card"><div class="small">These were added before this pay cycle and still have a mark (CHECK or REPEAT?). Clear the mark if it is fine, or edit it.</div><div class="dayRows">` + rows.slice(0, 100).map(e => itemRowHtml({
     excluded: e.excluded, tile: categoryChip(e.category, cleanPurchaseBucket(e)), name: esc(e.merchant || "Unknown shop"), amount: money(e.amount),
-    meta: reviewBadge(e, true) + esc(e.category || "Other") + " · " + esc(fmtDate(new Date(dateOf(e)))) + (e.card ? ` · <span title="${esc(e.card)}">${esc(shortCard(e.card))}</span>` : ""),
+    meta: reviewBadge(e, true) + esc(e.category || "Other") + " · " + esc(withYear(fmtDate(new Date(dateOf(e))), new Date(dateOf(e)))) + (e.card ? ` · <span title="${esc(e.card)}">${esc(shortCard(e.card))}</span>` : ""),
     actions: `<button type="button" class="tiny ghost" data-id="${esc(e.id)}" onclick="aClearMark(this.dataset.id)">Clear mark</button><button type="button" class="tiny ghost" data-id="${esc(e.id)}" onclick="editPurchase(this.dataset.id)">Edit</button>`
   })).join("") + `</div>${rows.length > 100 ? `<div class="small" style="margin-top:8px">and ${rows.length - 100} more.</div>` : ""}</div>`
     : `<div class="card"><div class="small listEmpty emptyState"><b>Nothing older needs a look.</b><span>Every older purchase is clear.</span></div></div>`;
@@ -14579,6 +14701,7 @@ function bDraftRestore(bucket, heldId){
   if([...purchaseCategory.options].some(o => o.value === d.category)) pickCategory(d.category);
   if(d.date && d.date <= localDateValue(new Date())) purchaseDate.value = d.date;
   notify("Kept what you typed.");
+  return true;
 }
 
 // ----- the Cards list: every change is read-modify-write on the freshest copy, so a stale phone never reverts another phone's tags or drops its new card
@@ -14733,6 +14856,14 @@ function wFalls(p, who, memo){
   const owner = acCardOwner(p.card, memo);
   return owner ? owner === who : acCapturedBy(p) === who;
 }
+// Inside the budget of the one person who owns all its cards: also what has no card and no phone behind it. A Balance check entry always
+// (the money left that account, whoever pressed the button); one typed in by hand unless it is marked as somebody else's.
+function wInReserve(p, who, memo){
+  if(wFalls(p, who, memo)) return true;
+  if(p.card || String(p.createdBy || "").startsWith("inbox:")) return false;
+  const by = acClean(p.by);
+  return p.source === "balance" || !by || by === who;
+}
 // Every Food (or Spending) purchase that falls to the reserve owner is inside the reserve: on a tagged card, on another card, on a card
 // that was renamed or removed, or with no card at all. plan() counts them all as Food, so the reserve does too and nothing is added twice.
 function wReserveRows(b, who){
@@ -14741,7 +14872,7 @@ function wReserveRows(b, who){
     if(!wValid(p) || cleanPurchaseBucket(p) !== b) return false;
     const c = wCardOf(p, memo);
     if(c && c.tag === "ignore") return false;
-    return wFalls(p, who, memo);
+    return wInReserve(p, who, memo);
   }).sort(newestFirst);
 }
 // a purchase that the reserve already stands for is not listed (and not added) a second time
@@ -14750,7 +14881,7 @@ function wReplaced(p, who, c, memo){
   if(b !== "food" && b !== "spending") return false;
   if(c && c.tag === "ignore") return false;
   const r = wReserve(b);
-  return r.mode === "owner" && r.owner === who && wFalls(p, who, memo || new Map());
+  return r.mode === "owner" && r.owner === who && wInReserve(p, who, memo || new Map());
 }
 function wReserves(who){
   const out = { foodC: 0, spendC: 0, lines: [] };
@@ -15041,7 +15172,7 @@ function wGuessListHtml(C, lead){
 function wPayFix(S, html){
   if(S.pay.over !== null || S.pay.marked) return html;
   const who = S.who, hers = acHis(who) === "his" ? "his" : "hers";
-  const msg = who === "third" ? "Abi has no pay set. That is fine." : "No pay is chosen for " + captureName(who) + " yet.";
+  const msg = who === "third" ? captureName(who) + " has no pay set. That is fine." : "No pay is chosen for " + captureName(who) + " yet.";
   const mine = `<div class="acMark small">${esc(msg)}</div><div class="acLinks"><button type="button" class="acLink" data-f="income" data-w="paysec">${esc("Choose which pay is " + hers)}</button><button type="button" class="acLink" data-f="edit" onclick="acEditOpen()">Type the pay</button></div>`;
   return html.replace(/<div class="acMark small">[\s\S]*?<\/div><div class="acLinks">[\s\S]*?<\/div>/, () => mine);
 }
@@ -15136,6 +15267,7 @@ function wAcctScreenHtml(){
       <div class="acBigLabel">${esc(H.label)}</div>
       <div class="acBig${H.neg ? " acNeg" : ""}" role="status" aria-label="${esc(H.label + ": " + H.big)}">${H.big}</div>
       <div class="wBigSay${H.neg ? " acNeg" : ""}">${esc(wSentence(S))}</div>
+      ${H.known && mbPayHint() ? `<div class="wBigSay" id="acPayHint"><b>${mbPayHint()}</b></div>` : ""}
       ${unsortedNote}
     </div>${link ? `<div class="wLinkRow">${link}</div>` : ""}<button type="button" class="wBtn wGhost wTopBtn" data-w="list">Who is who</button>${wiz}${wLinesHtml(S, H)}${notes}
     ${off ? `<div class="wLinkRow">${off}</div>` : ""}` + acItemsHtml(S);
@@ -15505,6 +15637,7 @@ setInterval(() => { const s = document.getElementById("add"); if(!document.hidde
       const b = document.createElement("button"); b.type = "button"; b.innerHTML = "<i aria-hidden=\"true\">+</i>" + defs[sc][1];
       b.addEventListener("click", function(){
         const el = document.getElementById(defs[sc][0]); if(!el) return;
+        dropEdit(sc);   // "+ Add" is for a new one
         el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
         setTimeout(function(){ try{ el.focus({ preventScroll:true }); }catch(e){} }, 350);
       });
@@ -16008,7 +16141,7 @@ function maBucketFigures(b){
 function maRunLeft(ex){
   const b = ex.fuel && !ex.bucket ? "fuel" : ex.bucket;
   if(!b){
-    const p = plan(), days = daysUntilPayday();
+    const p = plan();
     const tiles = [];
     for(const k of ["food", "spending", "fuel"]){
       const f = maBucketFigures(k);
@@ -16016,26 +16149,20 @@ function maRunLeft(ex){
       tiles.push({ k: maBname(k), v: f.budget > 0 || k !== "fuel" ? signedMoney(f.left) : "—", tone: f.left < 0 ? "over" : "", dot: k });
     }
     return maCard({ label: maLab("What's left"), tiles,
-      lines: [days + (days === 1 ? " day" : " days") + " to payday.", "Left after everything is planned: " + signedMoney(p.buffer) + "."],
+      lines: [paydayText() + ".", "Left after everything is planned: " + signedMoney(p.buffer) + "."],
       chips: [maA("Food only", maPhrase("what's left for food")), maA("Spending only", maPhrase("what's left for spending"))],
       actions: [maShow("food"), maA("Spending", () => maLeave(() => openEntries("spending")), "ghost")], foot: "The same numbers as the Food and Spending tiles on Home." });
   }
   const f = maBucketFigures(b), nm = maBname(b);
   if(!(f.budget > 0)) return maCard({ label: maLab(nm + " left"), lines: ["No " + nm + " budget is set yet, so there is nothing to count down from."],
     actions: [maA("Set the " + nm + " budget", () => maLeave(() => editBudget(b)))] });
-  const lines = [f.days + (f.days === 1 ? " day" : " days") + " to payday, about " + f.per + " " + f.perLong + "."];
+  const lines = [paydayText() + ", about " + f.per + " " + f.perLong + "."];
   lines.push(f.left < 0 ? { t: "You've spent " + money(f.spent) + " of " + money(f.budget) + ". That's " + money(-f.left) + " over.", tone: "over" } : "You've spent " + money(f.spent) + " of " + money(f.budget) + ".");
   return maCard({ label: maLab(nm + " left"), big: signedMoney(f.left), tone: f.left < 0 ? "over" : "", lines, actions: [maShow(b)] });
 }
 
 // ---------- 2. what was spent ----------
-function maOwnerOf(p, memo){
-  const own = acCardOwner(p.card, memo);
-  if(own) return own;
-  const cap = acCapturedBy(p);
-  if(cap) return cap;
-  return CAPTURE_WHO.includes(p.by) ? p.by : "";
-}
+function maOwnerOf(p){ return insPurchaseWho(p) || ""; }   // who tapped or added it, as on Home and Where it went. Whose account pays is acSummary's business
 function maShopSet(text){
   const T = merchantWords(text);
   if(!T.length) return null;
@@ -16045,13 +16172,12 @@ function maShopSet(text){
   return use.length ? new Set(use.map(c => qaKey(c.e.name))) : null;
 }
 function maFilterSpend(list, f){
-  const memo = new Map();
   return list.filter(p => {
     if(f.bucket && cleanPurchaseBucket(p) !== f.bucket) return false;
     if(f.fuel && !(cleanPurchaseBucket(p) === "spending" && p.category === "Fuel")) return false;
     if(f.category && p.category !== f.category) return false;
     if(f.shops && !f.shops.has(qaKey(p.merchant))) return false;
-    if(f.person && maOwnerOf(p, memo) !== f.person) return false;
+    if(f.person && maOwnerOf(p) !== f.person) return false;
     return true;
   });
 }
@@ -16088,8 +16214,7 @@ function maRunSpent(ex, over){
   const labParts = [f.person ? maName(f.person) : (ex.family ? "Whole family" : ""), shopName || (f.category ? f.category : f.fuel ? "Fuel" : f.bucket ? maBname(f.bucket) : ""), rg.label];
   if(!labParts[0] && !labParts[1]) labParts[0] = "Whole family";
   const label = maLab(...labParts);
-  const him = f.person ? acHis(f.person) : "";
-  const personLine = f.person ? ((typeof axOn === "function" && axOn()) ? "Counted by who tapped or added it." : "By " + him + " cards and the taps from " + him + " phone.") : "";
+  const personLine = f.person ? "Counted by who tapped or added it." : "";
   const act = [maA("Show all", () => maLeave(() => openEntries(f.bucket || "spending", f.category && f.category !== "Groceries" && f.category !== "Takeaway" ? f.category : (f.fuel ? "Fuel" : null))))];
   if(f.person) act.push(maA("Whole family", () => maRunWith(ma.parsed, { person: null }), "ghost"));
   // biggest
@@ -16104,11 +16229,11 @@ function maRunSpent(ex, over){
     if(later && (f.shops || f.category || f.fuel)) line += " Last time was " + shortDate(new Date(dateOf(later))) + " (" + money(later.amount) + ").";
     return maCard({ label, big: "$0.00", lines: [line, personLine].filter(Boolean), foot: foot.join(". "), actions: act });
   }
-  const lines = [];
-  if(rows.length <= 3) lines.push(rows.length + (rows.length === 1 ? " purchase: " : " purchases: ") + rows.map(p => maClip(p.merchant || "Unknown", 30) + (rows.length > 1 ? " " + money(p.amount) : "") + ", " + maFD(new Date(dateOf(p)))).join("; ") + ".");
+  const lines = [], back = rows.filter(p => bAmtC(p) < 0).length, nTx = recapCount({ buys: rows.length - back, refunds: back });   // counted as the recap does
+  if(rows.length <= 3) lines.push(nTx + ": " + rows.map(p => maClip(p.merchant || "Unknown", 30) + (rows.length > 1 ? " " + money(p.amount) : "") + ", " + maFD(new Date(dateOf(p)))).join("; ") + ".");
   else{
     const top = rows.slice().sort((a, b) => bAmtC(b) - bAmtC(a))[0];
-    lines.push(rows.length + " purchases. Biggest: " + maClip(top.merchant || "Unknown", 30) + " " + money(top.amount) + ".");
+    lines.push(nTx + ". Biggest: " + maClip(top.merchant || "Unknown", 30) + " " + money(top.amount) + ".");
   }
   // compared with the same stretch before (a week or a cycle)
   let prev = null;
@@ -16123,12 +16248,12 @@ function maRunSpent(ex, over){
   const card = maCard({ label, big: maSM(totalC), lines, foot: foot.join(". "), actions: act });
   // whole family, no other filter: who spent it, adding up to the big number
   if(!f.person && !f.shops && totalC !== 0){
-    const memo = new Map(), per = { joel: 0, acama: 0, third: 0, none: 0 };
-    for(const p of rows) per[maOwnerOf(p, memo) || "none"] += bAmtC(p);
+    const per = { joel: 0, acama: 0, third: 0, none: 0 };
+    for(const p of rows) per[maOwnerOf(p) || "none"] += bAmtC(p);
     const used = CAPTURE_WHO.filter(k => per[k] !== 0);
     if(used.length || per.none){
       card.rows = used.map(k => [maName(k), maSM(per[k]), k]);
-      if(per.none) card.rows.push(["Not sorted yet", maSM(per.none), "none"]);
+      if(per.none) card.rows.push([axNoneName, maSM(per.none), "none"]);
       card.rowsTitle = "Who spent it";
     }
   }
@@ -16154,6 +16279,7 @@ function maPayCard(who){
     lines.push("minus " + him + " cards " + maM(S.cardC) + ", debit orders " + maM(S.debitC) + " and Future bills " + maM(S.billC) + (S.itemsC ? " and other payments " + maM(S.itemsC) : "") + ".");
   }
   const card = maCard({ label: maLab(!H.known && S.outC === 0 ? nm + "'s account" : label), big: !H.known && S.outC === 0 ? "" : H.big, tone: H.neg ? "over" : "", lines, how: null, copyC: H.known ? H.cents : null });
+  if(H.known && mbPayHint()) card.lines.push(mbPayHint());
   let nOwn = 0; try{ nOwn = wCounts(wRows()).left; }catch(e){}
   if(nOwn > 0){
     card.lines.push({ t: nOwn + (nOwn === 1 ? " thing has" : " things have") + " no owner yet, so this number may change.", tone: "warn" });
@@ -16174,7 +16300,7 @@ function maRunPay(ex){
   if(who) return maPayCard(who);
   const others = CAPTURE_WHO.filter(k => k !== "joel");
   const tiles = others.map(k => { const S = acSummary(k), H = acHead(S); return { k: maName(k), v: H.known ? (H.neg ? "Top up " : "") + H.big : "Pay not set", sub: H.known ? (H.neg ? "needs a top up" : H.zero ? "nothing to send" : "pays across to " + maName("joel")) : S.outC ? "going out " + maM(S.outC) : "nothing yet", tone: H.neg ? "over" : "", dot: k }; });
-  return maCard({ label: maLab("Pay across"), tiles, chips: others.map(k => maA(maName(k) + "'s account", maPhrase(maName(k) + " pay across"))), foot: "The same numbers as each account screen." });
+  return maCard({ label: maLab("Pay across"), tiles, chips: others.map(k => maA(maName(k) + "'s account", maPhrase(maName(k) + " pay across"))), foot: ["The same numbers as each account screen.", mbPayHint()].filter(Boolean).join(" ") });
 }
 
 // ---------- 4. what's due ----------
@@ -16188,11 +16314,21 @@ function maDebitNext(day){
   }
   return best;
 }
+// the same by the calendar, past payday too (short months use their last day), as the Now card lists it
+function maDebitDate(day){
+  const today = maMid(new Date());
+  for(let k = 0; k < 2; k++){
+    const last = new Date(today.getFullYear(), today.getMonth() + k + 1, 0).getDate();
+    const d = new Date(today.getFullYear(), today.getMonth() + k, Math.min(day, last), 12);
+    if(d >= today) return d;
+  }
+  return null;
+}
 function maDueItems(horizonEnd){
   const out = [], today = maMid(new Date());
   for(const x of counted(data.fixedItems || [])){
-    if(!x.dueDay || !debitStillToCome(x)) continue;
-    const d = maDebitNext(x.dueDay) || debitDateInCycle(x.dueDay);
+    if(!x.dueDay) continue;
+    const d = +horizonEnd === +currentCycleEnd() ? maDebitNext(x.dueDay) : maDebitDate(x.dueDay);   // up to payday: only this cycle's own dates
     if(!d || d >= horizonEnd) continue;
     out.push({ x, d, c: bz(x.amount), auto: true, over: false, col: "fixedItems" });
   }
@@ -16205,7 +16341,7 @@ function maDueItems(horizonEnd){
   out.sort((a, b) => (b.over - a.over) || (a.d - b.d) || String(a.x.name).localeCompare(String(b.x.name)));
   return out;
 }
-const maWhoTag = x => acClean(x.from) ? maName(acClean(x.from)) : "";
+const maWhoTag = x => !(typeof axOn === "function" && axOn()) && acClean(x.from) ? maName(acClean(x.from)) : "";
 function maItemFind(tokens){
   const T = tokens.filter(w => w.length > 2 && !MA_STOP.has(w) && !/^(due|pay|paid|payment|payments|bill|bills|come|comes|coming|get|gets|go|goes|when|day)$/.test(w));
   if(!T.length) return [];
@@ -16262,7 +16398,7 @@ function maDueOne(h, whenOnly){
     const d = maDebitNext(x.dueDay) || debitDateInCycle(x.dueDay);
     if(debitAfterPayday(x)) card.lines.push("It comes out by itself on the " + ordinal(Number(x.dueDay)) + ", right after payday.");
     else if(d && d >= today) card.lines.push("It comes out by itself on the " + ordinal(Number(x.dueDay)) + ". Still to come: " + maFD(d) + ".");
-    else card.lines.push("It comes out by itself on the " + ordinal(Number(x.dueDay)) + ". This cycle's one has already gone out" + (d ? " (" + maFD(d) + ")" : "") + ".");
+    else card.lines.push("It comes out by itself on the " + ordinal(Number(x.dueDay)) + ". This cycle's one has already gone out" + (d ? " (" + maFD(d) + ")" : "") + ". Next one: " + maFD(maDebitDate(x.dueDay)) + ".");
     if(maWhoTag(x)) card.lines.push("Paid from " + maWhoTag(x) + "'s account.");
     return card;
   }
@@ -16311,7 +16447,7 @@ function maRunWhy(ex){
     if(top.length) lines.push("Biggest so far: " + top.map(p => maClip(p.merchant || "Unknown", 24) + " " + money(p.amount)).join(", ") + ".");
     return maCard({ label: maLab("Why " + nm + " looks like that"), big: signedMoney(f.left), tone: f.left < 0 ? "over" : "", lines, actions: [maShow(b)] });
   }
-  const p = plan(), days = daysUntilPayday();
+  const p = plan();
   const parts = [["Food", p.foodUsed], ["Spending", p.spendingUsed], ["Fixed debits", p.fixed], ["Future bills", p.future], ["South Africa", p.sa], ["Savings", p.savings]].sort((a, c) => c[1] - a[1]);
   const how = [["Income", money(p.inc)]].concat(parts.map(q => ["− " + q[0], money(q[1])]), [["Left after all planned", signedMoney(p.buffer)]]);
   if(p.buffer < 0 && p.inc > 0){
@@ -16324,7 +16460,7 @@ function maRunWhy(ex){
   }
   if(p.inc <= 0) return maCard({ label: maLab("Why"), lines: ["No income is added yet, so there is nothing to compare the plan with."], how, actions: [maA("Open the plan", () => maLeave(() => showScreen("budget")))] });
   return maCard({ label: maLab("Is anything wrong?"), big: signedMoney(p.buffer), tone: "ok",
-    lines: ["Nothing is wrong. " + money(p.buffer) + " is left after everything is planned, with " + days + (days === 1 ? " day" : " days") + " to go."], how, actions: [maA("See the plan", () => maLeave(() => showScreen("budget")), "ghost")] });
+    lines: ["Nothing is wrong. " + money(p.buffer) + " is left after everything is planned. " + paydayText() + "."], how, actions: [maA("See the plan", () => maLeave(() => showScreen("budget")), "ghost")] });
 }
 
 // ---------- 6. can we afford it ----------
@@ -16389,7 +16525,7 @@ function maRunAfford(ex, over){
     lines.push(nm + " left now " + maSM(r.leftC));
     lines.push("After this " + maSM(r.afterC));
     if(r.verdict === "not"){
-      lines.push({ t: maM(amountC) + " would put " + nm + " " + maM(-r.afterC) + " over its budget. After payday (in " + r.days + (r.days === 1 ? " day" : " days") + ") a new cycle starts" + (amountC > r.budgetC ? ", but it's more than a whole " + nm + " budget (" + maM(r.budgetC) + ")" : "") + ".", tone: "over" });
+      lines.push({ t: maM(amountC) + " would put " + nm + " " + maM(-r.afterC) + " over its budget. After payday (" + (daysToPayday() === 0 ? "today" : daysToPayday() === 1 ? "tomorrow" : "in " + daysToPayday() + " days") + ") a new cycle starts" + (amountC > r.budgetC ? ", but it's more than a whole " + nm + " budget (" + maM(r.budgetC) + ")" : "") + ".", tone: "over" });
     }else if(r.verdict === "stretch"){
       const perDay = r.restC > 0 ? r.restC / r.days : 0, short = perDay > 0 ? Math.min(r.days, Math.max(1, Math.ceil(-r.headC / perDay))) : r.days;
       lines.push({ t: "You can pay it, but you'd likely run short about " + short + (short === 1 ? " day" : " days") + " before payday.", tone: "warn" });
@@ -16399,7 +16535,7 @@ function maRunAfford(ex, over){
     }
   }
   if(r.planOver) lines.push({ t: "Heads up: your whole plan is already " + money(-r.p.buffer) + " over your income.", tone: "warn" });
-  if(who){
+  if(who && !(typeof axOn === "function" && axOn())){
     const S = acSummary(who);
     if(S.leftC !== null) lines.push(maName(who) + "'s account after bills: " + maSM(S.leftC));
   }
@@ -16970,14 +17106,30 @@ function mbPaint(el, html){
 
 // ---------- payday: which payday are we near, and what is ticked ----------
 // Routine window: 3 days before payday to 4 days after. Returns { at, key, before, n, off } or null.
+// The ticks belong to the payday's calendar date, so they stay when the phone changes time zone. Up to v14.26 the key was the exact moment
+// (digits only): those are copied over once, from any such key within a day of this payday.
+function mbPayKey(d){
+  const key = localDateValue(d);
+  if(mb.keySeen === key) return key;
+  mb.keySeen = key;
+  let ks = []; try{ ks = Object.keys(localStorage); }catch(e){}
+  for(const pre of ["mbTicks:", "mbDone:"]){
+    if(mbGet(pre + key) !== null) continue;
+    const old = ks.filter(k => k.startsWith(pre) && /^\d{9,}$/.test(k.slice(pre.length)) && Math.abs(Number(k.slice(pre.length)) - d.getTime()) < MB_DAY);
+    if(old.length) mbSet(pre + key, pre === "mbDone:" ? "1" : JSON.stringify(Object.assign({}, ...old.map(k => mbJ(k, {})))));
+  }
+  return key;
+}
 function mbPayday(now){
   now = now || new Date();
   const s = currentCycleStart(), e = currentCycleEnd();
   const nE = daysFromToday(e, now), nS = daysFromToday(s, now);
-  if(nE <= 3) return { at: e, key: String(e.getTime()), before: true, n: nE, off: 0 };
-  if(nS >= -4) return { at: s, key: String(s.getTime()), before: false, n: nS, off: -1 };
+  if(nE <= 3) return { at: e, key: mbPayKey(e), before: true, n: nE, off: 0 };
+  if(nS >= -4) return { at: s, key: mbPayKey(s), before: false, n: nS, off: -1 };
   return null;
 }
+// Until 10pm on payday the account screen still adds up the old cycle, so it points to the routine for the amount to move.
+function mbPayHint(){ const pd = workspace === "main" ? mbPayday() : null; return pd && pd.before ? "On payday, use the amount in the Payday routine." : ""; }
 function mbTicksRead(key){ const t = mbJ("mbTicks:" + key, null); return t || mb.ticksMem[key] || {}; }
 function mbTicksWrite(key, t){ mb.ticksMem[key] = t; mbSet("mbTicks:" + key, JSON.stringify(t)); }
 function mbDoneFlag(key){ return mbGet("mbDone:" + key) === "1"; }
@@ -16996,9 +17148,19 @@ function mbSaRand(){
   const r = zarRateValue();
   return counted(data.saItems || []).reduce((s, x) => s + (Number(x.zarAmount || 0) > 0 ? Number(x.zarAmount) : Number(x.amount || 0) * r), 0);
 }
+// What to move on payday funds the cycle that starts that night at 10pm, so it is the same number before and after 10pm: the usual pay (or the pay
+// typed in), once-off income dated in the new cycle, whole Food / Spending budgets, bills and other payments. Purchases never change it.
+function mbPaySummary(w, pd){
+  const S = acSummary(w), s = pd.at, e = getAdjustedPayday(s.getFullYear(), s.getMonth() + 1);
+  const inc = (data.incomeItems || []).filter(x => acOk(x, w)), once = inRange(data.onceOffIncome || [], s, e).filter(x => acOk(x, w));
+  const over = acOverride(w), auto = acCents(total(inc)) + acCents(total(once)), marked = inc.length + once.length > 0;
+  const cardC = W_BUCKETS.reduce((c, b) => { const r = wReserve(b); return c + (r.mode === "owner" && r.owner === w ? r.budgetC : 0); }, 0);
+  const pay = { over, auto, marked, valueC: over !== null ? acCents(over) : marked ? auto : null }, outC = cardC + S.debitC + S.billC + S.itemsC;
+  return { ...S, cardC, outC, pay, leftC: pay.valueC === null ? null : pay.valueC - outC };
+}
 // The steps. Each: { id, title, label, amt (text), sub, why, auto ("" | "Nothing to move." | "Already recorded"), moveC (cents to move, 0 if not a transfer), who }
 function mbSteps(pd){
-  const steps = [];
+  const steps = [], late = " Extra income added before 10pm on payday is not in this.";
   const L = cycleSummary(pd.off);
   const fb = Number(data.settings.foodBudget || 0), sb = Number(data.settings.spendingBudget || 0);
   const look = [];
@@ -17008,17 +17170,17 @@ function mbSteps(pd){
   if(L.savings) look.push("Saved " + money(L.savings));
   steps.push({ id: "look", title: "Look back", bullets: look, why: "From the Payday recap for this cycle.", moveC: 0 });
   const pays = [];
-  for(const w of CAPTURE_WHO){ const P = acPayOf(w); if(P.valueC !== null && P.valueC > 0) pays.push({ w, c: P.valueC }); }
-  steps.push({ id: "landed", title: "Pay landed?", pays, why: "These are the pay amounts in your Income list. This only ticks a box. The app can't see your bank.", moveC: 0 });
+  for(const w of CAPTURE_WHO){ const P = mbPaySummary(w, pd).pay; if(P.valueC !== null && P.valueC > 0) pays.push({ w, c: P.valueC }); }
+  steps.push({ id: "landed", title: "Pay landed?", pays, why: "These are the pay amounts in your Income list. This only ticks a box. The app can't see your bank." + late, moveC: 0 });
   for(const w of CAPTURE_WHO){
-    const S = acSummary(w), H = acHead(S);
+    const S = mbPaySummary(w, pd), H = acHead(S);
     if(S.pay.valueC === null){
       if(S.outC > 0) steps.push({ id: "p-" + w, who: w, title: captureName(w), needPay: true, moveC: 0, why: "No pay is set for " + captureName(w) + ", so there is no number to move." });
       continue;
     }
     const transfer = H.neg || (w !== "joel" && !H.zero);
-    const row = { id: "p-" + w, who: w, title: captureName(w), label: H.label, amt: H.big, why: wSentence(S), moveC: 0, sub: "" };
-    if(transfer){ row.moveC = H.cents; row.sub = H.neg ? "" : "From " + captureName(w) + "'s account"; }
+    const row = { id: "p-" + w, who: w, title: captureName(w), label: H.label, amt: H.big, why: wSentence(S) + " This is for the new pay cycle, from " + shortDate(pd.at) + ". What was already spent on the cards does not change it." + late, moveC: 0, sub: "" };
+    if(transfer){ row.moveC = H.cents; row.sub = H.neg ? "For the new cycle" : "From " + captureName(w) + "'s account, for the new cycle"; }
     else{ row.auto = "Nothing to move."; if(w === "joel") row.sub = "Stays in " + captureName(w) + "'s account"; }
     steps.push(row);
   }
@@ -17026,26 +17188,35 @@ function mbSteps(pd){
   if(mbC(ft) > 0) steps.push({ id: "kk", title: "Future bills set-aside", amt: money(ft), moveC: mbC(ft), sub: mbPlural(counted(data.futureItems || []).length, "bill", "bills") + ", set aside evenly", why: "The same set-aside total Home shows for Future bills." });
   const sp_ = Number(data.settings.savingsPlan || 0);
   if(mbC(sp_) > 0){
-    const rec = mbSavedC(pd) >= mbC(sp_);
-    steps.push({ id: "sav", title: "Savings", amt: money(sp_), moveC: rec ? 0 : mbC(sp_), auto: rec ? "Already recorded" : "", sub: rec ? "A Savings Deposit is already in your list" : "", why: "Your savings plan per cycle." });
+    const got = mbSavedC(pd), rec = got >= mbC(sp_), left = rec ? 0 : mbC(sp_) - got, part = !rec && got > 0;
+    steps.push({ id: "sav", title: "Savings", amt: rec ? money(sp_) : money(left / 100), moveC: left, auto: rec ? "Already recorded" : "", sub: rec ? "A Savings Deposit is already in your list" : part ? money(got / 100) + " already recorded" : "", why: part ? "Your savings plan is " + money(sp_) + " per cycle, minus what is already in your list." : "Your savings plan per cycle." });
   }
   const sa = saTotal();
   if(mbC(sa) > 0) steps.push({ id: "sa", title: "South Africa support", amt: money(sa) + " (" + rand(mbSaRand()) + ")", moveC: mbC(sa), sub: "At " + zarRateValue() + " Rand to the dollar", why: "Your South Africa list, in Rand at today's rate." });
   return steps;
 }
+// A step ticked Done keeps the amount it said at that moment ({ c: cents, l: its label } under "moved" in the ticks of that payday).
+// A tick from an older version has no amount: that step just shows today's figure, as it always did.
+function mbMoved(s, ticks){
+  const m = s.tick === 1 && ticks.moved && ticks.moved[s.id];
+  if(!m || !(m.c > 0)) return;
+  if(m.c !== s.moveC){ s.amt = money(m.c / 100); s.why = "This is what you ticked as moved. " + (s.auto || s.needPay ? "" : "Worked out again now, it would be " + money(s.moveC / 100) + ". ") + (s.why || ""); }
+  if(m.l) s.label = m.l;
+  s.moveC = s.movedC = m.c; s.auto = ""; s.needPay = false;
+}
 function mbPayState(){
   const pd = mbPayday(); if(!pd) return null;
   const steps = mbSteps(pd), ticks = mbTicksRead(pd.key);
-  steps.forEach(s => { s.tick = ticks[s.id] || 0; s.done = !!(s.tick || s.auto); });
+  steps.forEach(s => { s.tick = ticks[s.id] || 0; mbMoved(s, ticks); s.done = !!(s.tick || s.auto); });
   const allDone = steps.every(s => s.done), finished = mbDoneFlag(pd.key);
   const totalC = steps.reduce((a, s) => a + (s.moveC || 0), 0);
   return Object.assign({}, pd, { steps, allDone, finished, totalC, doneN: steps.filter(s => s.done).length });
 }
 
 // ---------- signals ----------
-const MB_ORDER = ["held", "payday", "bill", "quiet", "over", "review", "soon", "unsorted"];
-const MB_ICON = { held: "ban", payday: "calendar", bill: "receipt", quiet: "card", over: "chart", review: "check", soon: "calendar", unsorted: "family" };
-const MB_TONE = { held: "warn", payday: "ok", bill: "fixed", quiet: "neutral", over: "warn", review: "warn", soon: "future", unsorted: "neutral" };
+const MB_ORDER = ["held", "payday", "part", "bill", "quiet", "over", "review", "soon", "unsorted"];
+const MB_ICON = { part: "check", held: "ban", payday: "calendar", bill: "receipt", quiet: "card", over: "chart", review: "check", soon: "calendar", unsorted: "family" };
+const MB_TONE = { part: "warn", held: "warn", payday: "ok", bill: "fixed", quiet: "neutral", over: "warn", review: "warn", soon: "future", unsorted: "neutral" };
 function mbSigHeld(){
   const n = inboxHeld.length; if(!n) return null;
   const h = inboxHeld[0];
@@ -17147,11 +17318,19 @@ function mbSigSoon(){
   const shown = l.slice(0, 2).map(i => i.name + " " + money(i.c / 100) + " on " + mbDayLabel(i.d));
   return { id: "soon", score: 30, title: "This week: " + shown.join(", ") + (l.length > 2 ? " and " + (l.length - 2) + " more" : "") + ".", body: "", cta: mb.soonOpen ? "Hide" : "Show", list: l, sigKey: "soon:" + l.map(i => i.name + i.c + mbDayLabel(i.d)).join("|") };
 }
+// A purchase that arrived after a Balance check had filed the same money as unlisted spending (see bcPartNext).
+function mbSigPart(){
+  if(workspace !== "main") return null;
+  const q = bcPartNext(); if(!q) return null;
+  return { id: "part", score: 90, title: "Is " + acTrim(q.p.merchant || "this purchase", 40) + " " + money(q.p.amount) + " part of the " + money(q.e.amount) + " unlisted spending?",
+    body: "It came in after your " + maBname(cleanPurchaseBucket(q.e)) + " balance check. Tap Yes if it is, so it is not counted twice.", cta: "Yes", pid: q.p.id, eid: q.e.id, sigKey: "part:" + q.p.id };
+}
+const mbPartBtns = s => [["Yes", 1], ["No", 0]].map(([t, v]) => `<button type="button" class="${v ? "mbPartY" : "ghost"}" data-f="part-${v}" data-p="${esc(s.pid)}" data-e="${esc(s.eid)}" onclick="bcPartAnswer(this.dataset.p,this.dataset.e,${v === 1})">${t}</button>`).join("");
 function mbSigUnsorted(){
   const left = wCounts(wRows()).left; if(!(left > 0)) return null;
   return { id: "unsorted", score: 40, title: left === 1 ? "1 thing has no owner yet" : left + " things have no owner yet", body: "Tell the app whose account each one comes out of.", cta: "Pick who owns them" };
 }
-const MB_SIGS = { held: mbSigHeld, payday: mbSigPayday, bill: mbSigBill, quiet: mbSigQuiet, over: mbSigOver, review: mbSigReview, soon: mbSigSoon, unsorted: mbSigUnsorted };
+const MB_SIGS = { held: mbSigHeld, payday: mbSigPayday, part: mbSigPart, bill: mbSigBill, quiet: mbSigQuiet, over: mbSigOver, review: mbSigReview, soon: mbSigSoon, unsorted: mbSigUnsorted };
 function mbSignals(){
   const list = []; let errs = 0;
   MB_ORDER.forEach((id, i) => {
@@ -17178,7 +17357,7 @@ function mbSigRow(s, snoozed){
   const sub = s.id === "soon" && mb.soonOpen ? mbSoonHtml(s.list) : "";
   return `<div class="mbRow" data-id="${esc(s.id)}"><span class="mbIc tone-${MB_TONE[s.id]}" aria-hidden="true">${ico(MB_ICON[s.id])}</span>
     <div class="mbTx"><div class="mbT">${esc(s.title)}</div>${s.body ? `<div class="mbB">${esc(s.body)}</div>` : ""}${snoozed ? `<div class="mbB mbZz">Snoozed on this phone</div>` : ""}${sub}</div>
-    <button type="button" class="tiny ghost mbMini" data-f="r-${esc(s.id)}" data-id="${esc(s.id)}" onclick="mbRun(this.dataset.id)">${esc(s.cta)}</button></div>`;
+    ${s.id === "part" ? `<div class="mbMini mbPart">${mbPartBtns(s)}</div>` : `<button type="button" class="tiny ghost mbMini" data-f="r-${esc(s.id)}" data-id="${esc(s.id)}" onclick="mbRun(this.dataset.id)">${esc(s.cta)}</button>`}</div>`;
 }
 function mbNowRender(){
   const el = document.getElementById("mbNow"); if(!el) return;
@@ -17206,7 +17385,7 @@ function mbNowRender(){
     if(top){
       html += `<div class="mbMain"><span class="mbIc big tone-${MB_TONE[top.id]}" aria-hidden="true">${ico(MB_ICON[top.id])}</span>
         <div class="mbTx"><div class="mbT">${esc(top.title)}</div>${top.body ? `<div class="mbB">${esc(top.body)}</div>` : ""}${top.id === "soon" && mb.soonOpen ? mbSoonHtml(top.list) : ""}</div></div>
-        <div class="mbActs"><button type="button" class="mbCta" data-f="cta" data-id="${esc(top.id)}" onclick="mbRun(this.dataset.id)">${esc(top.cta)}</button>
+        <div class="mbActs">${top.id === "part" ? `<div class="mbCta mbPart">${mbPartBtns(top)}</div>` : `<button type="button" class="mbCta" data-f="cta" data-id="${esc(top.id)}" onclick="mbRun(this.dataset.id)">${esc(top.cta)}</button>`}
         <button type="button" class="mbNot" data-f="not" data-id="${esc(top.id)}" onclick="mbNotNow(this.dataset.id)">Not now</button></div>`;
     }else{
       html += `<div class="mbQuiet" role="status"><span class="mbOk" aria-hidden="true">${ico("check")}</span><span>Nothing new. ${esc(mbPlural(snoozed.length, "thing is", "things are"))} snoozed on this phone.</span></div>`;
@@ -17292,6 +17471,7 @@ function mbStepHtml(s, i, isCur, st){
   else main = s.sub ? `<div class="mbB">${esc(s.sub)}</div>` : "";
   const title = s.needPay ? "Set " + captureName(s.who) + "'s pay first" : s.label || s.title;
   if(s.amt && !s.needPay) amt = `<b class="mbAmt">${esc(s.amt)}</b>`;
+  if(s.movedC) main += `<div class="mbAuto">Moved ${esc(money(s.movedC / 100))}</div>`;
   if(s.auto) main += `<div class="mbAuto">${esc(s.auto)}</div>`;
   const e = esc(s.id);
   let acts = "";
@@ -17328,14 +17508,16 @@ function mbPayTidy(){
 }
 window.mbTick = function(id, v){
   const pd = mbPayday(); if(!pd) return;
-  const t = mbTicksRead(pd.key), prev = t[id] || 0;
-  t[id] = v; mbTicksWrite(pd.key, t);
-  showUndo(v === 2 ? "Skipped. Nothing changed in your money." : "Ticked. Nothing changed in your money.", () => { const u = mbTicksRead(pd.key); if(prev) u[id] = prev; else delete u[id]; mbTicksWrite(pd.key, u); render(); });
+  const st = v === 1 ? mbPayState() : null, now = st && st.steps.find(s => s.id === id);
+  const t = mbTicksRead(pd.key), prev = t[id] || 0, was = (t.moved || {})[id];
+  const moved = (o, m) => { o.moved = { ...(o.moved || {}) }; if(m) o.moved[id] = m; else delete o.moved[id]; };
+  t[id] = v; moved(t, now && now.moveC > 0 ? { c: now.moveC, l: now.label || "" } : null); mbTicksWrite(pd.key, t);
+  showUndo(v === 2 ? "Skipped. Nothing changed in your money." : "Ticked. Nothing changed in your money.", () => { const u = mbTicksRead(pd.key); if(prev) u[id] = prev; else delete u[id]; moved(u, was); mbTicksWrite(pd.key, u); render(); });
   render();
 };
 window.mbUntick = function(id){
   const pd = mbPayday(); if(!pd) return;
-  const t = mbTicksRead(pd.key); delete t[id]; mbTicksWrite(pd.key, t); render();
+  const t = mbTicksRead(pd.key); delete t[id]; if(t.moved) delete t.moved[id]; mbTicksWrite(pd.key, t); render();
 };
 window.mbWhy = function(id){ mb.why[id] = !mb.why[id]; render(); };
 window.mbSetPay = function(id){
@@ -17425,7 +17607,7 @@ function mbFcBodyHtml(){
   const R = { food: projInfo("food"), spending: projInfo("spending"), fuel: projInfo("fuel") };
   const left = R.food.daysLeft != null ? R.food.daysLeft : R.spending.daysLeft;
   const aimsAll = mbJ("mbTarget", {}), aims = aimsAll.cycle === String(currentCycleStart().getTime()) ? aimsAll : {};
-  let h = `<div class="card mbFcHead"><h2>Where this cycle will land</h2><div class="small">${left != null ? esc(mbPlural(left, "day", "days") + " left") : ""}</div>`;
+  let h = `<div class="card mbFcHead"><h2>Where this cycle will land</h2><div class="small">${left != null ? esc(paydayText()) : ""}</div>`;
   h += ["food", "spending", "fuel"].map(k => mbRowHtml(k, R[k], aims)).join("");
   h += `<div class="small mbNote">This is an estimate from how you've spent so far this cycle.</div></div>`;
   const kinds = ["food", "spending", "fuel"].filter(k => R[k].reliable && R[k].budget > 0);
@@ -18208,7 +18390,7 @@ window.mcWarnPick = function(what){
     const day = Math.min(N - 1, Math.floor(prog * N));
     const aria = B > 0 ? whole(L) + " left of " + whole(B) + " for Food and Spending, " + dTxt + " to payday. " + (st === "ok" ? "On track." : st === "warn" ? "Spending a little fast." : "Over budget.") : "No Food or Spending budget set yet.";
     D.mount($("hx-gauge"), noData ? "" : D.gauge({ value: B > 0 ? clamp(L / B, 0, 1) : 0, pace: clamp(1 - prog, 0, 1), state: st, ticks: N, today: day, cap: "Left to spend", amount: B > 0 ? L : 0,
-      sub: B > 0 ? "of " + whole(B) : "No budget yet", pill: ICON("calendar") + E(days === 1 ? "Payday tomorrow" : days + " days to payday"), label: aria }), [noData, L, B, N, day, st, days].join("|"));
+      sub: B > 0 ? "of " + whole(B) : "No budget yet", pill: ICON("calendar") + E(paydayText()), label: aria }), [noData, L, B, N, day, st, days, paydayText()].join("|"));
     D.mount($("hx-empty"), noData ? D.empty({ art: "wallet", tone: "90,169,255", title: "Add your pay to start", text: "Then you will see what is left to spend each day.", actionHtml: '<button class="ghost" onclick="showScreen(\'budget\')">Add your pay</button>' }) : "", "e" + noData);
     // a long figure must stay inside the arc
     const gn = card.querySelector(".ds-gauge__num");
@@ -18269,7 +18451,7 @@ window.mcWarnPick = function(what){
     card.__hxSpent = spent;
     // long numbers must still fit next to the capsule
     const big = card.querySelector(".trackLeft .big");
-    if(big && budget > 0){ const base = fuel ? 25 : 34; big.style.fontSize = D.fmt.fit(left, base) + "px"; } else if(big) big.style.fontSize = "";
+    if(big && budget > 0){ const base = fuel ? 25 : 34; big.style.fontSize = D.fmt.fit(Math.abs(left), base) + "px"; } else if(big) big.style.fontSize = "";
   }
 
   /* ---- the "Other planned totals" tiles ---- */
@@ -18415,7 +18597,7 @@ function exEntryList(){
 function exCycle(){
   const s = currentCycleStart(), e = currentCycleEnd(), day = 86400000;
   const n = Math.max(1, Math.round((e - s) / day)), el = Math.min(n, Math.max(0.01, (Date.now() - s) / day));
-  return { s, e, n, el, left: daysUntilPayday() };
+  return { s, e, n, el, left: daysToPayday() };
 }
 // cumulative spend by day for the runway line (counted entries only)
 function exRunway(list, cy){
@@ -18516,7 +18698,7 @@ function exEntries(){
     const per = total / Math.max(1, Math.floor(cy.el)), big = counted(list).reduce((m, p) => Math.max(m, Number(p.amount) || 0), 0);
     const stats = document.getElementById("exEntStats");
     if(stats){
-      const h = '<div class="ds-stat"><small>Per day</small><b>' + money(per) + '</b></div><div class="ds-stat"><small>Biggest</small><b>' + (big > 0 ? money(big) : "none yet") + '</b></div><div class="ds-stat"><small>Days left</small><b>' + cy.left + "</b></div>";
+      const h = '<div class="ds-stat"><small>Per day</small><b>' + money(per) + '</b></div><div class="ds-stat"><small>Biggest</small><b>' + (big > 0 ? money(big) : "none yet") + '</b></div><div class="ds-stat"><small>Days left</small><b>' + (cy.left || "today") + "</b></div>";
       if(stats._h !== h){ stats._h = h; stats.innerHTML = h; }
     }
     document.getElementById("entries").dataset.st = st;
@@ -18598,14 +18780,14 @@ function exRecap(){
     const html = `<div class="recapHero ex-rhero ${cur ? "is-live" : spent <= budget ? "is-good" : "is-bad"} ds-hero ds-st-${st}">
         <div class="ex-rhero__ring">${ring}</div>
         <div class="recapHeroMain"><div class="recapVerdict">${verdict}</div>
-        <div class="small">${r.count} purchase${r.count === 1 ? "" : "s"} • compared with your current budgets</div></div></div>
+        <div class="small">${recapCount(r)} • compared with your current budgets</div></div></div>
       ${bad}
       ${bucketHtml("Food", "cart", "food", r.food, fb)}
       ${bucketHtml("Spending", "card", "spend", r.spending, sb)}
       ${cats.length ? `<div class="recapSection ex-where"><h3>Where it went</h3><div class="ex-where__grid">${donut}<div class="ex-where__list">${catRows}</div></div></div>` : ""}
       <div class="recapFacts">${facts}</div>
       ${cmp}`;
-    const sig = [recapOffset, spent, budget, r.count, r.cats.length, r.cats.map(c => c.join(":")).join(","), r.bad, r.savings, r.onceOff].join("|");
+    const sig = [recapOffset, spent, budget, r.count, r.buys, String(r.topShop), r.topShopVisits, r.cats.length, r.cats.map(c => c.join(":")).join(","), r.bad, r.savings, r.onceOff].join("|");
     DS.mount(body, html, sig);
   }catch(e){ console.warn("ex recap:", e && e.message); }
 }
@@ -18921,19 +19103,20 @@ function exEmptyFix(root, art, tone){
     var items = (data.futureItems || []).filter(function(x){ return !x.excluded; }), now = new Date();
     var m0 = new Date(now.getFullYear(), now.getMonth(), 1, 12), end = new Date(m0.getFullYear(), m0.getMonth() + 12, 1, 12);
     var col = []; for(var i = 0; i < 12; i++) col.push({ v: 0, n: 0 });
-    var undated = 0, dueSoon = 0;
+    var undated = 0, nBills = 0, total = 0, late = 0, year = new Date(now.getFullYear() + 1, now.getMonth(), now.getDate(), 12);   // the words count twelve months from today; the bars are this month and the next eleven
     items.forEach(function(x){
       var d = null; try{ d = bpNextDue(x); }catch(err){}
       if(!d){ undated++; return; }
       var step = billEvery(x);
       for(var k = 0; k < 80; k++){
         var due = addMonthsKeepDay(d, k * step);
-        if(due >= end) break;
+        if(due > year || (k && due >= year)) break;   // a yearly bill due today counts once
+        nBills++; total += Number(x.amount || 0);
+        if(due >= end){ late++; continue; }
         var mi = (due.getFullYear() - m0.getFullYear()) * 12 + due.getMonth() - m0.getMonth();
         if(mi >= 0 && mi < 12){ col[mi].v += Number(x.amount || 0); col[mi].n++; }
       }
     });
-    var any = col.some(function(c){ return c.v > 0; });
     if(!items.length){ DS.mount(host, "", "none"); return; }
     var W = 340, H = 140, base = 92, top = 24, cw = 26, gap = 2.2, x0 = (W - (cw * 12)) / 2, mx = 1;
     col.forEach(function(c){ mx = Math.max(mx, c.v); });
@@ -18950,10 +19133,9 @@ function exEmptyFix(root, art, tone){
       if(c.v > 0 && c.v >= mx * 0.45 && i - lastLab > 1){ sv += '<text class="pxRun__amt" x="' + f1(clamp(x + w / 2, 22, W - 22)) + '" y="' + f1(base - h - 7) + '" text-anchor="middle">' + E(short(c.v)) + "</text>"; lastLab = i; }
     });
     sv += '<text class="pxRun__yr" x="' + x0 + '" y="' + (H - 2) + '">' + m0.getFullYear() + (m0.getMonth() ? "  to  " + (m0.getFullYear() + 1) : "") + "</text></svg>";
-    var total = col.reduce(function(a, c){ return a + c.v; }, 0), nBills = col.reduce(function(a, c){ return a + c.n; }, 0);
     var aria = "Bills over the next 12 months: " + nBills + (nBills === 1 ? " bill" : " bills") + " adding up to " + money(total) + ".";
-    var chips = '<div class="pxKey">' + (any ? '<span><b>' + nBills + "</b> " + (nBills === 1 ? "bill" : "bills") + " in 12 months</span><span><b>" + E(short(total)) + "</b> to pay</span>" : "<span>No dates set yet</span>") + (undated ? "<span>" + undated + " with no date</span>" : "") + "</div>";
-    DS.mount(host, '<div class="pxRunWrap" role="img" aria-label="' + E(aria) + '">' + sv + "</div>" + chips, col.map(function(c){ return c.v; }).join(",") + "|" + undated);
+    var chips = '<div class="pxKey">' + (nBills ? '<span><b>' + nBills + "</b> " + (nBills === 1 ? "bill" : "bills") + " in 12 months</span><span><b>" + E(short(total)) + "</b> to pay</span>" + (late ? "<span><b>" + late + "</b> of them in " + MON[end.getMonth()] + " " + end.getFullYear() + "</span>" : "") : undated < items.length ? "<span>Nothing due in 12 months</span>" : "<span>No dates set yet</span>") + (undated ? "<span>" + undated + " with no date</span>" : "") + "</div>";
+    DS.mount(host, '<div class="pxRunWrap" role="img" aria-label="' + E(aria) + '">' + sv + "</div>" + chips, col.map(function(c){ return c.v; }).join(",") + "|" + [undated, nBills, total, late].join("|"));
   }
 
   /* ---------- South Africa: rand to dollars ---------- */
@@ -19070,7 +19252,7 @@ function exEmptyFix(root, art, tone){
   /* ---------- Acama's account and Who is who: avatar head, how-we-worked-it-out ribbon ---------- */
   var LCOL = { pay: "var(--ok)", "res-food": "var(--c-food)", "res-spending": "var(--c-spend)", cards: "var(--c-spend)", bills: "var(--c-future)", debit: "var(--c-fixed)", items: "var(--c-sa)" };
   var LNAME = { "res-food": "Food", "res-spending": "Spending", cards: "Cards", bills: "Bills", debit: "Debit orders", items: "Other" };
-  function num(t){ var n = parseFloat(String(t).replace(/[^0-9.\-]/g, "")); return isNaN(n) ? 0 : n; }
+  function num(t){ var n = parseFloat(String(t).replace(/\u2212/g, "-").replace(/[^0-9.\-]/g, "")); return isNaN(n) ? 0 : n; }
   function pxAcctDecor(el){
     var card = el.querySelector(":scope > .card[class*='insP-']");
     if(card && !card.querySelector(".pxAcHead")){
@@ -19287,8 +19469,6 @@ function axGuardScreens(){
   };
   const tryF = maTry;
   maTry = function(){ const l = tryF.apply(this, arguments); return ax.on ? l.filter(c => !/pay across/i.test(c[0] + " " + c[1])) : l; };
-  const own = maOwnerOf;   // with joint cards the card's owner is just whose name it is in: the phone that tapped is who spent it
-  maOwnerOf = function(p, memo){ return ax.on ? (insPurchaseWho(p) || "") : own.apply(this, arguments); };
 }
 
 // ===== who made it: the cycle's purchases, per person, per budget (the same numbers as Where it went)
@@ -19529,7 +19709,7 @@ function bcSumSince(acct, since, left){
     if(aDupHid(p) || (p.excluded && !left) || cleanPurchaseBucket(p) !== acct.bucket) continue;
     if(String(p.merchant ?? "").startsWith("TEST - ")) continue;
     if(String(p.id || "").startsWith("bc_") || String(p.createdBy || "").startsWith("balance:")) continue;   // what an earlier check filed was already taken off its own gap
-    if(!(dateOf(p) > since) && !bcLateDay(p, since)) continue;
+    if(!(dateOf(p) > since) && (!bcLateDay(p, since) || (p.bcPart && p.bcPart !== "no"))) continue;   // bcPart: they said Yes, it was spent before that check
     try{ const card = wCardOf(p, memo); if(card && card.tag === "ignore") continue; }catch(e){}
     const v = bAmtC(p);
     if(!Number.isFinite(v)) continue;
@@ -19572,7 +19752,7 @@ const bcCheck = guarded(async function(){
       if(!(addV >= 0) || addV >= 1e9){ bc.err = "Money added should be a plain amount, like 100. Leave it empty if none."; bcRender(); try{ addEl.focus({ preventScroll:true }); }catch(e){} return; }
     }
     const nowC = bcCents(nowV), at = Date.now();
-    const r = Object.assign({ acct: a.k, at, nowC, filed: false, id: "bc_" + a.k + "_" + at }, bcWork(a, nowC, bcCents(addV), prev));
+    const r = Object.assign({ acct: a.k, at, nowC, from: prev ? prev.at : 0, filed: false, id: "bc_" + a.k + "_" + at }, bcWork(a, nowC, bcCents(addV), prev));
     const check = { balance: nowC / 100, at, by: axWho() };
     const was = bc.checks[a.k];
     bc.checks = Object.assign({}, bc.checks, { [a.k]: check }); bcLsSet(JSON.stringify(bc.checks));
@@ -19604,7 +19784,7 @@ const bcFile = guarded(async function(){
     if((data.purchases || []).some(p => p.id === id)){ bcRender(); return setTimeout(() => notify("That was already added, so it was not added twice."), 60); }
     const amount = r.gapC / 100, who = axWho();
     const ref = familyItem("purchases", id);
-    const fresh = { bucket: a.bucket, amount, merchant: BC_SHOP, category: "Other", date: new Date().toISOString(), createdAt: serverTimestamp(), createdBy: "balance:" + (who || "unknown"), source: "balance", needsReview: false };
+    const fresh = { bucket: a.bucket, amount, merchant: BC_SHOP, category: "Other", date: new Date().toISOString(), createdAt: serverTimestamp(), createdBy: "balance:" + (who || "unknown"), source: "balance", needsReview: false, bcFrom: r.from, bcTo: r.at };   // the two checks it lies between: a purchase from that time that turns up later is asked about (bcPartNext)
     write(setDoc(ref, fresh));
     whLogAdd("purchases", id, fresh);
     bcRender();
@@ -19619,6 +19799,64 @@ const bcFile = guarded(async function(){
 window.bcFile = bcFile;
 window.bcSkip = function(){ bc.result = null; bc.err = ""; goBack(); };
 
+// ----- a purchase that turns up after its money was filed as unlisted spending: it counts at once, and the Now card asks if it is the same money.
+// Two additive fields on the purchase hold the answer: bcPart ("no", or the id of the unlisted entry it came off) and bcPartC (the cents taken off).
+// Entries filed before v14.27 do not say which two checks they lie between, so nothing is asked about those.
+function bcPartNext(){
+  const all = data.purchases || [], live = p => !p.excluded && bAmtC(p) > 0;
+  const filed = all.filter(e => e.source === "balance" && String(e.id).startsWith("bc_") && live(e) && e.bcFrom > 0 && e.bcTo > e.bcFrom);
+  if(!filed.length) return null;
+  const memo = new Map(), made = p => { const d = toDateMaybe(p.createdAt); return d ? d.getTime() : 0; };
+  let best = null;
+  for(const p of all){
+    if(p.source === "balance" || p.bcPart || p.possibleRepeat || !live(p) || String(p.merchant ?? "").startsWith("TEST - ")) continue;
+    const at = dateOf(p), t = made(p), e = filed.find(x => cleanPurchaseBucket(x) === cleanPurchaseBucket(p) && t > x.bcTo && at <= x.bcTo && (at > x.bcFrom || bcLateDay(p, x.bcFrom)));
+    if(!e || (best && best.t <= t)) continue;
+    const c = wCardOf(p, memo);
+    if((c && c.tag === "ignore") || aDupKids(p.id).some(k => k.bcPart)) continue;
+    best = { p, e, t };
+  }
+  return best;
+}
+// Yes takes it off the unlisted entry, undo puts it back. One transaction on both records, so two phones can never do it twice.
+// An entry with nothing left is left out of the totals (excluded), never deleted.
+function bcPartTx(pid, eid, undo){
+  const pr = familyItem("purchases", pid), er = familyItem("purchases", eid);
+  return withTimeout(FSX.runTransaction(db, async tx => {
+    const ps = await tx.get(pr), es = await tx.get(er);
+    if(!ps.exists() || !es.exists()) return null;
+    const p = ps.data(), e = es.data(), pc = bAmtC(p), ec = bAmtC(e);
+    if(undo){
+      if(p.bcPart !== eid) return null;
+      tx.update(er, e.bcOut ? { excluded: false, bcOut: false, ...stamp() } : { amount: (ec + Number(p.bcPartC || 0)) / 100, ...stamp() });
+      tx.update(pr, { bcPart: "", bcPartC: 0 });
+      return { e, was: ec, now: e.bcOut ? ec : ec + Number(p.bcPartC || 0), out: !!e.bcOut };
+    }
+    if(p.bcPart || p.excluded || e.excluded || !(pc > 0) || !(ec > 0)) return null;
+    const c = Math.min(pc, ec), out = c === ec;
+    tx.update(er, out ? { excluded: true, bcOut: true, ...stamp() } : { amount: (ec - c) / 100, bcOut: false, ...stamp() });
+    tx.update(pr, { bcPart: eid, bcPartC: c });
+    return { e, was: ec, now: ec - c, c, out };
+  }), 9000);
+}
+const bcPartYes = guarded(async function(pid, eid, undo){
+  if(navigator.onLine === false) return notify("Couldn't do that with no signal. Try again when you are online.");
+  let r;
+  try{ r = await bcPartTx(pid, eid, undo); }catch(e){ return notify("Couldn't save that just now. Try again in a moment."); }
+  if(!r) return notify("Already sorted.");
+  const e = { ...r.e, id: eid };
+  if(r.out) whLogExclude("purchases", e, !undo);
+  else logChange({ kind: "edit", col: "purchases", docId: eid, ...whOf("purchases", { ...e, amount: r.now / 100 }), before: { amount: r.was / 100 }, after: { amount: r.now / 100 } });
+  scheduleRender();
+  if(undo) notify("Undone. Both are counted again.");
+  else showUndo(r.out ? "Done. The unlisted spending is not counted any more." : "Done. " + money(r.now / 100) + " of unlisted spending is left.", () => { bcPartYes(pid, eid, true); });
+}, "bcPart");
+window.bcPartAnswer = function(pid, eid, yes){
+  if(yes) return bcPartYes(pid, eid, false);
+  bWriteItem("purchases", pid, { bcPart: "no" }, { merge: true, quiet: true });
+  showUndo("OK. Both stay counted.", () => bWriteItem("purchases", pid, { bcPart: "" }, { merge: true, quiet: true }));
+};
+
 // ----- the screen
 function bcResultHtml(r){
   const a = bcAcct(r.acct);
@@ -19627,7 +19865,7 @@ function bcResultHtml(r){
   if(r.kind === "first") return `<div class="card bcRes">${icon("ok")}<h3>Got it.</h3><p>Got it. Next time I'll tell you what I missed.</p><p class="bcSub">Starting point for ${esc(a.name)}: ${money(r.nowC / 100)}.</p>${done}</div>`;
   if(r.kind === "match") return `<div class="card bcRes">${icon("ok")}<h3>All matched.</h3><p>All matched. Nothing missed.</p>${done}</div>`;
   if(r.kind === "more") return `<div class="card bcRes">${icon("gap")}<h3>The bank shows more</h3><p>The bank shows ${money(-r.gapC / 100)} more than I expected. Maybe a refund or a top-up.</p><p class="bcSub">Nothing was changed. I've saved this as your new starting point.</p>${done}</div>`;
-  if(r.filed) return `<div class="card bcRes">${icon("ok")}<h3>Added.</h3><p>${money(r.gapC / 100)} is now in ${esc(a.name)} as unlisted spending. You can undo it for a few seconds.</p>${done}</div>`;
+  if(r.filed) return `<div class="card bcRes">${icon("ok")}<h3>Added.</h3><p>${money(r.gapC / 100)} is now in ${esc(a.name)} as unlisted spending. You can undo it for a few seconds.</p><p class="bcSub">If a late tap turns up, Home will ask if it was part of this.</p>${done}</div>`;
   const nh = (typeof inboxHeld !== "undefined" && Array.isArray(inboxHeld)) ? inboxHeld.length : 0;   // Apple Pay taps still waiting for a look are money I did hear about
   const heldNote = nh ? `<p class="bcSub">${nh === 1 ? "1 Apple Pay tap is" : nh + " Apple Pay taps are"} still waiting under Needs a look. Some of this may be that. Sort it out first so nothing is counted twice.</p>` : "";
   const leftNote = r.leftN ? `<p class="bcSub" id="bcLeftNote">${r.leftN === 1 ? "1 entry" : r.leftN + " entries"} you left out (${money(r.leftC / 100)}) may be part of this. If so, tap Skip.</p>` : "";
@@ -19883,7 +20121,7 @@ V14_HOME_RENDERERS.push(bcRenderHome);
       const rows = (data.purchases || []).filter(p => !p.excluded && cleanPurchaseBucket(p) && localDateValue(new Date(dateOf(p))) === t);
       cents = bSumC(rows); n = rows.length;
     }catch(e){ c.classList.remove("on"); return; }
-    const html = n ? '<i></i>Today <b>' + esc(money(cents / 100)) + '</b>' : '<i></i>Nothing spent today';
+    const html = n ? '<i></i>Today <b>' + esc(money(cents / 100)) + '</b>' : '<i></i>Today <b>$0</b>';
     if(c._h !== html){ c._h = html; c.innerHTML = html; }
     c.setAttribute("aria-label", n ? "Spent today " + money(cents / 100) : "Nothing spent today");
     c.classList.add("on");
@@ -20080,23 +20318,23 @@ V14_HOME_RENDERERS.push(bcRenderHome);
     }finally{ clearTimeout(timer); }
   }
   function updUi(){
-    const u = cx.update, ready = u.state === "ready";
+    const u = cx.update, st = u.state === "checking" && !u.asked ? u.before : u.state, ready = st === "ready";   // a check the app does by itself never hides the last answer
     const big = el("cxVerBig"), stat = el("cxVerStat"), msg = el("cxVerMsg"), btn = el("cxCheckBtn");
     if(big) big.textContent = APP_VERSION;
     if(stat){
-      stat.className = "cxVerStat" + (ready ? " isNew" : u.state === "offline" ? " isOff" : "");
-      stat.textContent = ready ? "Update ready" : u.state === "offline" ? "Can't check" : u.state === "checking" ? "Checking" : u.state === "latest" ? "Up to date" : "Installed";
+      stat.className = "cxVerStat" + (ready ? " isNew" : st === "offline" ? " isOff" : "");
+      stat.textContent = ready ? "Update ready" : st === "offline" ? "Can't check" : st === "checking" ? "Checking" : st === "latest" ? "Up to date" : "Installed";
     }
     if(msg) msg.textContent = ready ? "Version " + u.remote + " is ready. Tap Update now. Your data is safe."
-      : u.state === "latest" ? "You have the newest version. Checked just now."
-      : u.state === "checking" ? "Checking for a newer version…"
-      : u.state === "offline" ? "Couldn't check just now. Try again when you have signal."
+      : st === "latest" ? "You have the newest version. Checked just now."
+      : st === "checking" ? "Checking for a newer version…"
+      : st === "offline" ? "Couldn't check just now. Try again when you have signal."
       : "The app checks for updates each time you open it.";
     if(btn){
-      btn.disabled = u.state === "checking";
-      btn.setAttribute("aria-busy", u.state === "checking" ? "true" : "false");
-      btn.innerHTML = (u.state === "checking" ? '<svg class="ic cxSpin" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 11a8 8 0 10-2.3 5.7"/><path d="M20 4v7h-7"/></svg>' : CX_SVG.refresh.replace("<svg", '<svg class="ic" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"'))
-        + (ready ? "Update now" : u.state === "checking" ? "Checking…" : "Check for updates");
+      btn.disabled = st === "checking";
+      btn.setAttribute("aria-busy", st === "checking" ? "true" : "false");
+      btn.innerHTML = (st === "checking" ? '<svg class="ic cxSpin" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 11a8 8 0 10-2.3 5.7"/><path d="M20 4v7h-7"/></svg>' : CX_SVG.refresh.replace("<svg", '<svg class="ic" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"'))
+        + (ready ? "Update now" : st === "checking" ? "Checking…" : "Check now");
     }
     const b = el("cxUpd");
     if(b){
@@ -20109,24 +20347,27 @@ V14_HOME_RENDERERS.push(bcRenderHome);
   // Check once per open (and again when the app comes back after a few hours). manual=true shows every answer.
   window.cxCheckUpdates = async function(manual){
     const u = cx.update;
-    if(u.state === "ready" && manual){ return cxApplyUpdate(); }
-    if(u.state === "checking") return;
-    u.state = "checking"; updUi();
+    if(manual && (u.state === "ready" || (u.state === "checking" && !u.asked && u.before === "ready"))){ return cxApplyUpdate(); }
+    if(u.state === "checking"){ if(manual && !u.asked){ u.asked = true; updUi(); } return u.job; }   // the app was already checking by itself: the tap still gets its answer
+    u.asked = !!manual; u.before = u.state; u.state = "checking"; updUi();
+    return u.job = cxCheckRun(u);
+  };
+  async function cxCheckRun(u){
     try{
       if(navigator.onLine === false) throw new Error("offline");
       try{ const reg = await navigator.serviceWorker.getRegistration(); if(reg){ cx.reg = reg; reg.update().catch(() => {}); if(reg.waiting) u.waiting = true; } }catch(e){}
       const remote = await fetchRemoteVersion();
       u.remote = remote; u.checkedAt = Date.now(); u.error = "";
       u.state = verNewer(remote, APP_VERSION) ? "ready" : "latest";
-      if(u.state === "ready"){ lsSet("xcUpdSeen", remote); if(manual) u.dismissed = false; }
+      if(u.state === "ready"){ lsSet("xcUpdSeen", remote); if(u.asked) u.dismissed = false; }
     }catch(e){
       u.state = "offline"; u.error = String(e && e.message || e).slice(0, 120);
-      if(!manual) u.state = "idle";
+      if(!u.asked) u.state = u.before;
     }
     updUi();
-    if(manual && cx.update.state === "latest") notify("You're up to date. " + APP_VERSION);
-    return cx.update.state;
-  };
+    if(u.asked && u.state === "latest") notify("You're up to date. " + APP_VERSION);
+    return u.state;
+  }
   // Tap to update: make the new copy the one this phone keeps, then reload. Pending saves live on the phone and are not lost.
   window.cxApplyUpdate = async function(){
     const u = cx.update;
@@ -20454,7 +20695,7 @@ V14_HOME_RENDERERS.push(bcRenderHome);
 
   /* ---- tab bar behaviour ---- */
   function wire(nav){
-    nav.addEventListener("click", e => { const b = e.target.closest(".hbTab"); if(b) select(b.dataset.hbTab, true); });
+    nav.addEventListener("click", e => { const b = e.target.closest(".hbTab"); if(b){ select(b.dataset.hbTab, true); bringUp(); } });
     nav.addEventListener("keydown", e => {
       const i = TABS.findIndex(t => t[0] === cur); let j = -1;
       if(e.key === "ArrowRight") j = (i + 1) % TABS.length; else if(e.key === "ArrowLeft") j = (i + TABS.length - 1) % TABS.length;
@@ -20492,6 +20733,13 @@ V14_HOME_RENDERERS.push(bcRenderHome);
       try{ const nav = $("hbTabs"), bar = nav.getBoundingClientRect(), pr = p.getBoundingClientRect(), stick = stickTop();
         if(bar.top <= stick + 2 && pr.top < bar.bottom){ window.scrollBy(0, pr.top - bar.bottom - 2); } }catch(e){}
     }
+  }
+  // A tapped tab whose cards start low on the screen (or below it): the tab bar goes up under the header, so the cards are in view. Never on opening the app.
+  function bringUp(){
+    try{
+      const pn = $("hbp-" + cur); if(!pn || pn.getBoundingClientRect().top <= innerHeight * .6) return;
+      window.scrollBy({ top: $("hbTabs").getBoundingClientRect().top - stickTop(), behavior: calm() ? "instant" : "smooth" });
+    }catch(e){}
   }
   function stickTop(){ const bar = $("dsBar"); const h = bar ? bar.getBoundingClientRect().height : 46; return h || 46; }
   /* a card that sits in another tab (the backup note, the Needs a look card from a Now button or the sort sheet) is shown first, then the page scrolls to it */
@@ -20545,7 +20793,7 @@ V14_HOME_RENDERERS.push(bcRenderHome);
   /* ---- slim bar text + pay-cycle line ---- */
   function days(){
     const d = $("hbDays"); if(!d) return;
-    const n = daysUntilPayday(), t = n === 1 ? "Payday tomorrow" : n === 0 ? "Payday today" : n + " days to payday", pr = Math.round(cycleProgress() * 100);
+    const t = paydayText(), pr = Math.round(cycleProgress() * 100);
     const sig = t + "|" + pr;
     if(d._hb !== sig){ d._hb = sig; d.innerHTML = '<span class="hbDaysTx">' + t + '</span><span class="hbPayBar" aria-hidden="true"><i style="width:' + pr + '%"></i></span>'; }
   }
@@ -20584,7 +20832,7 @@ V14_HOME_RENDERERS.push(bcRenderHome);
     sp.hidden = !(B > 0);
     setW(".hbBlue", 0, a); setW(".hbFuelUsed", a, hasSlice ? b : 0); setW(".hbFuelRes", rs, hasSlice ? res : 0);
     sp.querySelector(".hbPace").style.left = (pace * 100).toFixed(2) + "%";
-    const fc = $("fuelCard"), lab = hasF ? "Fuel, part of Spending. " + (left >= 0 ? mon(left) + " left" : mon(-left) + " over") + " of " + mon(F) + ". Open Fuel entries." : "Open Fuel entries";
+    const fc = $("fuelCard"), lab = hasF ? "Fuel, part of Spending. " + (left >= 0 ? mon(left) + " left" : mon(-left) + " over") + " of " + mon(F) + ". Open Fuel entries." : Fs > 0 ? "Fuel, part of Spending. " + mon(Fs) + " so far, no fuel budget set. Open Fuel entries." : "Open Fuel entries";
     if(fc && fc.getAttribute("aria-label") !== lab) fc.setAttribute("aria-label", lab);
     sp.setAttribute("aria-label", "Spending bar. " + mon(Math.max(0, S - Fs)) + " other spending, " + mon(Fs) + " fuel spent" + (hasF ? ", " + mon(Math.max(0, F - Fs)) + " fuel still set aside" : "") + ", of " + mon(B) + ".");
     row.classList.toggle("hbNoSlice", !hasSlice);
@@ -20687,6 +20935,7 @@ function refreshOnReturn(){
   renderedDayKey = dayKey();
   if(document.hidden || mainApp.classList.contains("hidden")) return;
   const today = localDateValue(new Date()), was = purchaseDate.max;
+  if(wb.checked && !wb.running && (wb.checkedDay !== today || wb.fail)) wb.checked = false;   // left open for days: the weekly copy is checked again once on a new day, or when the last look had no signal (the redraw below arms it)
   // An Add form left open and still empty moves on to today with it. Once something is typed (or it is an edit, or an Apple Pay tap) its date is left alone.
   if(was && was !== today && purchaseDate.value === was && !editingPurchaseId && !handInboxId && !purchaseAmount.value && !purchaseAmount.validity.badInput && !purchaseMerchant.value.trim()) purchaseDate.value = today;
   if(was) purchaseDate.max = today;   // the Add form's latest allowed date moves on too
