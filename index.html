@@ -4960,6 +4960,11 @@ body.dsPaused :is(#budget,#debit,#future,#south,#savings) .summaryTop::before{an
 @keyframes pxTravel{0%{transform:translate3d(0,0,0);opacity:0}15%{opacity:1}80%{opacity:1}100%{transform:translate3d(96px,0,0);opacity:0}}
 body.dsPaused .pxFx__pulse{animation-play-state:paused}
 .pxSaRib{margin-top:14px}
+.saBop{display:grid;gap:8px;margin:0}
+.saBop > div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:3px 12px;padding:12px 14px;border-radius:18px;background:rgba(var(--ink-rgb),.05);box-shadow:inset 0 0 0 1px rgba(var(--ink-rgb),.08)}
+.saBop dt{grid-column:1;font-size:13px;color:var(--text-3)}
+.saBop dd{grid-column:1;margin:0;font-size:17px;font-weight:700;line-height:1.3;color:var(--text);overflow-wrap:anywhere;-webkit-user-select:text;user-select:text}
+.saBop button{grid-column:2;grid-row:1 / span 2;width:auto;margin:0;min-height:44px;height:44px;padding:0 16px}
 .pxPrev{margin:8px 2px 0;font-size:14px;line-height:1.4;color:var(--text-3);min-height:20px}
 .pxPrev.is-on{color:rgb(var(--sa-rgb));font-weight:650}
 
@@ -6524,6 +6529,15 @@ body[data-screen="entries"]:not([data-screen="home"]) .appBar{background:rgba(va
       </div>
 
       <div class="card">
+        <h2>Bank transfer details</h2>
+        <div class="small sectionNote">Use these when you send this money to South Africa.</div>
+        <dl class="saBop">
+          <div><dt>Category</dt><dd>Disinvestment of capital</dd></div>
+          <div><dt>BoP code</dt><dd>511</dd><button type="button" class="tiny ghost" aria-label="Copy BoP code 511" onclick="copyText('511')">Copy</button></div>
+        </dl>
+      </div>
+
+      <div class="card">
         <h2>Monthly Rand items</h2>
         <div class="small sectionNote">Enter fixed South African monthly items in Rand. The app recalculates them to Australian dollars using the current exchange rate.</div>
         <div id="saList"></div>
@@ -7031,7 +7045,7 @@ const WORKSPACES = {
   main:   { prefix:"",        title:"Hugo Budget" },
   second: { prefix:"second_", title:"Hugo Budget · Second", heading:"Second Budget" }   // heading: the short words shown on Home
 };
-const APP_VERSION = "v14.28";
+const APP_VERSION = "v14.29";
 appVersionTop.textContent = APP_VERSION;
 let workspace = "main";
 try{ if(WORKSPACES[localStorage.getItem("hbWorkspace")]) workspace = localStorage.getItem("hbWorkspace"); }catch(e){}
