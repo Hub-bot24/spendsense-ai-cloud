@@ -6150,7 +6150,7 @@ body[data-screen="entries"]:not([data-screen="home"]) .appBar{background:rgba(va
     <section id="home">
       <div class="card accentCard hidden" id="copyFromMainCard">
         <div class="cardTitle"><span class="icon tone-spend"><svg class="ic"><use href="#i-copy"/></svg></span><h3>Start from Main Budget?</h3></div>
-        <div class="small">Copy your plan from Main Budget into this Second Budget one time: income, fixed debits, future payments, South Africa items, savings and budgets. Then change only what is different in this plan. Purchases are shared, so they already show in both.</div>
+        <div class="small">Copy your plan from Main Budget into this Second Budget one time: income, debit orders, future payments, South Africa items, savings and budgets. Then change only what is different in this plan. Purchases are shared, so they already show in both.</div>
         <button class="yellow" id="copyFromMainBtn" onclick="copyMainIntoSecond()">Copy Main Budget into Second Budget (one time)</button>
       </div>
 
@@ -6257,9 +6257,9 @@ body[data-screen="entries"]:not([data-screen="home"]) .appBar{background:rgba(va
       <div class="card listCard" id="hbBillsCard">
         <div class="label">Other planned totals</div>
         <div class="homeTotalsGrid">
-          <div class="miniTotal fixed" onclick="showScreen('debit')" role="button" tabindex="0" aria-label="Open Fixed Debit">
+          <div class="miniTotal fixed" onclick="showScreen('debit')" role="button" tabindex="0" aria-label="Open Main account">
             <div class="miniIcon"><svg class="ic"><use href="#i-receipt"/></svg></div>
-            <div class="miniBody"><div class="miniName">Fixed debit</div><div class="small paceLine" id="homeFixedToCome"></div></div>
+            <div class="miniBody"><div class="miniName">Main account</div><div class="small paceLine" id="homeFixedToCome"></div></div>
             <div class="amount" id="homeFixedTotal">$0</div>
             <svg class="ic chev"><use href="#i-chev-r"/></svg>
           </div>
@@ -6468,7 +6468,7 @@ body[data-screen="entries"]:not([data-screen="home"]) .appBar{background:rgba(va
       <div class="card summaryTop">
         <div class="pageHead"><span class="icon"><svg class="ic"><use href="#i-receipt"/></svg></span><div class="label">Total this cycle</div></div>
         <div class="big" id="debitTopTotal">$0</div>
-        <div class="small">Total fixed debit orders planned for this cycle.</div>
+        <div class="small">Debit orders that come out of your main account this cycle.</div>
         <div class="debitBar" id="debitBar" aria-hidden="true"><i class="out hidden" id="debitBarOut"></i><i class="come hidden" id="debitBarCome"></i><i class="after hidden" id="debitBarAfter"></i><i class="none hidden" id="debitBarNone"></i></div>
         <div class="pxViz" id="pxDebitViz"></div><div class="statPair debitStats">
           <div class="out"><small>Already out</small><b id="debitOutTotal">$0</b></div>
@@ -6480,13 +6480,13 @@ body[data-screen="entries"]:not([data-screen="home"]) .appBar{background:rgba(va
 
       <div class="card">
         <h2>Debit orders</h2>
-        <div class="small sectionNote">These are regular fixed debit orders. Add each one separately and update it when the amount changes.</div>
+        <div class="small sectionNote">Your pay goes into this account, and these come out of it by themselves. Add each one and update it when the amount changes.</div>
         <div id="fixedList"></div>
         <div class="formBlock">
           <label for="fixedName">Name</label><input id="fixedName" placeholder="Mortgage / Phone / Internet">
           <label for="fixedAmount">Amount</label><input id="fixedAmount" type="number" inputmode="decimal" step="1" placeholder="89">
           <label for="fixedDay">Day of the month it comes out (optional)</label><input id="fixedDay" type="number" inputmode="numeric" min="1" max="31" step="1" placeholder="e.g. 3">
-          <div id="acFrom-fixed"></div><button id="fixedSaveBtn" onclick="saveFixedItem()" style="margin-top:18px">Save Fixed Debit Order</button><button id="fixedCancelEditBtn" class="ghost hidden" onclick="cancelFixedEdit()">Cancel Edit</button>
+          <div id="acFrom-fixed"></div><button id="fixedSaveBtn" onclick="saveFixedItem()" style="margin-top:18px">Save Debit Order</button><button id="fixedCancelEditBtn" class="ghost hidden" onclick="cancelFixedEdit()">Cancel Edit</button>
         </div>
       </div>
     </section>
@@ -6501,7 +6501,7 @@ body[data-screen="entries"]:not([data-screen="home"]) .appBar{background:rgba(va
 
       <div class="card">
         <h2>Planned payments</h2>
-        <div class="small sectionNote">Bills that come up now and then, like car rego, insurance or the power bill. Enter the whole bill and how often it comes: the app works out what to set aside each pay cycle. Monthly bills that come straight out of your account belong in Fixed debit.</div>
+        <div class="small sectionNote">Bills that come up now and then, like car rego, insurance or the power bill. Enter the whole bill and how often it comes: the app works out what to set aside each pay cycle. Monthly bills that come straight out of your account belong in Main account.</div>
         <div id="futureList"></div>
         <div class="formBlock">
           <label for="futureName">Name</label><input id="futureName" placeholder="Car rego / Power / Insurance" oninput="previewFuture()">
@@ -6797,7 +6797,7 @@ body[data-screen="entries"]:not([data-screen="home"]) .appBar{background:rgba(va
       <div id="acBody"></div>
       <div class="card" id="acAdd">
         <h2 id="acAddTitle">Add a payment</h2>
-        <div class="small" id="acAddSub">It comes out of the combined pay, like Fixed debit, and shows in this tab.</div>
+        <div class="small" id="acAddSub">It comes out of the combined pay, like the Main account debit orders, and shows in this tab.</div>
         <label for="acItName">Name</label>
         <input id="acItName" maxlength="60" autocomplete="off" autocapitalize="words" placeholder="e.g. Phone, Netflix, Gym" enterkeyhint="next">
         <label for="acItAmt">Amount ($)</label>
@@ -7047,7 +7047,7 @@ const WORKSPACES = {
   main:   { prefix:"",        title:"Hugo Budget" },
   second: { prefix:"second_", title:"Hugo Budget · Second", heading:"Second Budget" }   // heading: the short words shown on Home
 };
-const APP_VERSION = "v14.30";
+const APP_VERSION = "v14.31";
 appVersionTop.textContent = APP_VERSION;
 let workspace = "main";
 try{ if(WORKSPACES[localStorage.getItem("hbWorkspace")]) workspace = localStorage.getItem("hbWorkspace"); }catch(e){}
@@ -7285,7 +7285,7 @@ window.copyMainIntoSecond = async function(){
     copiedFromMain = true; renderCopyCard();
     return alert("Main Budget has already been copied into this Second Budget.");
   }
-  if(!confirm("Copy your plan from Main Budget into Second Budget?\n\nThis ADDS Main's income (including once-off), fixed debits, future payments, South Africa items and savings entries next to whatever Second already has, and REPLACES Second's budget numbers, savings plan, balance and target, tax rate and rand rate with Main's.\n\nThis can only be done once. Purchases are shared and are not copied.")) return;
+  if(!confirm("Copy your plan from Main Budget into Second Budget?\n\nThis ADDS Main's income (including once-off), debit orders, future payments, South Africa items and savings entries next to whatever Second already has, and REPLACES Second's budget numbers, savings plan, balance and target, tax rate and rand rate with Main's.\n\nThis can only be done once. Purchases are shared and are not copied.")) return;
 
   copyFromMainBtn.disabled = true;
   copyFromMainBtn.textContent = "Copying...";
@@ -8700,7 +8700,7 @@ try{ history.replaceState({ screen:"home", depth:0 }, ""); }catch(e){}
 const V14_ALWAYS = [], V14_HOME_RENDERERS = [], V14_SCREENS = {};
 let currentScreen = "home";
 // Sub-screens name themselves in the top bar (display only).
-const SCREEN_TITLES = { cards:"Cards", paysetup:"Apple Pay setup", capture:"Silent Apple Pay", budget:"Report", debit:"Fixed debit orders", future:"Future bills", south:"South Africa", savings:"Savings", recap:"Payday recap", activity:"Activity" };
+const SCREEN_TITLES = { cards:"Cards", paysetup:"Apple Pay setup", capture:"Silent Apple Pay", budget:"Report", debit:"Main account", future:"Future bills", south:"South Africa", savings:"Savings", recap:"Payday recap", activity:"Activity" };
 // An unfinished edit is dropped when its screen is left, or the next new item would be saved over the old one. A half-typed NEW item stays.
 const EDIT_FORMS = {
   budget: [() => incomeName.dataset.editingId, "cancelIncomeEdit"], debit: [() => fixedName.dataset.editingId, "cancelFixedEdit"], future: [() => futureName.dataset.editingId, "cancelFutureEdit"],
@@ -9025,7 +9025,7 @@ window.editFixedItem = function(id){
   bFormOpened("fixedItems", id, { name: fixedName.value.trim(), amount: Number(fixedAmount.value), dueDay: Number(fixedDay.value) || undefined, from: acClean(item.from) || undefined });
   fixedName.dataset.editingId = id;
 
-  if(document.getElementById("fixedSaveBtn")) fixedSaveBtn.textContent = "Update Fixed Debit Order";
+  if(document.getElementById("fixedSaveBtn")) fixedSaveBtn.textContent = "Update Debit Order";
   if(document.getElementById("fixedCancelEditBtn")) fixedCancelEditBtn.classList.remove("hidden");
 
   fixedName.scrollIntoView({ behavior: SCROLL_BEHAVIOR(), block: "center" });
@@ -9037,7 +9037,7 @@ window.cancelFixedEdit = function(){
   fixedAmount.value = "";
   fixedDay.value = "";
   delete fixedName.dataset.editingId;
-  if(document.getElementById("fixedSaveBtn")) fixedSaveBtn.textContent = "Save Fixed Debit Order";
+  if(document.getElementById("fixedSaveBtn")) fixedSaveBtn.textContent = "Save Debit Order";
   if(document.getElementById("fixedCancelEditBtn")) fixedCancelEditBtn.classList.add("hidden");
 }
 
@@ -9122,12 +9122,12 @@ window.saveFixedItem = async function(){
 
   const item = { ...(dueDay ? { name, amount, dueDay } : { name, amount }), ...acFromField("fixed"), ...stamp() };
 
-  return bSaveItem({ col:"fixedItems", editingId, existing, name, item, noun:"Fixed debit order", drop:["dueDay", "from"], form:"fixed", oldText: x => money(x.amount), newText: money(amount), clear: () => {
+  return bSaveItem({ col:"fixedItems", editingId, existing, name, item, noun:"Debit order", drop:["dueDay", "from"], form:"fixed", oldText: x => money(x.amount), newText: money(amount), clear: () => {
     fixedName.value = "";
     fixedAmount.value = "";
     fixedDay.value = "";
     delete fixedName.dataset.editingId;
-    if(document.getElementById("fixedSaveBtn")) fixedSaveBtn.textContent = "Save Fixed Debit Order";
+    if(document.getElementById("fixedSaveBtn")) fixedSaveBtn.textContent = "Save Debit Order";
     if(document.getElementById("fixedCancelEditBtn")) fixedCancelEditBtn.classList.add("hidden");
   } });
 }
@@ -9625,7 +9625,7 @@ function whLegacyActivityEvents(limit = 80){   // v14.1 version, no longer used
   for(const o of data.onceOffIncome || []){
     add(toDateMaybe(o.createdAt) || toDateMaybe(o.date), o.createdBy, () => [iconChip("cash", "income"), "added " + esc(o.note || o.type || "income"), o.amount, "Once-off income"]);
   }
-  for(const [col, label, icon] of [["fixedItems","Fixed debit",iconChip("receipt","fixed")],["futureItems","Future payment",iconChip("calendar","future")],["saItems","South Africa",iconChip("pin","sa")],["incomeItems","Income",iconChip("cash","income")]]){
+  for(const [col, label, icon] of [["fixedItems","Main account",iconChip("receipt","fixed")],["futureItems","Future payment",iconChip("calendar","future")],["saItems","South Africa",iconChip("pin","sa")],["incomeItems","Income",iconChip("cash","income")]]){
     for(const x of data[col] || []){
       const amount = () => col === "saItems" ? dynamicMonthlyAudValue(x) : x.amount;
       add(toDateMaybe(x.updatedAt), x.updatedBy, () => [icon, `saved ${esc(x.name)}`, amount(), label]);
@@ -9813,7 +9813,7 @@ function allocOuts(p){
   return [
     ["Food " + (p.foodSpent > p.food ? "(actual spent)" : "(budget)"), p.foodUsed, "--c-food"],
     ["Spending " + (p.spendingSpent > p.spending ? "(actual spent)" : "(budget)"), p.spendingUsed, "--c-spend"],
-    ["Fixed Debit Orders", p.fixed, "--c-fixed"],
+    ["Main account debits", p.fixed, "--c-fixed"],
     ["Future bills", p.future, "--c-future"],
     ["South Africa Support", p.sa, "--c-sa"],
     ["Planned Savings", p.savings, "--c-savings"]
@@ -9821,7 +9821,7 @@ function allocOuts(p){
 }
 // When the plan is bigger than income the bar is scaled to the plan: a white line marks where
 // income runs out and the part past it is hatched red, so 456% never looks like a healthy 90%.
-const ALLOC_KEYS = ["Food", "Spending", "Fixed debits", "Future bills", "South Africa", "Savings"];
+const ALLOC_KEYS = ["Food", "Spending", "Main account", "Future bills", "South Africa", "Savings"];
 function allocBarHtml(p, compact){
   const outs = allocOuts(p);
   const outTotal = outs.reduce((sum, o) => sum + Math.max(0, o[1]), 0);
@@ -9921,7 +9921,7 @@ function renderPlan(){
         ? `<span class="srOnly">Comes out on the ${ordinal(Number(x.dueDay))} </span>` + dueDayChip(x) + (x.excluded ? "" : debitAfterPayday(x) ? `<span class="tag tag-after">After payday</span>` : debitStillToCome(x) ? `<span class="tag tag-upcoming">Still to come</span>` : `<span class="tag tag-done">Already out</span>`)
         : "No day set"),
       actions: excludeButton("fixedItems", x) + editButton("editFixedItem", x.id) + deleteButton("fixedItems", x.id)
-    })).join("") + `<div class="row totalRow"><span>Total Fixed Debit Orders</span><strong>${money(fixedTotal())}</strong></div>` : `<div class="small listEmpty">No fixed debit orders yet.</div>`;
+    })).join("") + `<div class="row totalRow"><span>Total debit orders</span><strong>${money(fixedTotal())}</strong></div>` : `<div class="small listEmpty">No debit orders yet.</div>`;
   }
 
   // Future payments
@@ -10255,7 +10255,7 @@ function renderPaySetup(){
 // ---------- Home: setup checklist (per budget tab) ----------
 const SETUP_ITEMS = [
   { key:"salaries", label:"Set your salaries", go: () => openBudgetSection("incomeSettings") },
-  { key:"bills", label:"Add fixed debit orders", go: () => showScreen("debit") },
+  { key:"bills", label:"Add debit orders", go: () => showScreen("debit") },
   { key:"future", label:"Add future payments (optional)", go: () => showScreen("future") },
   { key:"sa", label:"Add South Africa support (optional)", go: () => showScreen("south") },
   { key:"savings", label:"Set your savings plan", go: () => showScreen("savings") },
@@ -12256,7 +12256,7 @@ const WH_FIELDS = {
 const WH_COLS = Object.keys(WH_FIELDS);
 const WH_KINDS = ["add","edit","delete","exclude","include","paid","unpaid","budget"];
 const WH_ID = /^[A-Za-z0-9_-]{1,100}$/, WH_COL = /^[A-Za-z0-9_]{1,40}$/;
-const WH_WHERE = { fixedItems:"Fixed debit", futureItems:"Future payment", saItems:"South Africa", incomeItems:"Income", onceOffIncome:"Once-off income", transfers:"Savings", billPayments:"Future payment" };
+const WH_WHERE = { fixedItems:"Main account", futureItems:"Future payment", saItems:"South Africa", incomeItems:"Income", onceOffIncome:"Once-off income", transfers:"Savings", billPayments:"Future payment" };
 const WH_ICON = { fixedItems:["receipt","fixed"], futureItems:["calendar","future"], saItems:["pin","sa"], incomeItems:["cash","income"], onceOffIncome:["cash","income"], billPayments:["calendar","future"] };
 // settings number -> [what the history calls it, which budget it belongs to]
 const WH_SETTINGS = { foodBudget:["Food budget","food"], spendingBudget:["Spending budget","spending"], fuelBudget:["Fuel budget","spending"],
@@ -12731,7 +12731,7 @@ function whCollect(full){
   for(const o of data.onceOffIncome || []){
     add(toDateMaybe(o.createdAt) || toDateMaybe(o.date), o.createdBy, "onceOffIncome", o.id, "add", byKey(o), () => [iconChip("cash", "income"), "added " + esc(o.note || o.type || "income"), o.amount, "Once-off income"]);
   }
-  for(const [col, label, icon] of [["fixedItems","Fixed debit",iconChip("receipt","fixed")],["futureItems","Future payment",iconChip("calendar","future")],["saItems","South Africa",iconChip("pin","sa")],["incomeItems","Income",iconChip("cash","income")]]){
+  for(const [col, label, icon] of [["fixedItems","Main account",iconChip("receipt","fixed")],["futureItems","Future payment",iconChip("calendar","future")],["saItems","South Africa",iconChip("pin","sa")],["incomeItems","Income",iconChip("cash","income")]]){
     for(const x of data[col] || []){
       const amount = () => col === "saItems" ? dynamicMonthlyAudValue(x) : x.amount;
       add(toDateMaybe(x.updatedAt), x.updatedBy, col, x.id, "save", null, () => [icon, `saved ${esc(x.name)}`, amount(), label]);
@@ -13595,7 +13595,7 @@ function acDebitsHtml(S){
     return `<div class="acRow${x.excluded ? " acOff" : ""}"><b class="acName">${esc(acTrim(x.name || "Debit order", 60))}</b><b class="acAmt">${money(x.amount)}</b><div class="acMeta">${meta}</div>
       <div class="acMeta"><button type="button" class="acLink" onclick="acEditDebit('${esc(x.id)}')">Edit</button> <button type="button" class="acLink" onclick="askDelete('fixedItems','${esc(x.id)}')">Delete</button></div></div>`;
   }).join("");
-  return `<div class="card">${acSect("Debit orders", S.debitC, "Paid from this account. They also come out of the combined pay, like Fixed debit. All count, paid or still to come.")}
+  return `<div class="card">${acSect("Debit orders", S.debitC, "Paid from this account. They also come out of the combined pay, like the Main account debit orders. All count, paid or still to come.")}
     <div class="acList">${list || `<div class="small acNone">No debit orders are set to this account.</div>`}</div></div>`;
 }
 function acBillsHtml(S){
@@ -13627,7 +13627,7 @@ function acItemsHtml(S){
   const list = S.itemsAll.map(x => `<div class="acRow"><b class="acName">${esc(x.name)}</b><b class="acAmt">${money(x.amount)}</b>
     <div class="acMeta"><button type="button" class="acLink" onclick="acItMove('${esc(x.id)}')">Count in the plan</button> <button type="button" class="acLink" onclick="acItDelete('${esc(x.id)}')">Delete</button></div></div>`).join("");
   if(!S.itemsAll.length) return "";
-  return `<div class="card">${acSect("Added earlier (not in the plan)", S.itemsC, "These were added before and count in this tab only. Tap Count in the plan to move one into Fixed debit.")}
+  return `<div class="card">${acSect("Added earlier (not in the plan)", S.itemsC, "These were added before and count in this tab only. Tap Count in the plan to move one into Main account.")}
     <div class="acList">${list || `<div class="small acNone">Nothing added yet. Use the box below.</div>`}</div></div>`;
 }
 function acPutItems(who, list){
@@ -13675,7 +13675,7 @@ window.acItMove = function(id){
   write(addDoc(familyCol("fixedItems"), wsData({ name: x.name, amount: x.amount, from: who, ...stamp() })));
   acPutItems(who, list.filter(v => v.id !== id));
   render();
-  notify("Moved " + x.name + " into Fixed debit.");
+  notify("Moved " + x.name + " into Main account.");
 };
 window.acItDelete = function(id){
   const who = acWho, list = acItemsOf(who), x = list.find(v => v.id === id);
@@ -16879,14 +16879,14 @@ function maRunWhy(ex){
     return maCard({ label: maLab("Why " + nm + " looks like that"), big: signedMoney(f.left), tone: f.left < 0 ? "over" : "", lines, actions: [maShow(b)] });
   }
   const p = plan();
-  const parts = [["Food", p.foodUsed], ["Spending", p.spendingUsed], ["Fixed debits", p.fixed], ["Future bills", p.future], ["South Africa", p.sa], ["Savings", p.savings]].sort((a, c) => c[1] - a[1]);
+  const parts = [["Food", p.foodUsed], ["Spending", p.spendingUsed], ["Main account", p.fixed], ["Future bills", p.future], ["South Africa", p.sa], ["Savings", p.savings]].sort((a, c) => c[1] - a[1]);
   const how = [["Income", money(p.inc)]].concat(parts.map(q => ["− " + q[0], money(q[1])]), [["Left after all planned", signedMoney(p.buffer)]]);
   if(p.buffer < 0 && p.inc > 0){
     const spendTop = parts.find(q => q[0] === "Spending");
     return maCard({ label: maLab("Why it's red"), big: signedMoney(p.buffer), tone: "over",
       lines: ["Your plan spends " + money(p.inc - p.buffer) + " but your income is " + money(p.inc) + ", so you're " + money(-p.buffer) + " over.",
         "The biggest pieces are " + parts.slice(0, 3).map(q => q[0] + " " + money(q[1])).join(", ") + ".",
-        "Every $100 less in " + (spendTop && parts[0][0] !== "Fixed debits" ? parts[0][0] : "Spending") + " moves it $100 closer."], how,
+        "Every $100 less in " + (spendTop && parts[0][0] !== "Main account" ? parts[0][0] : "Spending") + " moves it $100 closer."], how,
       actions: [maA("See the plan", () => maLeave(() => showScreen("budget")))] });
   }
   if(p.inc <= 0) return maCard({ label: maLab("Why"), lines: ["No income is added yet, so there is nothing to compare the plan with."], how, actions: [maA("Open the plan", () => maLeave(() => showScreen("budget")))] });
@@ -16988,7 +16988,7 @@ function maRunCannot(ex){
   let t = "Open Entries", fn = () => openEntries("spending");
   if(/\b(budget|income|pay|salary|wage|savings plan|plan)\b/.test(s)){ t = "Open the plan"; fn = () => showScreen("budget"); }
   else if(/\b(bill|bills|rego|insurance|paid|tick|krag|future)\b/.test(s)){ t = "Open the bills"; fn = () => showScreen("future"); }
-  else if(/\b(debit|direct debit|mortgage|rent|subscription)\b/.test(s)){ t = "Open Fixed debit"; fn = () => showScreen("debit"); }
+  else if(/\b(main account|debit|direct debit|mortgage|rent|subscription)\b/.test(s)){ t = "Open Main account"; fn = () => showScreen("debit"); }
   else if(/\b(account|owner|move|transfer|whose)\b/.test(s)){ t = "Open the account"; fn = () => showScreen("acct"); }
   return maCard({ kind: "nope", label: maLab("Not by sentence"), title: "I can't do that by sentence yet.", lines: ["Changing or deleting things is safer on the screen, where you can see it first. It only takes a moment."].concat(/\b(undo|last)\b/.test(s) ? ["The Undo button only shows for a few seconds after an add."] : []), actions: [maA(t, () => maLeave(fn))] });
 }
@@ -21014,7 +21014,7 @@ V14_HOME_RENDERERS.push(bcRenderHome);
       + row("Waiting to sync", f.pending ? waitingText() : "Nothing", f.pending ? "isWarn" : "isOk")
       + row("Last cloud update", f.lastData ? when(f.lastData) : "Not yet") + row("Last fully synced", f.lastSynced ? when(f.lastSynced) : "Not yet") + "</div>";
     h += '<div class="cxCard"><h3>Your data</h3>' + row("Purchases loaded now", f.counts.purchases.toLocaleString("en-AU")) + (ol.mem ? row("Safe in the cloud (last count)", ol.mem.total.toLocaleString("en-AU")) : "") + row("Income items", String(f.counts.income + f.counts.onceOff))
-      + row("Fixed debits", String(f.counts.fixed)) + row("Future bills items", String(f.counts.future)) + row("South Africa items", String(f.counts.south)) + row("Cards", String(f.counts.cards))
+      + row("Debit orders", String(f.counts.fixed)) + row("Future bills items", String(f.counts.future)) + row("South Africa items", String(f.counts.south)) + row("Cards", String(f.counts.cards))
       + row("Saved on this phone", f.storage || bytes(f.local)) + "</div>";
     h += '<div class="cxCard"><h3>Speed</h3>' + row("Screen draw (average)", f.avg ? f.avg + " ms" : "Not measured yet") + row("Slowest draw", f.max ? f.max + " ms" : "–")
       + row("Slow moments", f.long ? f.long + " (longest " + f.longMax + " ms)" : "None noticed", f.long ? "isWarn" : "isOk") + "</div>";
