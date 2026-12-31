@@ -1650,6 +1650,7 @@ body:not([data-screen]) #netBadge.offBadge,body[data-screen="home"] #netBadge.of
 .legendRow b{flex:0 0 78px;color:var(--text);font-weight:650}
 .legendDot{flex:0 0 10px;width:10px;height:10px;margin:0 2px 0 4px;border-radius:50%;background:var(--text-3);box-shadow:0 0 0 4px rgba(var(--neutral-rgb),.16)}
 .legendDot[data-tag="food"]{background:var(--food);box-shadow:0 0 0 4px rgba(var(--food-rgb),.18)}
+.legendDot[data-tag="mainacc"]{background:rgb(var(--fixed-rgb));box-shadow:0 0 0 4px rgba(var(--fixed-rgb),.18)}
 .legendDot[data-tag="spending"]{background:var(--spend);box-shadow:0 0 0 4px rgba(var(--spend-rgb),.18)}
 .legendNote{margin-top:8px;padding-top:12px;border-top:1px solid var(--hairline);color:var(--text-3)}
 #cardsList{display:flex;flex-direction:column;gap:10px;margin-top:12px}
@@ -6039,6 +6040,62 @@ body[data-screen="entries"]:not([data-screen="home"]) .appBar{background:rgba(va
   .wDockCap{display:none}
 }
 @media (max-height:790px){#add .addActions{margin:22px 0 0;padding:0}}
+
+/* ===== mn: Main account as a place for a card and a purchase (v14.32) ===== */
+#cardsList .tagSeg{grid-template-columns:repeat(2,minmax(0,1fr))}
+#cardsList .tagSeg button{padding:0 6px;white-space:nowrap}
+#cardsList .cardRow[data-tag="mainacc"],.payChip[data-tag="mainacc"],#add[data-bucket="mainacc"],#qaSheet .qaPanel[data-bucket="mainacc"],.mcGrp[data-b="mainacc"]{--tone-rgb:var(--fixed-rgb)}
+#cardsList .cardRow[data-tag="mainacc"] .cardGoes{color:#FF9DB4}
+#cards .tagSeg button[data-tag="mainacc"]::before{background:var(--fixed)}
+#cardsList .tagSeg button.on[data-tag="mainacc"]{--tone-rgb:var(--fixed-rgb);color:var(--on-accent);background:var(--fixed);box-shadow:none}
+#cards .tagSeg button.on[data-tag="mainacc"]::before{background:rgba(5,20,14,.7)}
+#home .payChip[data-tag="mainacc"] .payChipJob{filter:brightness(1.3)}
+#qaSheet #qaMain,#add #addMainBtn{--b-rgb:var(--fixed-rgb);grid-column:1/-1;min-height:44px;height:44px;grid-template-rows:auto}
+#qaSheet #qaMain .ic,#add #addMainBtn .ic{grid-row:1;width:28px;height:28px;padding:6px;margin-left:3px}
+#qaSheet #qaMain::after,#add #addMainBtn::after{content:none}
+.maSeg{flex-wrap:wrap}
+.maSeg .mnBtn{flex:1 0 100%}
+.mcRow .mcPick button[data-b="mainacc"]{grid-column:1/-1}
+.mcRow .mcPick button[data-b="mainacc"].mcSug{color:var(--on-light);background:var(--fixed);box-shadow:none}
+.mcDotB[data-b="mainacc"],#qaSheet .qaDot[data-b="mainacc"]{background:var(--fixed)}
+#mainPaidCard{scroll-margin-top:84px}
+/* Home: the Main account tile. One slim line, so the tabs under it stay clear of the budget switch on an iPhone */
+#mainTile{--tone-rgb:var(--fixed-rgb)}
+#home.hbOn .hbBuckets #mainTile{display:grid;grid-template-columns:34px minmax(0,1fr) auto;grid-template-rows:20px 16px;column-gap:10px;row-gap:0;align-content:center;align-items:center;height:52px;padding:0 14px}
+#home.hbOn .hbBuckets #mainTile.hidden{display:none}
+.mnTileIc{grid-column:1;grid-row:1 / span 2;display:grid;place-items:center;width:34px;height:34px;border-radius:11px;color:#fff;background:linear-gradient(160deg,rgba(var(--fixed-rgb),.95),rgba(var(--fixed-rgb),.45));box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.mnTileIc .ic{width:18px;height:18px}
+#home.hbOn .hbBuckets #mainTile .trackHead{grid-column:2;grid-row:1;min-height:0;height:20px;margin:0;padding:0}
+#home.hbOn .hbBuckets #mainTile .trackName{display:flex;align-items:center;white-space:nowrap}
+#home.hbOn .hbBuckets #mainTile .trackName b{font-size:var(--fs-body);line-height:20px}
+#home.hbOn .hbBuckets #mainTile .trackMain{display:contents}
+#home.hbOn .hbBuckets #mainTile .trackLeft{grid-column:3;grid-row:1 / span 2;display:grid;justify-items:end;gap:0;margin:0}
+#home.hbOn .hbBuckets #mainTile .big{font-size:20px;line-height:20px}
+#home.hbOn .hbBuckets #mainTile .unit{margin:0;font-size:12px;line-height:16px}
+#mainTileN{grid-column:2;grid-row:2;min-width:0;margin:0;font-size:12px;line-height:16px;color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* one tap between Entries and Main account */
+.mnMv{display:inline-flex;align-items:center;gap:5px;position:relative;width:auto;height:28px;min-height:28px;margin:0 0 0 auto;padding:0 10px 0 8px;border-radius:99px;font-size:12px;font-weight:700;letter-spacing:0;white-space:nowrap;color:#FFC2D0;background:rgba(var(--fixed-rgb),.12);box-shadow:inset 0 0 0 1px rgba(var(--fixed-rgb),.4)}
+.mnMv .ic{width:14px;height:14px}
+.axLine.axMv{margin-bottom:6px}   /* room for the 44px tap area */
+.axMv .axSrc{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}   /* the button is only on Apple Pay rows: the words are still read out, and every row stays on one line */
+.mnMv::after{content:"";position:absolute;inset:-8px -4px}
+@media (max-width:380px){.axLine .mnMv{padding:0 9px}.axLine .mnMv .ic{display:none}}   /* so it stays on the line of the name */
+.mnMv.mnBackBtn{min-width:72px;justify-content:center;margin:2px 0 0 -61px;align-self:center;color:var(--text);background:rgba(var(--ink-rgb),.06);box-shadow:inset 0 0 0 1px rgba(var(--ink-rgb),.2)}
+/* Future bills: All saved */
+#future .bsBtn{top:4px}   /* on the middle of the buttons beside it */
+#future .futureRow .itemMeta{flex-direction:row;flex-wrap:wrap;align-items:center}
+#future .futureRow .itemMeta > .small{flex:1 1 100%}
+#future .futureRow .itemActions{align-self:center;margin-left:auto}
+.savedTag{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 10px 0 7px;border-radius:99px;font-size:12px;font-weight:750;line-height:1;white-space:nowrap;color:#05140E;background:rgb(var(--ok-rgb))}
+.savedTag .ic{width:15px;height:15px;stroke-width:3}
+#future .savedRow{background:linear-gradient(100deg,rgba(var(--ok-rgb),.2),rgba(var(--ok-rgb),.05) 70%);box-shadow:inset 0 0 0 1.5px rgba(var(--ok-rgb),.5)}
+#future .savedRow .itemAmt{color:#A6F2CD}
+#future .savedRow .itemAmt .perCycle{color:var(--good-text)}
+#future .savedRow .miniBar{background:rgba(var(--ok-rgb),.18)}
+#future .savedRow .miniBar i{background:rgb(var(--ok-rgb));box-shadow:none;animation:none}
+#future .savedRow .futureSaved{color:var(--good-text)}
+@media (max-width:374px){:is(#debit,#future) .mnMv.mnBackBtn{margin-left:-55px;padding:0 8px}:is(#debit,#future) .itemMeta:has(.mnBackBtn){column-gap:3px}}
+#aSheetSub .mnPick{max-height:38vh;overflow-y:auto;overscroll-behavior:contain;margin-top:8px}
 </style>
 </head>
 <body>
@@ -6209,6 +6266,17 @@ body[data-screen="entries"]:not([data-screen="home"]) .appBar{background:rgba(va
             <span class="cardLine"><strong id="homeSpendSpent">$0</strong> of <span id="homeSpendBudget">$0</span><button class="budgetEdit" aria-label="Edit spending budget" onclick="event.stopPropagation();editBudget('spending')"><svg class="ic" aria-hidden="true"><use href="#i-edit"/></svg></button></span>
             <span class="cardLine"><strong id="homeSpendDaily">$0/weekend day</strong> left</span>
           </div>
+        </div>
+      </div>
+
+      <div class="bucketCard hidden" id="mainTile" onclick="openEntries('mainacc')" role="button" tabindex="0">
+        <span class="mnTileIc" aria-hidden="true"><svg class="ic"><use href="#i-receipt"/></svg></span>
+        <div class="trackHead">
+          <div class="titleLine"><span class="trackName"><b>Main account<svg class="ic chev" aria-hidden="true"><use href="#i-chev-r"/></svg></b></span></div>
+        </div>
+        <div class="trackMain">
+          <div class="trackLeft"><span class="big" id="mainTileAmt">$0</span><span class="unit" id="mainTileUnit">taken out</span></div>
+          <small id="mainTileN"></small>
         </div>
       </div>
 
@@ -6385,6 +6453,7 @@ body[data-screen="entries"]:not([data-screen="home"]) .appBar{background:rgba(va
         <div class="switch">
           <button id="addFoodBtn" onclick="setAddBucket('food')"><svg class="ic"><use href="#i-cart"/></svg>Food</button>
           <button id="addSpendBtn" onclick="setAddBucket('spending')"><svg class="ic"><use href="#i-card"/></svg>Spending</button>
+          <button id="addMainBtn" class="mnBtn" onclick="setAddBucket('mainacc')"><svg class="ic"><use href="#i-receipt"/></svg>Main account</button>
         </div>
         <label for="purchaseAmount">Amount</label><div class="amountField"><span class="cur" aria-hidden="true">$</span><input id="purchaseAmount" type="number" inputmode="decimal" step="0.01" placeholder="0.00" enterkeyhint="done"></div>
         <label for="purchaseMerchant">Description / Store</label><input id="purchaseMerchant" placeholder="Woolworths / BP / Bunnings" enterkeyhint="done" autocapitalize="words" autocomplete="off" autocorrect="off" spellcheck="false">
@@ -6468,7 +6537,7 @@ body[data-screen="entries"]:not([data-screen="home"]) .appBar{background:rgba(va
       <div class="card summaryTop">
         <div class="pageHead"><span class="icon"><svg class="ic"><use href="#i-receipt"/></svg></span><div class="label">Total this cycle</div></div>
         <div class="big" id="debitTopTotal">$0</div>
-        <div class="small">Debit orders that come out of your main account this cycle.</div>
+        <div class="small" id="debitTopSub">Debit orders that come out of your main account this cycle.</div>
         <div class="debitBar" id="debitBar" aria-hidden="true"><i class="out hidden" id="debitBarOut"></i><i class="come hidden" id="debitBarCome"></i><i class="after hidden" id="debitBarAfter"></i><i class="none hidden" id="debitBarNone"></i></div>
         <div class="pxViz" id="pxDebitViz"></div><div class="statPair debitStats">
           <div class="out"><small>Already out</small><b id="debitOutTotal">$0</b></div>
@@ -6476,6 +6545,12 @@ body[data-screen="entries"]:not([data-screen="home"]) .appBar{background:rgba(va
         </div>
         <div class="small" id="debitAfterNote"></div>
         <div class="small" id="debitUndatedNote"></div>
+      </div>
+
+      <div class="card hidden" id="mainPaidCard">
+        <h2>Paid with the card</h2>
+        <div class="small sectionNote">Bought with the Main account card this cycle. Not part of Food or Spending. If one is also a debit order or a bill you saved for, tap Exclude so it isn't counted twice.</div>
+        <div id="mainPaidList"></div>
       </div>
 
       <div class="card">
@@ -6643,6 +6718,7 @@ body[data-screen="entries"]:not([data-screen="home"]) .appBar{background:rgba(va
           <div class="cardsLead">Each card says where its purchases go. The shop then picks the category.</div>
           <div class="legendRow"><span class="legendDot" data-tag="food"></span><b>Food</b><span>cards go to Food</span></div>
           <div class="legendRow"><span class="legendDot" data-tag="spending"></span><b>Spending</b><span>cards go to Spending</span></div>
+          <div class="legendRow"><span class="legendDot" data-tag="mainacc"></span><b>Main account</b><span>cards go to Main account</span></div>
           <div class="legendRow"><span class="legendDot" data-tag="ignore"></span><b>Ignore</b><span>cards are never logged</span></div>
           <div class="small legendNote">Both budget tabs share this list. A card you haven't used before appears here the first time it is tapped.</div>
         </div>
@@ -6881,6 +6957,7 @@ body[data-screen="entries"]:not([data-screen="home"]) .appBar{background:rgba(va
       <div class="qaSwitch" role="group" aria-label="Budget">
         <button type="button" id="qaFood" aria-pressed="false" onclick="qaSetBucket('food')"><svg class="ic" aria-hidden="true"><use href="#i-cart"/></svg>Food</button>
         <button type="button" id="qaSpend" aria-pressed="true" onclick="qaSetBucket('spending')"><svg class="ic" aria-hidden="true"><use href="#i-card"/></svg>Spending</button>
+        <button type="button" id="qaMain" class="mnBtn" aria-pressed="false" onclick="qaSetBucket('mainacc')"><svg class="ic" aria-hidden="true"><use href="#i-receipt"/></svg>Main account</button>
       </div>
       <button type="button" class="qaCatLine" id="qaCatBtn" aria-expanded="false" onclick="qaToggleCat()"><span id="qaCatIcon"></span><span class="qaCatText" id="qaCatText">Category: Other</span><span class="qaChange">Change</span></button>
       <div class="qaCatGrid hidden" id="qaCatGrid"></div>
@@ -7047,7 +7124,7 @@ const WORKSPACES = {
   main:   { prefix:"",        title:"Hugo Budget" },
   second: { prefix:"second_", title:"Hugo Budget · Second", heading:"Second Budget" }   // heading: the short words shown on Home
 };
-const APP_VERSION = "v14.31";
+const APP_VERSION = "v14.32";
 appVersionTop.textContent = APP_VERSION;
 let workspace = "main";
 try{ if(WORKSPACES[localStorage.getItem("hbWorkspace")]) workspace = localStorage.getItem("hbWorkspace"); }catch(e){}
@@ -7373,7 +7450,7 @@ function olPart(me, key, target, sure, then, fail){
     const same = sure && me.loaded && me.parts.has(key) && snap.docChanges && !snap.docChanges().length;   // only "the cloud agrees": the list stays as it is
     me.parts.set(key, { m, n: ++me.seq });
     if(then) then(snap);
-    if(same){ aDupSoon(); scheduleRender(); } else olMerge(me, snap);
+    if(same){ aDupSoon(); mnHealSoon(); ffSoon(); scheduleRender(); } else olMerge(me, snap);
   }, bad = err => { if(!me.dead && fail) fail(err); };
   me.subs.push(sure ? onSnapshot(target, { includeMetadataChanges: true }, next, bad) : onSnapshot(target, next, bad));
 }
@@ -7449,7 +7526,7 @@ function olMerge(me, snap){
     if(lost.length) setTimeout(() => { if(me === ol) lost.forEach(id => { if(!me.ids.has(id)) olPin(id); }); }, 50);
   }
   data.purchases = list;
-  purchasesLoaded = true; aSyncFail("purchases", null); maybeProcessPay(); aDupSoon();
+  purchasesLoaded = true; aSyncFail("purchases", null); maybeProcessPay(); aDupSoon(); mnHealSoon(); ffSoon();
   syncStatus.textContent = syncLine();
   cloudRender(snap);
 }
@@ -7688,10 +7765,10 @@ function startSync(){
   }, err=>{ syncStatus.textContent = "Sync error (settings): " + err.message; }));
   // The card list is shared by both budgets.
   if(shared) sharedUnsubs.push(onSnapshot(cardsDoc(), snap=>{
-    cards = snap.exists() ? dedupeCards(snap.data().list || []) : [];
+    cards = snap.exists() ? dedupeCards((snap.data().list || []).map(cardIn)) : [];
     cardsLoaded = true; aSyncFail("cards", null);
     cloudRender(snap);
-    maybeProcessPay();
+    maybeProcessPay(); mnHealSoon(); ffSoon();
   }, err=>{
     syncStatus.textContent = "Sync error (cards): " + err.message;
     aSyncFail("cards", err);
@@ -7863,7 +7940,11 @@ function shopRule(name, ok){
 // budget and the shop only picks the category inside it.
 // Order: the family's own history (in that budget), then the shop list, then a default.
 function classifyPay(merchant, purchases, forcedBucket){
-  const bucketOk = b => !forcedBucket || b === forcedBucket;
+  if(forcedBucket === MAINACC){   // the card decides: only the category is a guess, and it changes no budget, so it never needs a CHECK
+    const g = classifyPay(merchant, purchases, "*");
+    return { ...g, bucket: MAINACC, needsReview: false };
+  }
+  const bucketOk = b => forcedBucket === "*" || (b !== MAINACC && (!forcedBucket || b === forcedBucket));   // what was paid with the Main account card never pulls another purchase there
   const seen = matchMerchant(merchant, purchases.filter(p => !aDupHid(p) && cleanPurchaseBucket(p) && bucketOk(cleanPurchaseBucket(p))));
   if(seen){
     // "Woolworths" vs "WOOLWORTHS 1234 SYDNEY" is the same shop. A first-word-only match ("Coles Penrith" vs "COLES EXPRESS")
@@ -7892,6 +7973,21 @@ function classifyPay(merchant, purchases, forcedBucket){
 }
 
 // ---------- Cards: the card decides Food / Spending / Ignore (shared by both budgets) ----------
+// "Main account" is the third place a purchase can live, beside Food and Spending: money paid with the card of the account the pay goes into.
+// Stored on a purchase as bucket "mainacc" (never "main": that is the name of a budget tab, see docWs). The old `account` text goes with it, so a phone
+// that still runs v14.31 shows the purchase in Spending instead of asking to sort it, and leaves the bucket alone when it saves other changes.
+const MAINACC = "mainacc";
+const mnMark = b => b === MAINACC ? { account: "Spending Account" } : {};
+// A Main account card is saved as { tag:"", goes:"mainacc", goesAt }: v14.31 reads that as a new card (the tap is filed, with a CHECK), and would file it with
+// no CHECK at all if the tag itself held a word it does not know. A real tag set on such a phone is the newer choice and wins.
+function cardIn(c){ return c && !c.tag && c.goes === MAINACC ? { ...c, tag: MAINACC } : c; }
+function cardOut(c){
+  if(!c || (c.tag !== MAINACC && c.goes === undefined && c.goesAt === undefined)) return c;
+  const { goes:_g, goesAt, ...rest } = c;
+  return c.tag === MAINACC ? { ...rest, tag: "", goes: MAINACC, goesAt: goesAt || Date.now() } : rest;
+}
+const isMainAcc = p => cleanPurchaseBucket(p) === MAINACC;
+const bucketName = b => b === "food" ? "Food" : b === MAINACC ? "Main account" : "Spending";
 const DEFAULT_CARDS = [
   { name:"Food card", tag:"food" },
   { name:"Spending card", tag:"spending" },
@@ -7924,7 +8020,11 @@ function findCard(name){
       return c.tag !== "ignore" || /^[0-9 ]*$/.test(padded.replace(" " + ck + " ", " ").trim());
     }).sort((a, b) => cardKey(b.name).length - cardKey(a.name).length)[0] || null;
 }
-window.setCardTag = function(i, tag){ if(tag !== "food" && tag !== "spending" && tag !== "ignore") return; bCardChange(i, c => ({ ...c, tag })); }
+window.setCardTag = function(i, tag){
+  if(tag === MAINACC){ const at = mnGoesAt(cards[i]); return bCardChange(i, c => ({ ...c, tag, goesAt: at })); }
+  if(tag !== "food" && tag !== "spending" && tag !== "ignore") return;
+  bCardChange(i, c => ({ ...c, tag }));
+}
 window.removeCard = function(i){
   if(!cards[i]) return;
   if(!confirm("Remove " + cards[i].name + " from the list? The next tap with it adds it back as a new card to tag.")) return;
@@ -8018,14 +8118,14 @@ function addApplePayPurchase(link){
   if(!aBlankShop(link.merchant)) docData.tapShop = sent;
   write(setDoc(ref, docData));
   const { createdAt: _c, ...saved } = docData;
-  showUndo("Apple Pay: " + money(amount) + " · " + brief(r.merchant) + " → " + (r.bucket === "food" ? "Food" : "Spending") + " · " + r.category, () => aUndoFiled(ref, ref.id, "", saved));
+  showUndo("Apple Pay: " + money(amount) + " · " + brief(r.merchant) + " → " + bucketName(r.bucket) + " · " + r.category, () => aUndoFiled(ref, ref.id, "", saved));
 }
 
 // (resolvePayCard moved to the A block: it now also says whether the card was blank, new or not saved.)
-function payForcedBucket(card){ return card && card.tag === "food" ? "food" : card && card.tag === "spending" ? "spending" : null; }
+function payForcedBucket(card){ return card && card.tag === "food" ? "food" : card && card.tag === "spending" ? "spending" : card && card.tag === MAINACC ? MAINACC : null; }
 function applePayDoc(r, amount, whenMs, cardName, card, review, by, why){
   return {
-    bucket: r.bucket, amount, merchant: r.merchant, category: r.category,
+    bucket: r.bucket, ...mnMark(r.bucket), amount, merchant: r.merchant, category: r.category,
     date: new Date(whenMs).toISOString(), createdAt: serverTimestamp(), createdBy: by,
     source: "applepay", card: card ? card.name : cardName, needsReview: !!review,
     ...(review && why ? { checkWhy: why } : {})
@@ -8599,7 +8699,7 @@ function lockedAudValue(x){
 }
 
 function cleanPurchaseBucket(p){
-  if(p.bucket === "food" || p.bucket === "spending") return p.bucket;
+  if(p.bucket === "food" || p.bucket === "spending" || p.bucket === MAINACC) return p.bucket;
 
   // Ignore old messy test data unless it can be clearly mapped.
   if(p.account === "Food Account") return "food";
@@ -8611,6 +8711,8 @@ function cleanPurchaseBucket(p){
 function purchaseSpent(bucket){
   return bSpend()[bucket] / 100;
 }
+// Paid with the Main account card this cycle: never part of Food, Spending or Fuel.
+function mainPaidTotal(){ return bSpend().main / 100; }
 // Fuel is tracked inside Spending: its own budget and bar, but it doesn't add to the report.
 function fuelSpent(){
   return bSpend().fuel / 100;
@@ -8660,7 +8762,9 @@ function plan(){
   const spendingUsed = Math.max(bz(spending), bz(spendingSpent)) / 100;
 
   // in whole cents, so a plan that balances exactly shows $0.00 and never a red -$0.00
-  const buffer = (bz(inc) - bz(foodUsed) - bz(spendingUsed) - bz(fixed) - bz(future) - bz(sa) - bz(savings)) / 100;
+  // paid with the Main account card: gone from the same account, so it comes off once, beside the debit orders
+  const mainPaid = mainPaidTotal(), main = (bz(fixed) + bz(mainPaid)) / 100;
+  const buffer = (bz(inc) - bz(foodUsed) - bz(spendingUsed) - bz(main) - bz(future) - bz(sa) - bz(savings)) / 100;
 
   return {
     recurringIncome,
@@ -8669,6 +8773,8 @@ function plan(){
     food,
     spending,
     fixed,
+    mainPaid,
+    main,
     future,
     sa,
     savings,
@@ -8762,7 +8868,9 @@ window.setAddBucket = function(bucket){ addBucket = bucket; renderAddButtons(); 
 function openAdd(bucket, heldId){ resetPurchaseForm(); addBucket = bucket; showScreen("add"); pickCategory(bucket === "food" ? "Groceries" : "Other"); const kept = bDraftRestore(bucket, heldId); purchaseAmount.focus(); return kept; }
 window.startFoodPurchase = function(){ openAdd("food"); }
 window.startSpendingPurchase = function(){ openAdd("spending"); }
-window.openEntries = function(bucket, category){ entriesBucket = bucket; entriesCategory = category || null; showScreen("entries"); }
+window.openEntries = function(bucket, category){
+  if(bucket === MAINACC){ showScreen("debit"); setTimeout(() => { try{ mainPaidCard.scrollIntoView({ block:"start", behavior: SCROLL_BEHAVIOR() }); }catch(e){} }, 60); return; }   // its purchases are listed there
+  entriesBucket = bucket; entriesCategory = category || null; showScreen("entries"); }
 window.startEntryAdd = function(){ if(typeof window.qaOpen === "function" && !mainApp.classList.contains("hidden")) return window.qaOpen(); openAdd(entriesBucket); if(entriesCategory) pickCategory(entriesCategory); }
 window.startFuelPurchase = function(){ openAdd("spending"); pickCategory("Fuel"); }
 window.openFuelBudget = function(){ editBudget("fuel"); }
@@ -8806,13 +8914,20 @@ function renderAddButtons(){
   const foodActive = addBucket === "food";
   document.getElementById("add").dataset.bucket = addBucket;
   addFoodBtn.classList.toggle("active", foodActive);
-  addSpendBtn.classList.toggle("active", !foodActive);
-  addFoodBtn.setAttribute("aria-pressed", foodActive); addSpendBtn.setAttribute("aria-pressed", !foodActive);
+  const mainActive = addBucket === MAINACC, spendActive = !foodActive && !mainActive;
+  addSpendBtn.classList.toggle("active", spendActive);
+  addMainBtn.classList.toggle("active", mainActive);
+  addFoodBtn.setAttribute("aria-pressed", foodActive); addSpendBtn.setAttribute("aria-pressed", spendActive); addMainBtn.setAttribute("aria-pressed", mainActive);
   renderRecentShops();
   // Only rebuild the categories when the bucket changes, so a cloud sync can't reset the pick.
   if(categoryBucket === addBucket) return renderCategoryChips();
+  const keepCat = mainActive || categoryBucket === MAINACC ? purchaseCategory.value : "";   // to or from Main account: the category stays when the other side has it
   categoryBucket = addBucket;
-  if(foodActive){
+  if(mainActive){
+    purchaseCategory.innerHTML = QA_CATS[MAINACC].map(c => `<option>${c}</option>`).join("");
+    purchaseCategory.value = "Other";
+    purchaseMerchant.placeholder = "Shop name";
+  }else if(foodActive){
     purchaseCategory.innerHTML = `<option>Groceries</option><option>Takeaway</option>`;
     purchaseMerchant.placeholder = "Woolworths / Coles / Aldi";
   }else{
@@ -8820,6 +8935,7 @@ function renderAddButtons(){
     purchaseCategory.value = "Other";   // not Fuel: only the Fuel button (or a pick) files a purchase as fuel
     purchaseMerchant.placeholder = "BP / Bunnings / Kmart";
   }
+  if(keepCat && [...purchaseCategory.options].some(o => o.value === keepCat)) purchaseCategory.value = keepCat;
   renderCategoryChips();
 }
 
@@ -8851,7 +8967,7 @@ window.savePurchase = async function(){
     if(Math.abs(amount) >= 1000000) return alert("That looks a bit big. Have another look at the amount.");
     if(purchaseDate.value && purchaseDate.value > localDateValue(new Date())) return alert("That date hasn't happened yet. Pick today or earlier.");
     const fields = {
-      bucket:addBucket,
+      bucket:addBucket, ...mnMark(addBucket),
       amount,
       merchant:purchaseMerchant.value.trim() || "Unknown",
       category:purchaseCategory.value
@@ -8867,14 +8983,14 @@ window.savePurchase = async function(){
       }
       const date = dateFromInput(purchaseDate.value, original ? new Date(dateOf(original)).toISOString() : new Date().toISOString());
       const payload = { ...fields, needsReview:false, date, ...stamp() };
-      if(!original) return bGonePurchase(wasEditing, payload, null, () => { bDraft = null; resetPurchaseForm(); entriesBucket = addBucket; goBack(); });
+      if(!original) return bGonePurchase(wasEditing, payload, null, () => { bDraft = null; resetPurchaseForm(); if(addBucket !== MAINACC) entriesBucket = addBucket; goBack(); });
       const st = editStart && editStart.id === opened ? editStart : null, blank = k => original[k] === undefined || original[k] === null || original[k] === "";
       if(st){   // a box nobody touched is left out, so it keeps what another phone saved meanwhile (a value the record never had is still filled in)
         if(amount === st.amount && !blank("amount")) delete payload.amount;
         if(fields.merchant === st.merchant && !blank("merchant")) delete payload.merchant;
         if((!purchaseDate.value || purchaseDate.value === st.date) && !blank("date")) delete payload.date;
         // these two go together: Food and Spending have different categories
-        if(fields.bucket === st.bucket && fields.category === st.category && cleanPurchaseBucket(original) && !blank("category")){ delete payload.bucket; delete payload.category; }
+        if(fields.bucket === st.bucket && fields.category === st.category && cleanPurchaseBucket(original) && !blank("category")){ delete payload.bucket; delete payload.account; delete payload.category; }
       }
       bWritePurchase(wasEditing, payload, original);
       stored = { ...original, ...payload };
@@ -8890,7 +9006,7 @@ window.savePurchase = async function(){
     }
     bDraft = null;
     resetPurchaseForm();
-    if(wasEditing){ entriesBucket = cleanPurchaseBucket(stored) || addBucket; goBack(); }
+    if(wasEditing){ const b = cleanPurchaseBucket(stored) || addBucket; if(b !== MAINACC) entriesBucket = b; goBack(); }   // Entries only lists Food or Spending
     else showScreen("home");
     if(!wasEditing && handTries > trying){   // a held tap still on its way: aHandAdd says "Saved" when it is
       notify("Saving " + aHandAmt(stored) + ", keep the app open.");
@@ -9279,13 +9395,79 @@ window.toggleExcluded = function(col, id){
   const item = (data[col] || []).find(x => x.id === id);
   if(!item) return notify("That one was deleted on another phone.");
   const payload = { excluded: !item.excluded, excludedBy: auth.currentUser?.email || "", excludedAt: serverTimestamp() };
+  if(col === "futureItems" && item.saved) payload.saved = false;       // counted again, or left out as before: it is no longer "All saved"
   if(item.dupOf) payload.dupKeep = true;                               // once a person decides about a double, it is never changed by itself again
   const { id:_id, ...rest } = item;
   bWriteItem(col, id, payload, { merge: true, readd: { ...rest, ...payload } });   // updateDoc: a doc another phone deleted is never recreated half-empty
   whLogExclude(col, item, !item.excluded);
 }
 
+// ===== Future bills: "All saved" (names start with bs) =====
+// The money for this bill is put away. It stays in the list, nothing more is set aside for it, and it still says when it is due.
+// Saved as saved:true together with excluded:true, so every total and a phone on v14.31 leave it out as they do today. excludedAt and savedAt are written
+// together: a later Include or Exclude on such a phone moves only excludedAt, and the bill is then what that phone says it is.
+// savedFrom: the first due date it can be asked about. savedOff: the payment that used the saved money up, so Undo can bring "All saved" back.
+function bsSaved(x){
+  if(!x || !x.saved || !x.excluded) return false;
+  const a = toDateMaybe(x.savedAt), b = toDateMaybe(x.excludedAt);
+  return !a || !b || Math.abs(b - a) < 1000;
+}
+const bsLive = arr => (arr || []).filter(x => !x.excluded || bsSaved(x));   // bills that still fall due
+const bsList = () => (data.futureItems || []).filter(bsSaved);
+const bsWho = () => ({ excludedBy: auth.currentUser?.email || "", excludedAt: serverTimestamp() });
+function bsWrite(x, on, more){
+  const { id, ...rest } = x, pay = { saved: on, excluded: on, ...bsWho(), ...(on ? { savedAt: serverTimestamp(), savedOff: "" } : {}), ...more };
+  bWriteItem("futureItems", id, pay, { merge: true, readd: { ...rest, ...pay } });
+}
+const bsLog = (x, on) => { try{ logChange({ kind: on ? "exclude" : "include", col: "futureItems", docId: x.id, ...whOf("futureItems", x), before: on ? null : { saved: true }, after: on ? { saved: true } : null }); }catch(e){} };
+window.bsOn = function(id){
+  const x = data.futureItems.find(i => i.id === id);
+  if(!x) return notify("That one was deleted on another phone.");
+  if(bsSaved(x)) return notify("That one is already all saved.");
+  const q = bpQuestions().find(o => o.x.id === id), left = !!x.excluded;       // a date still waiting for an answer keeps waiting
+  bsWrite(x, true, { savedFrom: q ? q.key : bpDay(new Date()) }); bsLog(x, true); bpHush();
+  showUndo(bpTrim(x.name) + ": all saved. Nothing more is put aside for it.", () => {
+    const now = data.futureItems.find(i => i.id === id);
+    if(!now || !bsSaved(now)) return notifySoon("It was changed since, so it was left alone.");
+    bsWrite(now, false, { excluded: left }); try{ whLogExclude("futureItems", now, left); }catch(e){}
+  });
+};
+window.bsOff = function(id, undone){
+  const x = data.futureItems.find(i => i.id === id);
+  if(!x) return notify("That one was deleted on another phone.");
+  if(!bsSaved(x)) return notify("That one was already changed.");
+  bsWrite(x, false); bsLog(x, false); bpHush();
+  showUndo("Saving for " + bpTrim(x.name) + " again: " + money(futureSetAside(x)) + " each pay cycle.", () => {
+    const now = data.futureItems.find(i => i.id === id);
+    if(!now || now.excluded) return notifySoon("It was changed since, so it was left alone.");
+    bsWrite(now, true, x.savedFrom ? { savedFrom: x.savedFrom } : {}); bsLog(now, true);
+    if(undone) undone();
+  });
+};
+// A saved bill with no date (often a once-off) was paid: the app cannot know if it comes back, so it asks.
+window.bsPaid = function(id){
+  const x = data.futureItems.find(i => i.id === id);
+  if(!x || !bsSaved(x)) return notify("That one was already changed.");
+  const on = { paidOn: bpDay(new Date()) }, line = { col: "billPayments", docId: bpKey(id, on.paidOn), label: bpClip(x.name), amount: Number(x.amount) || 0, bucket: null };
+  const log = () => bpLog({ kind: "paid", ...line, before: null, after: on }), unlog = () => bpLog({ kind: "unpaid", ...line, before: on, after: null });   // Undo says so in Activity too
+  const off = () => { log(); deleteItem("futureItems", id); const back = toastUndo.onclick; toastUndo.onclick = () => { if(!bHere("futureItems", id)) unlog(); back(); }; };
+  bAsk({ title: "Is " + bpTrim(x.name) + " paid?", what: money(x.amount), sub: "Will you need to save for it again?",
+    buttons: [{ t: "Paid. Save for it again", fn: () => { log(); bsOff(id, unlog); } }, { t: "Paid. Take it off the list", cls: "ghost", fn: off }, { t: "Not paid yet", cls: "ghost", cancel: true }] });
+};
+const bsTag = `<span class="savedTag">${ico("check")}All saved</span>`;
+function bsMetaHtml(x){
+  const d = bpNextDue(x);
+  return bsTag + "<span>" + esc(futureFreqLabel(x)) + (d ? " \u00b7 due " + esc(shortDate(d)) + " (" + esc(dueInText(d)) + ")" : "") + "</span>"
+    + `<span class="miniBar"><i style="width:100%"></i></span><span class="futureSaved">$0.00 to put aside</span>` + bpRowHtml(x);
+}
+// The small button at the left of the row's buttons
+const bsPill = (x, fn, t, say) => `<button type="button" class="mnMv mnBackBtn bsBtn" data-id="${esc(x.id)}" onclick="${fn}(this.dataset.id)" aria-label="${esc(say)}">${t}</button>`;
+function bsBtnHtml(x){
+  if(!bsSaved(x)) return bsPill(x, "bsOn", "All saved?", "Mark as all saved: the money for " + (x.name || "this bill") + " is all saved");
+  return workspace === "main" && !bpAnchor(x) ? bsPill(x, "bsPaid", "Paid", (x.name || "This bill") + " is paid") : "";
+}
 function excludeButton(col, x){
+  if(col === "futureItems" && bsSaved(x)) return `<button class="tiny ghost" data-id="${esc(x.id)}" onclick="bsOff(this.dataset.id)">Save again</button>`;
   return x.excluded
     ? `<button class="tiny includeBtn" onclick="toggleExcluded('${col}','${x.id}')">Include</button>`
     : `<button class="tiny ghost" onclick="toggleExcluded('${col}','${x.id}')">Exclude</button>`;
@@ -9375,7 +9557,7 @@ function dueDayTile(x){
   const out = !x.excluded && x.dueDay && !debitStillToCome(x) && !debitAfterPayday(x);
   return smartTileHtml(debitKind(x.name), "fixed", "receipt", (out ? "is-out" : "") + (x.excluded ? " is-off" : ""), x.name);
 }
-function futureTile(x){ return smartTileHtml(tileKind(x.name, "mono"), "future", "calendar", x.excluded ? "is-off" : "", x.name); }
+function futureTile(x){ return smartTileHtml(tileKind(x.name, "mono"), "future", "calendar", x.excluded && !bsSaved(x) ? "is-off" : "", x.name); }
 // South Africa only: these are all with FNB, so they show its logo without FNB in the name. Whole names, so "Gap cover" or "Car insurance" keep their own tile.
 const SA_FNB = /^(?:credit\s+cards?|funeral(?:\s+(?:cover|policy|plan))?|insurance|bank(?:ing)?\s+(?:cost|charge|fee)s?)$/i;
 function saTile(x){ return smartTileHtml(SA_FNB.test(String(x.name || "").trim()) ? { kind: "bank", brand: "fnb" } : tileKind(x.name, "mono"), "sa", "pin", x.excluded ? "is-off" : "", x.name); }
@@ -9479,9 +9661,11 @@ function cycleSummary(offset){
     .filter(t => t.type === "Savings Deposit" || t.type === "Savings Withdrawal")
     .reduce((sum, t) => sum + (t.type === "Savings Withdrawal" ? -1 : 1) * Number(t.amount || 0), 0);
   const onceOff = total(inRange(data.onceOffIncome || [], s, e));
-  return { s, e, food, spending, count: purchases.length, buys: t.buys, refunds: t.refunds, bad: sp.bad.length, topShop, topShopVisits, cats, savings: Math.round(savings * 100) / 100, onceOff };
+  return { s, e, food, spending, count: purchases.length, buys: t.buys, refunds: t.refunds, main: sp.main / 100, mainN: sp.mainList.length, bad: sp.bad.length, topShop, topShopVisits, cats, savings: Math.round(savings * 100) / 100, onceOff };
 }
 
+// Its own line: Food, Spending and the budgets above it stay as they are.
+const recapMainHtml = r => r.mainN ? `<div class="row"><span>Main account card</span><strong>${signedMoney(r.main)} • ${insN(r.mainN, "payment")}</strong></div>` : "";
 const recapCount = r => r.buys || !r.refunds ? insN(r.buys, "purchase") + (r.refunds ? " and " + insN(r.refunds, "refund") : "") : insN(r.refunds, "refund");
 
 function recapBucketHtml(label, spent, budget, isCurrent){
@@ -9520,7 +9704,7 @@ function renderRecap(){
   recapList.classList.toggle("hidden", st === "load" || st === "fail" || !inRange(data.purchases, r.s, r.e).some(p => cleanPurchaseBucket(p)));
   if(st){ const say = olSay(st) + (st === "saved" && r.count ? `<div class="small olSaved">Saved here: <b>${money((bz(r.food) + bz(r.spending)) / 100)}</b> in ${recapCount(r)}.</div>` : ""); if(recapBody._say !== say || !recapBody.querySelector(".olMsg")){ recapBody._say = say; recapBody.innerHTML = say; } return; }
 
-  if(!r.count && !r.bad && !r.savings && !r.onceOff){
+  if(!r.count && !r.mainN && !r.bad && !r.savings && !r.onceOff){
     recapBody.innerHTML = `<div class="small emptyState"><span class="emptyIc">${ico("chart")}</span><b>Nothing was recorded in this cycle.</b><span>Use the arrows above to look at another cycle.</span></div>`;
     return;
   }
@@ -9552,7 +9736,7 @@ function renderRecap(){
     ${recapBucketHtml(iconChip("card", "spend") + "Spending", r.spending, spendBudget, isCurrent)}
     ${catsHtml ? `<div class="recapSection"><h3>Where it went</h3><div class="catStack" aria-hidden="true">${r.cats.slice(0, 6).map(([key, amt]) => { const [b2, c2] = key.split("|"); return `<i class="tone-${categoryTone(c2, b2)}" style="flex:${amt}"></i>`; }).join("")}</div>${catsHtml}</div>` : ""}
     <div class="recapFacts">
-    ${r.topShop ? `<div class="row"><span>Top shop</span><strong>${esc(r.topShop[0])} • ${money(r.topShop[1])} (${r.topShopVisits} visit${r.topShopVisits === 1 ? "" : "s"})</strong></div>` : ""}
+    ${recapMainHtml(r)}${r.topShop ? `<div class="row"><span>Top shop</span><strong>${esc(r.topShop[0])} • ${money(r.topShop[1])} (${r.topShopVisits} visit${r.topShopVisits === 1 ? "" : "s"})</strong></div>` : ""}
     ${r.savings ? `<div class="row"><span>Savings</span><strong class="${r.savings > 0 ? "goodText" : "badText"}">${r.savings > 0 ? "+" : "−"}${money(Math.abs(r.savings))}</strong></div>` : ""}
     ${r.onceOff ? `<div class="row"><span>Once-off income</span><strong class="goodText">+${money(r.onceOff)}</strong></div>` : ""}
     </div>
@@ -9612,7 +9796,7 @@ function whLegacyActivityEvents(limit = 80){   // v14.1 version, no longer used
     const bucket = cleanPurchaseBucket(p);
     if(!bucket) continue;
     const label = () => esc(p.merchant && p.merchant !== "Unknown" ? p.merchant : (p.category || "a purchase"));
-    const where = (bucket === "food" ? "Food" : "Spending") + (p.source === "applepay" ? " · Apple Pay" : "");
+    const where = bucketName(bucket) + (p.source === "applepay" ? " · Apple Pay" : "");
     add(toDateMaybe(p.createdAt) || toDateMaybe(p.date), p.createdBy, () => [categoryChip(p.category, bucket), `added ${label()}`, p.amount, where]);
     add(toDateMaybe(p.updatedAt), p.updatedBy, () => [iconChip("edit", "neutral"), `edited ${label()}`, p.amount, where]);
     add(toDateMaybe(p.excludedAt), p.excludedBy, () => [p.excluded ? iconChip("ban", "warn") : iconChip("check", "ok"), `${p.excluded ? "excluded" : "included again"} ${label()}`, p.amount]);
@@ -9793,9 +9977,10 @@ function renderHome(){
   renderShortfall(homeShortfall, p.buffer);
   document.querySelector(".reportWideCard").classList.toggle("isShort", p.buffer < 0);
   if(document.getElementById("homeAlloc")) homeAlloc.innerHTML = allocBarHtml(p, true);
-  if(document.getElementById("homeFixedTotal")) homeFixedTotal.textContent = money(fixedTotal());
+  if(document.getElementById("homeFixedTotal")) homeFixedTotal.textContent = signedMoney(planCents(fixedTotal(), mainPaidTotal()));
   if(document.getElementById("homeFixedToCome")){
-    homeFixedToCome.textContent = data.fixedItems.some(x=>x.dueDay) ? money(fixedStillToComeTotal()) + " to come" : "";
+    const byCard = mainPaidTotal();   // said on its own, so the total can be read as debit orders + card
+    homeFixedToCome.textContent = (data.fixedItems.some(x=>x.dueDay) ? money(fixedStillToComeTotal()) + " to come" : "") + (byCard ? (data.fixedItems.some(x=>x.dueDay) ? ", " : "") + signedMoney(byCard) + " by card" : "");
   }
   if(document.getElementById("homeFutureTotal")) homeFutureTotal.textContent = money(typeof futureTotal === "function" ? futureTotal() : Number(data.settings.futureReserveBudget || 0));
   if(document.getElementById("homeSATotal")) homeSATotal.textContent = money(saTotal());
@@ -9809,11 +9994,12 @@ function renderHome(){
 
 // Where the income goes: one stacked bar in a fixed colour order (2px gaps between segments);
 // the unfilled track is what's left over. The plan rows below it carry the matching dots as its legend.
+const planCents = (a, b) => (bz(a) + bz(b)) / 100;
 function allocOuts(p){
   return [
     ["Food " + (p.foodSpent > p.food ? "(actual spent)" : "(budget)"), p.foodUsed, "--c-food"],
     ["Spending " + (p.spendingSpent > p.spending ? "(actual spent)" : "(budget)"), p.spendingUsed, "--c-spend"],
-    ["Main account debits", p.fixed, "--c-fixed"],
+    [p.mainPaid ? "Main account (debits and card)" : "Main account debits", p.main, "--c-fixed"],
     ["Future bills", p.future, "--c-future"],
     ["South Africa Support", p.sa, "--c-sa"],
     ["Planned Savings", p.savings, "--c-savings"]
@@ -9861,7 +10047,7 @@ function renderPlanSummary(p){
         <div class="row planSub"><span>Total Income</span><strong>${money(p.inc)}</strong></div>
       </div>
       <div class="planGroup"><div class="label">Planned</div>
-        ${outs.map(o => `<div class="row planRow${o[1] > 0 ? "" : " isZero"}" style="--c:var(${o[2]});--w:${o[1] > 0 && p.inc > 0 ? Math.max(1.5, Math.min(100, o[1] / p.inc * 100)).toFixed(1) : 0}%"><span><i class="dot" style="--c:var(${o[2]})"></i>${o[0]}</span><strong>${o[1] > 0 ? "−" : ""}${money(o[1])}</strong></div>`).join("")}
+        ${outs.map(o => `<div class="row planRow${o[1] > 0 ? "" : " isZero"}" style="--c:var(${o[2]});--w:${o[1] > 0 && p.inc > 0 ? Math.max(1.5, Math.min(100, o[1] / p.inc * 100)).toFixed(1) : 0}%"><span><i class="dot" style="--c:var(${o[2]})"></i>${o[0]}</span><strong>${o[1] > 0 ? "−" : o[1] < 0 ? "+" : ""}${money(Math.abs(o[1]))}</strong></div>`).join("")}
       </div>
       <div class="row planBalance${p.buffer < 0 ? " isShort" : ""}"><span>Left after all planned</span><strong class="planTotal">${p.buffer >= 0 ? money(p.buffer) : "Short " + money(Math.abs(p.buffer))}</strong></div>
     `;
@@ -9898,15 +10084,17 @@ function renderPlan(){
 
   // Fixed Debit Orders
   if(document.getElementById("debitTopTotal")){
-    debitTopTotal.textContent = money(fixedTotal());
+    const dCard = mainPaidTotal(), dSub = dCard ? "Debit orders " + money(fixedTotal()) + " + paid with the card " + signedMoney(dCard) + "." : "Debit orders that come out of your main account this cycle.";
+    debitTopTotal.textContent = signedMoney(planCents(fixedTotal(), dCard));
+    if(debitTopSub.textContent !== dSub) debitTopSub.textContent = dSub;
     debitToComeTotal.textContent = money(fixedStillToComeTotal());
     if(document.getElementById("debitBar")){
-      const dTot = fixedTotal(), dCome = fixedStillToComeTotal();
+      const dTot = planCents(fixedTotal(), dCard), dCome = fixedStillToComeTotal();
       const dNone = counted(data.fixedItems).filter(x=>!x.dueDay).reduce((s,x)=>s+Number(x.amount||0),0);
       const after = counted(data.fixedItems).filter(debitAfterPayday);
       const dAfter = after.reduce((s,x)=>s+Number(x.amount||0),0);
-      const dOut = Math.max(0, dTot - dCome - dNone - dAfter);
-      debitOutTotal.textContent = money(dOut);
+      const dOut = planCents(Math.max(0, fixedTotal() - dCome - dNone - dAfter), dCard);   // what was paid with the card has gone out already
+      debitOutTotal.textContent = signedMoney(dOut);
       debitAfterNote.textContent = dAfter > 0 ? "Comes out right after payday (next cycle): " + money(dAfter) + " - " + after.map(x => x.name).join(", ") + "." : "";
       [[debitBarOut, dOut], [debitBarCome, dCome], [debitBarAfter, dAfter], [debitBarNone, dNone]].forEach(([el, v]) => { el.style.width = dTot > 0 ? (Math.max(0, v) / dTot * 100).toFixed(2) + "%" : "0%"; el.classList.toggle("hidden", !(v > 0 && dTot > 0)); });
     }
@@ -9914,6 +10102,7 @@ function renderPlan(){
     debitUndatedNote.textContent = undated ? undated + " debit order" + (undated === 1 ? " has" : "s have") + " no day set, so " + (undated === 1 ? "it isn't" : "they aren't") + " included above. Tap Edit to add the day." : "";
   }
 
+  mnRenderPaid();
   if(document.getElementById("fixedList")){
     fixedList.innerHTML = data.fixedItems.length ? data.fixedItems.map(x=>itemRowHtml({
       excluded: x.excluded, tile: dueDayTile(x), name: esc(x.name), amount: money(x.amount),
@@ -9927,21 +10116,23 @@ function renderPlan(){
   // Future payments
   if(document.getElementById("futureTopTotal")){
     futureTopTotal.textContent = money(futureTotal());
-    const upcoming = counted(data.futureItems).map(x => ({ x, due: bpNextDue(x) })).filter(o => o.due).sort((a, b) => a.due - b.due);
-    const soon = upcoming.filter(o => daysFromToday(o.due) <= 90);
+    const upcoming = bsLive(data.futureItems).map(x => ({ x, due: bpNextDue(x) })).filter(o => o.due).sort((a, b) => a.due - b.due);
+    const soon = upcoming.filter(o => daysFromToday(o.due) <= 90), soonSaved = soon.filter(o => bsSaved(o.x)), first = upcoming[0];
+    const savedC = soonSaved.reduce((c, o) => c + bz(o.x.amount), 0);
     futureNextNote.innerHTML = upcoming.length
-      ? "Next: <b>" + esc(upcoming[0].x.name) + "</b> " + money(upcoming[0].x.amount) + " · " + shortDate(upcoming[0].due) + " (" + dueInText(upcoming[0].due) + ")"
-        + (soon.length ? "<br>Bills due in the next 90 days: <b>" + money(counted(data.futureItems).reduce((sum, x) => sum + Number(x.amount || 0) * billsWithin(x, 90), 0)) + "</b>" : "")
+      ? "Next: <b>" + esc(upcoming[0].x.name) + "</b> " + money(upcoming[0].x.amount) + " · " + shortDate(upcoming[0].due) + " (" + dueInText(upcoming[0].due) + ")" + (bsSaved(first.x) ? ". The money is saved." : "")
+        + (soon.length > soonSaved.length ? "<br>Bills due in the next 90 days: <b>" + money(counted(data.futureItems).reduce((sum, x) => sum + Number(x.amount || 0) * billsWithin(x, 90), 0)) + "</b>" : "")
+        + (savedC ? "<br>Already saved for: <b>" + money(savedC / 100) + "</b>" + (soon.length > soonSaved.length ? ", on top of that" : " in the next 90 days") : "")
       : "Add a due date to a payment to see what is coming up.";
   }
 
   if(document.getElementById("futureList")){
-    futureList.innerHTML = data.futureItems.length ? data.futureItems.map(x=>itemRowHtml({
-      excluded: x.excluded, rowClass: "futureRow", tile: futureTile(x), name: esc(x.name),
-      amount: money(futureSetAside(x)) + '<small class="perCycle">/cycle</small>',
-      meta: acMoveChip(x, "futureItems") + excludedBadge(x) + (x.excluded ? "" : futureMetaHtml(x)),
+    futureList.innerHTML = data.futureItems.length ? data.futureItems.map(x=>{ const sv = bsSaved(x); return itemRowHtml({
+      excluded: x.excluded && !sv, rowClass: "futureRow" + (sv ? " savedRow" : ""), tile: futureTile(x), name: esc(x.name), note: bsBtnHtml(x),
+      amount: sv ? money(x.amount) + '<small class="perCycle">saved</small>' : money(futureSetAside(x)) + '<small class="perCycle">/cycle</small>',
+      meta: acMoveChip(x, "futureItems") + (sv ? bsMetaHtml(x) : excludedBadge(x) + (x.excluded ? "" : futureMetaHtml(x))),
       actions: excludeButton("futureItems", x) + editButton("editFutureItem", x.id) + deleteButton("futureItems", x.id)
-    })).join("") + `<div class="row totalRow"><span>Set aside each pay cycle</span><strong>${money(futureTotal())}</strong></div>` : `<div class="small listEmpty">No future payments yet. Add car rego, insurance or the power bill.</div>`;
+    }); }).join("") + `<div class="row totalRow"><span>Set aside each pay cycle</span><strong>${money(futureTotal())}</strong></div>` : `<div class="small listEmpty">No future payments yet. Add car rego, insurance or the power bill.</div>`;
   }
 
   // South Africa
@@ -10104,10 +10295,10 @@ window.renderEntries = renderEntries;
 const olMore = () => ol.mem && ol.mem.more && !ol.fullOk ? " There may be more in older pay cycles." : "";
 function notFuelMoves(from){
   return (from || data.purchases)
-    .filter(p => cleanPurchaseBucket(p) === "spending" && p.category === "Fuel" && !aDupHid(p))
+    .filter(p => cleanPurchaseBucket(p) === "spending" && p.category === "Fuel" && !p.fuelKeep && !aDupHid(p))
     .map(p => {
       const own = shopRule(p.merchant, b => b === "spending");
-      return own && own.category !== "Fuel" ? { p, to: own.category } : null;
+      return own && own.category !== "Fuel" && !FF_SERVO.test(cardKey(p.merchant) + " " + cardKey(p.tapShop)) ? { p, to: own.category } : null;
     })
     .filter(Boolean);
 }
@@ -10164,14 +10355,14 @@ for(const name of ["savePurchase","saveSavingsEntry","saveOnceOffIncome","saveIn
 // (the Home Apple Pay card, renderPayCard, moved to the A block.)
 
 // ---------- Cards screen ----------
-const TAG_LABELS = { food:"Food", spending:"Spending", ignore:"Ignore" };
+const TAG_LABELS = { food:"Food", spending:"Spending", mainacc:"Main account", ignore:"Ignore" };
 function renderCards(){
   const heldAt = document.activeElement?.closest?.("#cardsList") ? [...cardsList.querySelectorAll("button")].indexOf(document.activeElement) : -1;
   cardsList.innerHTML = cards.length ? cards.map((c, i) => `
     <div class="row cardRow" data-tag="${c.tag || "new"}">
       <div class="cardName"><span class="cardGlyph" aria-hidden="true"></span><div class="cardText"><div class="merchant">${esc(c.name)}</div>${c.tag ? `<div class="small cardGoes">${c.tag === "ignore" ? "Ignore: never logged" : "Goes to " + (TAG_LABELS[c.tag] || c.tag)}</div>` : `<div class="small badText">New card: choose where it goes</div>`}</div></div>
       <div class="tagSeg" role="group" aria-label="${esc(c.name)}">
-        ${["food", "spending", "ignore"].map(t => `<button class="${c.tag === t ? "on" : ""}" data-tag="${t}" aria-pressed="${c.tag === t}" onclick="setCardTag(${i}, '${t}')">${TAG_LABELS[t]}</button>`).join("")}
+        ${["food", "spending", MAINACC, "ignore"].map(t => `<button class="${c.tag === t ? "on" : ""}" data-tag="${t}" aria-pressed="${c.tag === t}" onclick="setCardTag(${i}, '${t}')">${TAG_LABELS[t]}</button>`).join("")}
       </div>
       ${acOwnerRow(c, i)}
       <button class="tiny ghost danger actBtn" onclick="removeCard(${i})" aria-label="Remove ${esc(c.name)}">${ico("trash")}</button>
@@ -10355,7 +10546,7 @@ window.useLeftForSpending = function(){
 
 // ---------- v14 Quick add (qa): a + button and a bottom sheet that adds a purchase in a few seconds ----------
 // The same category lists as the Add form.
-const QA_CATS = { food:["Groceries","Takeaway"], spending:["Fuel","House","Family","Shopping","Fun","Other"] };
+const QA_CATS = { food:["Groceries","Takeaway"], spending:["Fuel","House","Family","Shopping","Fun","Other"], mainacc:["Groceries","Takeaway","Fuel","House","Family","Shopping","Fun","Other"] };
 const QA_TOO_BIG = "That amount looks too big. Check it and try again.";   // savePurchase's own words
 const qa = { open:false, screen:"home", bucket:"spending", cat:"Other", bucketPick:false, catPick:false, day:"today", ctx:null,
   hist:false, swallow:false, whoOpen:false, askWho:false, rowT:0, catOpen:false, chipSig:"", whoSig:"", opener:null };
@@ -10408,7 +10599,7 @@ function qaShops(){
   const seen = new Set(), out = [];
   for(const x of olHist().slice().sort(newestFirst)){
     const m = String(x.merchant ?? "").trim();
-    if(!m || m === "Unknown" || m.startsWith("TEST - ")) continue;
+    if(!m || m === "Unknown" || m.startsWith("TEST - ") || isMainAcc(x)) continue;
     const k = qaKey(m);
     if(seen.has(k)) continue;
     seen.add(k); out.push(x);
@@ -10417,12 +10608,12 @@ function qaShops(){
   return out;
 }
 // The newest purchase at exactly this shop (same words, any capital letters).
-function qaLast(m){ const k = qaKey(m); return olHist().filter(x => qaKey(x.merchant) === k).sort(newestFirst)[0] || null; }
+function qaLast(m){ const k = qaKey(m); return olHist().filter(x => qaKey(x.merchant) === k && !isMainAcc(x)).sort(newestFirst)[0] || null; }
 
 // Food/Spending and the category. A person's own tap wins; otherwise the shop decides with the same helpers the Apple Pay capture
 // uses (classifyPay: the family's history, then the built-in shop list); a shop nobody knows follows the screen the sheet was opened from.
 function qaAuto(last){
-  const shop = qaShopText(), seenList = olHist().filter(x => cleanPurchaseBucket(x));
+  const shop = qaShopText(), seenList = olHist().filter(x => cleanPurchaseBucket(x) && !isMainAcc(x));
   const known = !!shop && !!(matchMerchant(shop, seenList) || shopRule(shop, () => true));
   const ctx = qa.ctx;
   let bucket;
@@ -10444,7 +10635,7 @@ function qaAuto(last){
 function qaDraw(){
   const b = qa.bucket, amt = qaParseAmount(qaEl("qaAmount").value), shop = qaShopText();
   qaEl("qaPanel").dataset.bucket = b;
-  for(const [id, on] of [["qaFood", b === "food"], ["qaSpend", b === "spending"], ["qaToday", qa.day === "today"], ["qaYesterday", qa.day === "yesterday"]]){
+  for(const [id, on] of [["qaFood", b === "food"], ["qaSpend", b === "spending"], ["qaMain", b === MAINACC], ["qaToday", qa.day === "today"], ["qaYesterday", qa.day === "yesterday"]]){
     const el = qaEl(id); el.classList.toggle("active", on); el.setAttribute("aria-pressed", String(on));
   }
   qaEl("qaCatIcon").innerHTML = categoryChip(qa.cat, b);
@@ -10514,7 +10705,7 @@ window.qaToggleWho = function(){ qa.whoOpen = !qa.whoOpen; qaRenderWho(); }
 window.qaPickWho = function(w){ if(!CAPTURE_WHO.includes(w)) return; qa.whoOpen = false; qa.askWho = false; setDevicePerson(w); qa.whoSig = ""; qaRenderWho(); }
 window.qaSkipWho = function(){ qa.whoOpen = false; qa.askWho = false; qaSetAsked(QA_ASK_MAX); qa.whoSig = ""; qaRenderWho(); }
 window.qaSetBucket = function(b){
-  if(b !== "food" && b !== "spending") return;
+  if(b !== "food" && b !== "spending" && b !== MAINACC) return;
   qa.bucket = b; qa.bucketPick = true; qa.catPick = false;   // a new budget re-picks the category inside it
   qaAuto(null); qaDraw();
 }
@@ -10763,13 +10954,13 @@ window.qaSave = guarded(async function(){
     const bucket = qa.bucket, category = qa.cat;
     const date = dateFromInput(qaDateValue(), new Date().toISOString());
     const ref = doc(familyCol("purchases"));   // the id is known now, so Undo can delete exactly this purchase
-    const fresh = { bucket, amount, merchant: shop, category, date, createdAt: serverTimestamp(), createdBy: auth.currentUser.email, ...qaByField() };
+    const fresh = { bucket, ...mnMark(bucket), amount, merchant: shop, category, date, createdAt: serverTimestamp(), createdBy: auth.currentUser.email, ...qaByField() };
     write(setDoc(ref, fresh));
     whLogAdd("purchases", whIdOf(ref), fresh);
     const older = new Date(date) < currentCycleStart();   // "yesterday" on the 16th belongs to the last pay cycle
     const name = Array.from(shop).length > 28 ? Array.from(shop).slice(0, 27).join("") + "…" : shop;
     qaHide(true);
-    showUndo("Added " + money(amount) + " · " + name + " → " + (bucket === "food" ? "Food" : "Spending") + " · " + category + (older ? " · last pay cycle" : ""), () => { write(deleteDoc(ref)); whLogDelete("purchases", whIdOf(ref), { ...fresh, createdAt: new Date() }); });
+    showUndo("Added " + money(amount) + " · " + name + " → " + bucketName(bucket) + " · " + category + (older ? " · last pay cycle" : ""), () => { write(deleteDoc(ref)); whLogDelete("purchases", whIdOf(ref), { ...fresh, createdAt: new Date() }); });
   }catch(e){
     alert("That didn't save. Check your signal and try again. (" + e.message + ")");
   }
@@ -11053,10 +11244,18 @@ function insCompareCard(){
     <div class="insSay ${say.cls}">${say.html}</div>
     <div class="insList">${rows}</div></div>`;
 }
+// The figures on this screen are Food and Spending. What was paid with the Main account card is said beside them, never mixed in.
+function insMainHtml(){
+  const sp = bSpend(), n = sp.mainList.length;
+  return n ? `<div class="card" id="insMain"><div class="insSectHead"><h3>Main account card</h3><b class="insAmt">${signedMoney(sp.main / 100)}</b></div>
+    <div class="small insNote">${insN(n, "payment")} this cycle, on top of the Food and Spending here.</div>
+    <button type="button" class="ghost" onclick="openEntries('mainacc')">See them</button></div>` : "";
+}
 function insScreenHtml(){
   const c = cycleRange(0), t = insSums(insEntries(), true);
-  if(!t.n) return `<div class="card"><div class="small emptyState"><span class="emptyIc">${ico("family")}</span><b>Nothing spent yet this cycle.</b><span>Purchases show up here as soon as they are added.</span></div></div>`;
-  return insWhoCard(t, c) + insShopsCard(t) + insCompareCard();
+  const byCard = insMainHtml();
+  if(!t.n) return byCard + `<div class="card"><div class="small emptyState"><span class="emptyIc">${ico("family")}</span><b>Nothing spent yet this cycle.</b><span>Purchases show up here as soon as they are added.</span></div></div>`;
+  return insWhoCard(t, c) + byCard + insShopsCard(t) + insCompareCard();
 }
 function insRenderScreen(){
   const body = document.getElementById("insBody");
@@ -11442,7 +11641,7 @@ function bkCsvText(list){
     const notes = [p.note, p.notes].filter(x => typeof x === "string" && x.trim()).concat(aDupHid(p) ? ["Hidden double, not counted"] : p.possibleRepeat ? ["Possible repeat"] : [], bucket ? [] : ["Not sorted into Food or Spending"], amount ? [] : ["Amount could not be read"]).join("; ");
     out.push([
       bkCell(d ? localDateValue(d) : ""), bkCell(d && !noon ? z(d.getHours()) + ":" + z(d.getMinutes()) : ""),
-      bkCell(p.merchant, true), bkCell(amount), bkCell(bucket === "food" ? "Food" : bucket === "spending" ? "Spending" : "", true),
+      bkCell(p.merchant, true), bkCell(amount), bkCell(bucket ? bucketName(bucket) : "", true),
       bkCell(p.category, true), bkCell(p.card, true), bkCell(p.source === "applepay" ? "Apple Pay" : "manual", true), bkCell(bkPerson(p), true),
       p.needsReview ? "yes" : "no", bkCell(notes, true), p.excluded || !bucket ? "no" : "yes"
     ].join(","));
@@ -11882,9 +12081,11 @@ function bpIsOccurrence(x, key){
 }
 // The occurrence from 21 days ago to yesterday that nobody has answered (a bill falls due every 28+ days, so at most one).
 // A bill that comes every 6 months or less often is asked about for 60 days: that is as far back as the Paid sheet takes a date.
+// So is one that is all saved: without an answer nothing would be saved for the next one, and nobody would notice.
 function bpAskFor(x, today = new Date()){
-  const occ = bpOccs(x, -(billEvery(x) >= 6 ? BP_BACK_DAYS : BP_ASK_DAYS), -1, today);
-  for(let i = occ.length - 1; i >= 0; i--) if(!bpCovered(x, bpDay(occ[i]))) return occ[i];
+  const occ = bpOccs(x, -(billEvery(x) >= 6 || bsSaved(x) ? BP_BACK_DAYS : BP_ASK_DAYS), -1, today);
+  const from = bsSaved(x) && bpDayOk(x.savedFrom) ? x.savedFrom : "";                      // saved: only dates from then on
+  for(let i = occ.length - 1; i >= 0; i--) if(!bpCovered(x, bpDay(occ[i])) && bpDay(occ[i]) >= from) return occ[i];
   return null;
 }
 // The follow-up questions that are showing: Main budget only (the Second budget is a what-if copy and must not nag), only after the
@@ -11894,7 +12095,7 @@ function bpQuestions(){
   const today = new Date(), key = bp.v + "|" + bpDay(today);
   if(bp.qs && bp.qsFor === data.futureItems && bp.qsKey === key) return bp.qs;
   const out = [];
-  for(const x of counted(data.futureItems)){
+  for(const x of bsLive(data.futureItems)){
     if(!bpIdOk(x.id)) continue;
     const d = bpAskFor(x, today);
     if(d && bpDayOk(bpDay(d))) out.push({ x, d, key: bpDay(d) });
@@ -11920,7 +12121,7 @@ function bpSavedHtml(x, info){
 function bpRowHtml(x){
   try{
     if(!bp.got || workspace !== "main" || !bpIdOk(x.id)) return "";
-    if(!bpAnchor(x)) return `<span class="bpHint">Add a date to get a Paid this time button.</span>`;
+    if(!bpAnchor(x)) return bsSaved(x) ? "" : `<span class="bpHint">Add a date to get a Paid this time button.</span>`;
     const next = bpNextDue(x);
     if(!next || !bpDayOk(bpDay(next))) return "";
     const key = bpDay(next), name = esc(x.name), ask = bpQuestions().find(q => q.x.id === x.id);
@@ -11935,7 +12136,7 @@ function bpRowHtml(x){
     }
     if(ask){
       const was = bpShort(ask.key);
-      html += `<div class="bpAsk" role="group" aria-label="${name}, was due ${esc(was)}"><div class="bpAskText">Was due ${esc(was)}. Did it go out?</div><div class="bpAskBtns">`
+      html += `<div class="bpAsk" role="group" aria-label="${name}, was due ${esc(was)}"><div class="bpAskText">Was due ${esc(was)}. ${bsSaved(x) ? "The money is saved. " : ""}Did it go out?</div><div class="bpAskBtns">`
         + `<button type="button" class="bpYes" data-id="${esc(x.id)}" data-due="${ask.key}" aria-label="Paid: ${name}, was due ${esc(was)}" onclick="bpPay(this.dataset.id,this.dataset.due)">Paid</button>`
         + `<button type="button" class="bpNo" data-id="${esc(x.id)}" data-due="${ask.key}" aria-label="Not this time: ${name}, was due ${esc(was)}" onclick="bpSkip(this.dataset.id,this.dataset.due)">Not this time</button></div></div>`;
     }else{
@@ -11981,9 +12182,9 @@ function bpRenderHome(){
   const tile = chip.parentElement;
   const ready = workspace === "main" && bp.got && (bp.sure || bp.late || navigator.onLine === false);
   let next = null;
-  if(ready) for(const x of counted(data.futureItems)){ const d = bpNextDue(x); if(d && (!next || d < next.d)) next = { x, d }; }
+  if(ready) for(const x of bsLive(data.futureItems)){ const d = bpNextDue(x); if(d && (!next || d < next.d)) next = { x, d }; }
   const asks = ready ? bpQuestions().length : 0, soon = !!next && daysFromToday(next.d) <= BP_SOON_DAYS;
-  const chipText = asks ? (asks === 1 ? "1 bill to check" : asks + " bills to check") : soon ? "Due soon" : "";
+  const chipText = asks ? (asks === 1 ? "1 bill to check" : asks + " bills to check") : soon ? (bsSaved(next.x) ? "Due soon, money saved" : "Due soon") : "";
   const sig = (next ? next.x.id + "|" + next.x.name + "|" + bpDay(next.d) : "") + "/" + chipText;
   if(line._bp !== sig){
     line._bp = sig;
@@ -12008,7 +12209,7 @@ window.bpHistory = function(itemId){ bpOpen("hist", itemId, ""); };
 function bpOpen(mode, itemId, due){
   if(bp.open || !auth.currentUser || mainApp.classList.contains("hidden") || currentScreen !== "future" || qa.open || workspace !== "main") return;
   const x = bpIdOk(itemId) ? data.futureItems.find(i => i.id === itemId) : null;
-  if(!x || x.excluded) return;
+  if(!x || (x.excluded && !bsSaved(x))) return;
   if(mode === "pay" && !bpIsOccurrence(x, due)) return notify("That bill has changed. Please try again.");
   if(mode === "hist" && !(bpIx().byItem.get(itemId) || []).length) return;
   bp.opener = document.activeElement; bp.openerId = itemId; bp.screen = currentScreen; bp.ws = workspace;
@@ -12165,7 +12366,7 @@ window.bpSave = guarded(async function(){
   try{
     if(!bp.open || bp.mode !== "pay" || !auth.currentUser || workspace !== "main") return;
     const x = data.futureItems.find(i => i.id === bp.itemId), due = bp.due;
-    if(!x || x.excluded || !bpIsOccurrence(x, due)){ bpHide(true); return notify("That bill has changed. Please try again."); }
+    if(!x || (x.excluded && !bsSaved(x)) || !bpIsOccurrence(x, due)){ bpHide(true); return notify("That bill has changed. Please try again."); }
     const amount = qaParseAmount(bpEl("bpAmount").value);
     if(!(amount > 0)) return;
     if(!isFinite(amount) || amount >= 1000000){ bpEl("bpAmount").focus({ preventScroll:true }); return bpDraw(); }
@@ -12178,7 +12379,9 @@ window.bpSave = guarded(async function(){
     bpHush();
     bpLog({ kind:"paid", col:"billPayments", docId:id, label, amount, bucket:null, before:null, after:{ due, paidOn } });
     bpHide(true);
-    showUndo((Array.from(label).length > 28 ? Array.from(label).slice(0, 27).join("") + "…" : label) + " marked paid · " + money(amount), () => bpUndoDoc(id));
+    const used = bsSaved(x);                                          // the saved money went out: saving for the next one starts again
+    if(used) bsWrite(x, false, { savedOff: id });
+    showUndo((Array.from(label).length > 28 ? Array.from(label).slice(0, 27).join("") + "…" : label) + " marked paid · " + money(amount) + (used ? ". Saving for the next one starts again." : ""), () => bpUndoDoc(id));
   }catch(e){
     alert("That didn't save. Check your signal and try again. (" + e.message + ")");
   }
@@ -12187,7 +12390,7 @@ window.bpSave = guarded(async function(){
 window.bpSkip = guarded(async function(itemId, due){
   try{
     const x = bpIdOk(itemId) ? data.futureItems.find(i => i.id === itemId) : null;
-    if(!x || x.excluded || !auth.currentUser || workspace !== "main" || !bpIsOccurrence(x, due) || daysFromToday(bpAt(due)) >= 0) return;
+    if(!x || (x.excluded && !bsSaved(x)) || !auth.currentUser || workspace !== "main" || !bpIsOccurrence(x, due) || daysFromToday(bpAt(due)) >= 0) return;
     const ex = bpCover(x, due);
     if(ex) return notify(bpFirst(ex, x));
     const id = bpKey(x.id, due), label = bpClip(x.name);
@@ -12208,7 +12411,9 @@ function bpUndoDoc(id, fromHistory){
   if(bp.bridge && bp.bridge.delete(id)){ bp.v++; }
   scheduleRender();
   if(!p) return;
-  const bill = data.futureItems.find(i => i.id === p.itemId), name = String((bill && bill.name) || p.itemName || "");
+  const bill = data.futureItems.find(i => i.id === p.itemId);
+  if(bill && !bill.excluded && bill.savedOff === id && bpRecent(p)) bsWrite(bill, true, { savedOff: id });   // it was All saved until this payment
+  const name = String((bill && bill.name) || p.itemName || "");
   if(!p.skipped) bpLog({ kind:"unpaid", col:"billPayments", docId:id, label:bpClip(name), amount:Number(p.amount) || 0, bucket:null, before:{ due:p.dueDate, paidOn:p.paidOn || null, amount:Number(p.amount) || 0 }, after:null });
   // every way of taking a record away has a way back (a mis-tap on the small Undo / Remove links costs nothing)
   const nm = bpTrim(name, fromHistory ? 24 : 28);
@@ -12223,6 +12428,8 @@ function bpRestore(p){
   if(CAPTURE_WHO.includes(p.by)) o.by = p.by;
   write(setDoc(familyItem("billPayments", p.id), wsData({ ...o, createdAt: serverTimestamp() })));
   bpHush();
+  const bill = data.futureItems.find(i => i.id === p.itemId);
+  if(bsSaved(bill) && bill.savedOff === p.id) bsWrite(bill, false, { savedOff: p.id });
   if(!p.skipped) bpLog({ kind:"paid", col:"billPayments", docId:p.id, label:bpClip(p.itemName), amount:o.amount, bucket:null, before:null, after:{ due:p.dueDate, paidOn:p.paidOn || null } });
   scheduleRender();
 }
@@ -12302,7 +12509,7 @@ function logChange(entry){
       at: serverTimestamp(), by: CAPTURE_WHO.includes(who) ? who : null, kind: entry.kind, col, docId,
       label: Array.from(String(entry.label ?? "").replace(/\s+/g, " ").trim()).slice(0, 80).join(""),
       amount: Number.isFinite(a) && Math.abs(a) < 1e12 ? whCents(a) : null,
-      bucket: entry.bucket === "food" || entry.bucket === "spending" ? entry.bucket : null,
+      bucket: entry.bucket === "food" || entry.bucket === "spending" || entry.bucket === MAINACC ? entry.bucket : null,
       before: whPlainMap(entry.before), after: whPlainMap(entry.after), ws: workspace
     };
     if(entry.restored === true) line.restored = true;
@@ -12545,7 +12752,7 @@ function whReadLine(r){
   return { id:r.id, kind:r.kind, col:r.col, docId: typeof r.docId === "string" && WH_ID.test(r.docId) ? r.docId : "",
     label: Array.from(String(r.label ?? "").replace(/\s+/g, " ").trim()).slice(0, 80).join(""),
     amount: typeof r.amount === "number" && Number.isFinite(r.amount) ? r.amount : null,
-    bucket: r.bucket === "food" || r.bucket === "spending" ? r.bucket : null,
+    bucket: r.bucket === "food" || r.bucket === "spending" || r.bucket === MAINACC ? r.bucket : null,
     by: CAPTURE_WHO.includes(r.by) ? r.by : null, ws: r.ws === "second" ? "second" : "main",
     before: obj(r.before), after: obj(r.after), restored: r.restored === true, at };
 }
@@ -12638,7 +12845,7 @@ function whShow(k, v){
   if(v == null || v === "") return "none";
   if(k === "amount") return money(v);
   if(k === "zarAmount") return rand(v);
-  if(k === "bucket") return v === "food" ? "Food" : v === "spending" ? "Spending" : String(v);
+  if(k === "bucket") return v === "food" ? "Food" : v === "spending" || v === MAINACC ? bucketName(v) : String(v);
   if(k === "nextDue" || k === "date"){ const d = new Date(String(v) + "T12:00:00"); return isNaN(d) ? String(v) : shortDate(d); }
   return Array.from(String(v)).slice(0, 24).join("");
 }
@@ -12667,7 +12874,7 @@ function whLineIcon(L, a, b, bucket){
 function whLineRow(L, full){
   const a = L.after || {}, b = L.before || {}, isP = L.col === "purchases";
   const bucket = isP ? (L.bucket || cleanPurchaseBucket({ bucket: a.bucket || b.bucket })) : null;
-  const where = isP ? (bucket === "food" ? "Food" : bucket === "spending" ? "Spending" : "") : (whOwn(WH_WHERE, L.col) || "");
+  const where = isP ? (bucket ? bucketName(bucket) : "") : (whOwn(WH_WHERE, L.col) || "");
   const name = esc(L.label || (isP ? "a purchase" : "an item"));
   const row = { icon: whLineIcon(L, a, b, bucket), text:"", amount:L.amount, detail:where, diff:"", put:null };
   switch(L.kind){
@@ -12676,16 +12883,16 @@ function whLineRow(L, full){
       else row.text = L.col === "transfers" ? ((a.type || b.type) === "Savings Withdrawal" ? "made a withdrawal" : "added a deposit") : "added " + name;
       break;
     case "edit": {
-      if(a.tidy){ row.icon = iconChip("edit", "neutral"); row.text = "moved " + (Number(a.n) || 0) + (a.undone ? " entries back to Fuel" : " entries out of Fuel"); row.detail = "Spending"; break; }
-      row.icon = iconChip("edit", "neutral"); row.diff = whDiffText(b, a); row.text = (row.diff ? "changed " : "saved ") + name;
+      if(a.tidy){ row.icon = iconChip("edit", "neutral"); row.text = "moved " + (Number(a.n) || 0) + (a.undone ? " entries back to Fuel" : a.auto ? " entries out of Fuel (the app did it)" : " entries out of Fuel"); row.detail = "Spending"; break; }
+      row.icon = iconChip("edit", "neutral"); row.diff = whDiffText(b, a); row.text = (row.diff ? "changed " : "saved ") + name + (a.auto ? " (the app did it)" : "");
       break;
     }
     case "delete":
       row.icon = iconChip("trash", "over"); row.text = "deleted " + name;
       if(full && wh.putIds.has(L.id) && WH_ID.test(L.id) && !(data[L.col] || []).some(x => x.id === L.docId)) row.put = { id:L.id, label:L.label || "this" };
       break;
-    case "exclude": row.icon = iconChip("ban", "warn"); row.text = "excluded " + name; break;
-    case "include": row.icon = iconChip("check", "ok"); row.text = "included again " + name; break;
+    case "exclude": row.icon = iconChip("ban", "warn"); row.text = a.saved ? "marked " + name + " as all saved" : "excluded " + name; if(a.saved) row.icon = iconChip("check", "ok"); break;
+    case "include": row.icon = iconChip("check", "ok"); row.text = b.saved ? "started saving again for " + name : "included again " + name; break;
     // a bill carries on after a tick: the tick records ONE payment ("this time"), never "paid for good"
     case "paid": row.icon = iconChip("check", "ok"); row.text = "paid " + name + " this time"; row.detail = (a.due || a.dueDate) ? "due " + esc(whDay(a.due || a.dueDate)) : ""; break;
     case "unpaid": row.icon = iconChip("edit", "neutral"); row.text = "undid paid this time on " + name; row.detail = (b.due || b.dueDate) ? "due " + esc(whDay(b.due || b.dueDate)) : ""; break;
@@ -12717,7 +12924,7 @@ function whCollect(full){
     const bucket = cleanPurchaseBucket(p);
     if(!bucket) continue;
     const label = () => esc(p.merchant && p.merchant !== "Unknown" ? p.merchant : (p.category || "a purchase"));
-    const where = (bucket === "food" ? "Food" : "Spending") + (p.source === "applepay" ? " · Apple Pay" : "");
+    const where = bucketName(bucket) + (p.source === "applepay" ? " · Apple Pay" : "");
     if(aDupHid(p) && p.dupAt) add(toDateMaybe(p.dupAt), p.dupBy, "purchases", p.id, "excl", p.dupBy === "auto" ? insPurchaseWho(p) : null, () => [iconChip("ban", "warn"), (p.dupBy === "auto" ? "sent a double of " : "hid a double of ") + label() + (p.dupBy === "auto" ? " (hidden)" : ""), p.amount]);
     if(!(aDupHid(p) && p.dupBy === "auto")) add(toDateMaybe(p.createdAt) || toDateMaybe(p.date), p.createdBy, "purchases", p.id, "add", insPurchaseWho(p), () => [categoryChip(p.category, bucket), `added ${label()}`, p.amount, where]);
     add(toDateMaybe(p.updatedAt), p.updatedBy, "purchases", p.id, "edit", null, () => [iconChip("edit", "neutral"), `edited ${label()}`, p.amount, where]);
@@ -12735,7 +12942,7 @@ function whCollect(full){
     for(const x of data[col] || []){
       const amount = () => col === "saItems" ? dynamicMonthlyAudValue(x) : x.amount;
       add(toDateMaybe(x.updatedAt), x.updatedBy, col, x.id, "save", null, () => [icon, `saved ${esc(x.name)}`, amount(), label]);
-      add(toDateMaybe(x.excludedAt), x.excludedBy, col, x.id, "excl", null, () => [x.excluded ? iconChip("ban", "warn") : iconChip("check", "ok"), `${x.excluded ? "excluded" : "included again"} ${esc(x.name)}`, amount(), label]);
+      add(toDateMaybe(x.excludedAt), x.excludedBy, col, x.id, "excl", null, () => bsSaved(x) && col === "futureItems" ? [iconChip("check", "ok"), `marked ${esc(x.name)} as all saved`, amount(), label] : [x.excluded ? iconChip("ban", "warn") : iconChip("check", "ok"), `${x.excluded ? "excluded" : "included again"} ${esc(x.name)}`, amount(), label]);
     }
   }
   return ev.sort((a, b) => b.at - a.at);   // the sort is stable: at the same moment a history line stays above a derived row
@@ -13370,7 +13577,7 @@ window.wbRestore = async function(){
   }
 };
 // Home Apple Pay card: each card as a small coloured card (the same colours as the Cards screen and the Food / Spending bars).
-const PAY_JOB = { food:"Food", spending:"Spending", ignore:"Ignore" };
+const PAY_JOB = TAG_LABELS;
 function renderPayCardsStrip(){
   const el = document.getElementById("payCards");
   if(!el) return;
@@ -13380,7 +13587,7 @@ function renderPayCardsStrip(){
   el._sig = sig;
   el.classList.toggle("hidden", !list.length);
   el.innerHTML = list.map(c => {
-    const tag = c.tag === "food" || c.tag === "spending" || c.tag === "ignore" ? c.tag : "new";
+    const tag = PAY_JOB[c.tag] ? c.tag : "new";
     return `<button type="button" role="listitem" class="payChip" data-tag="${tag}" onclick="showScreen('cards')" aria-label="${esc(c.name || "Card")}: ${tag === "new" ? "not tagged yet" : PAY_JOB[tag]}"><span class="cardGlyph" aria-hidden="true"></span><span class="payChipName">${esc(c.name || "Card")}</span><span class="payChipJob">${tag === "new" ? "Tag it" : PAY_JOB[tag]}</span></button>`;
   }).join("");
 }
@@ -14335,7 +14542,7 @@ const A_DUP_LEFT = ". The same tap came in twice, and the other copy is still co
 const aDupFree = p => !p.excluded && !p.dupOf && !p.dupKeep;           // counted, and never hidden or brought back before
 const aDupKids = (id, list) => (list || data.purchases).filter(p => p.dupOf === id);
 const aDupShop = p => p.tapShop || payShopKey(p.merchant);
-const aDupTagged = p => { const c = findCard(p.card); return !!c && (c.tag === "food" || c.tag === "spending"); };
+const aDupTagged = p => { const c = findCard(p.card); return !!c && !!payForcedBucket(c); };
 // Surely one tap: same person, both from the inbox, both tap times exact and 10 seconds apart or less, same shop and amount, two different card names.
 function aDupSure(a, b){
   const ka = cardKey(a.card), kb = cardKey(b.card), who = String(a.createdBy || "");
@@ -14345,8 +14552,10 @@ function aDupSure(a, b){
 }
 // One of them already has a hidden copy from the other's card: then this is a second tap, not a second copy.
 const aDupTaken = (a, b, list) => aDupKids(a.id, list).some(k => cardKey(k.card) === cardKey(b.card)) || aDupKids(b.id, list).some(k => cardKey(k.card) === cardKey(a.card));
-// Which of the two is hidden: never the only one a person has corrected; else the one whose card is not tagged on the Cards screen; when that does not decide it, the second one.
-const aDupLoser = (first, second) => !first.updatedBy !== !second.updatedBy ? (first.updatedBy ? second : first) : aDupTagged(second) && !aDupTagged(first) ? first : second;
+// Which of the two is hidden: never the only one a person has corrected; else the one whose card is not the Main account card (its own name says more than a name several
+// cards share, so the money lands in Main account whichever came first); else the one whose card is not tagged on the Cards screen; when that does not decide it, the second one.
+const aDupMain = p => { const c = findCard(p.card); return !!c && c.tag === MAINACC; };
+const aDupLoser = (first, second) => !first.updatedBy !== !second.updatedBy ? (first.updatedBy ? second : first) : aDupMain(first) !== aDupMain(second) ? (aDupMain(first) ? second : first) : aDupTagged(second) && !aDupTagged(first) ? first : second;
 const aDupHide1 = (keepId, by) => ({ excluded: true, dupOf: keepId, dupAt: serverTimestamp(), dupBy: by });
 function aDupTwin(me, pool){
   return pool.filter(p => me.tapShop && p.tapShop && aDupFree(p) && aDupSure(p, me) && !aDupTaken(p, me, pool))
@@ -14524,7 +14733,7 @@ function aDupFind(from){
   if(!from) aDupMemo = { list: data.purchases, cards, out };
   return out;
 }
-const aDupWhere = p => (p.card ? "card \u201c" + shortCard(p.card) + "\u201d" : "no card name") + ", in " + (cleanPurchaseBucket(p) === "food" ? "Food" : "Spending");
+const aDupWhere = p => (p.card ? "card \u201c" + shortCard(p.card) + "\u201d" : "no card name") + ", in " + bucketName(cleanPurchaseBucket(p));
 const aDupRow = p => { const c = data.purchases.find(x => x.id === p.dupOf); return `<div class="aDupRow"><div><b>${esc(p.merchant || "Unknown shop")} ${money(p.amount)}</b>${c
     ? `Double of ${esc(c.merchant || "Unknown shop")} ${money(c.amount)}, ${esc(aTapText(dateOf(c)))} (${esc(aDupWhere(c))}). This copy: ${esc(aDupWhere(p))}.` : "The payment it was a double of is not here any more."}</div>
   <button type="button" class="tiny ghost" data-id="${esc(p.id)}" onclick="aDupUndo(this.dataset.id)" aria-label="Undo: count ${esc(p.merchant || "this")} again">Undo</button></div>`; };
@@ -14671,7 +14880,7 @@ function aRunToast(run, opts){
 function aShowRun(run, opts){
   const brief = s => s.length > 28 ? s.slice(0, 27) + "…" : s;
   const n = run.filed.length, bits = aShortBits(run, aRunBits(run, opts));
-  const place = f => (f.bucket === "food" ? "Food" : "Spending") + " · " + f.category;
+  const place = f => bucketName(f.bucket) + " · " + f.category;
   if(n === 1){
     const f = run.filed[0];
     const lead = "Apple Pay · " + captureName(f.who) + ": " + money(f.amount) + " · " + brief(f.merchant) + " → " + place(f) + (f.why ? "\nMarked CHECK: " + f.why : "");
@@ -14796,7 +15005,7 @@ function renderPayCard(){
   const notes = [];
   if(last && days > 7) notes.push("Nothing for " + Math.floor(days) + " days. Check the automation on your phones.");
   aQuietNotes().forEach(n => notes.push(n));
-  if(review) notes.push(review + " purchase" + (review === 1 ? " needs" : "s need") + " a category check (look for CHECK or REPEAT? in your Food and Spending entries).");
+  if(review) notes.push(review + " purchase" + (review === 1 ? " needs" : "s need") + " a category check (look for CHECK or REPEAT? in your " + (inCycle(data.purchases).some(p => p.needsReview && !p.excluded && isMainAcc(p)) ? "Food, Spending and Main account" : "Food and Spending") + " entries).");
   if(fresh) notes.push(fresh + " new card" + (fresh === 1 ? "" : "s") + " to tag on the Cards screen.");
   const thrown = captureRejectedNote();
   if(thrown) notes.push(thrown);
@@ -14829,6 +15038,23 @@ function aRecentCardPurchases(c){
   const orig = window.setCardTag;
   window.setCardTag = function(i, tag){
     const c = cards[i], args = arguments;
+    if(tag === MAINACC){
+      if(!c || c.tag === MAINACC) return;
+      const key = cardKey(c.name), name = c.name, n = mnUsed(key);
+      if(!mnSharedName(name) && n < MN_SEVERAL){ orig.apply(this, args); return mnAskMove(key, name); }
+      return aSheetOpen({
+        title: "Send every payment with this name to Main account?", what: name,
+        lines: ["From now on, every payment that comes in as \u201c" + name + "\u201d goes to Main account, not to Food or Spending.",
+          "Several cards can share one name in Apple Pay" + (n ? ", and this name already has " + insN(n, "purchase") + " in Food or Spending" : "") + ". If another card uses it too, leave it as it is. In Entries you can move one purchase at a time."],
+        yes: "Yes, every payment", no: "Leave it as it is",
+        onYes: async () => {
+          const j = cards.findIndex(x => cardKey(x.name) === key);
+          if(j < 0) throw new Error("That card is not in the list any more.");
+          orig.call(window, j, MAINACC);
+          setTimeout(() => mnAskMove(key, name, true), 80);              // after this sheet has closed
+        }
+      });
+    }
     if(tag !== "ignore" || !c || c.tag === "ignore") return orig.apply(this, args);
     const n = aRecentCardPurchases(c);
     if(!n) return orig.apply(this, args);
@@ -14841,6 +15067,227 @@ function aRecentCardPurchases(c){
     });
   };
 }
+
+// ===== Main account: what is paid with the card of the account the pay goes into (names start with mn) =====
+const mnTs = v => { const d = toDateMaybe(v); return d ? d.getTime() : 0; };
+const mnOfCard = (p, key) => { const c = p && p.card ? findCard(p.card) : null; return !!c && cardKey(c.name) === key; };
+// When the card became a Main account card. Never before a purchase that is already here, so an old one is only ever moved by the question below.
+function mnGoesAt(c){
+  const key = c ? cardKey(c.name) : "";
+  return Math.max(Date.now(), ...data.purchases.filter(p => mnOfCard(p, key)).map(p => mnTs(p.createdAt) + 1));
+}
+// Takes the "new card" words out of a CHECK. Any other reason stays, with its mark.
+const MN_NEWCARD = /A new card: choose where it goes on the Cards screen\.|A new card that is not on the Cards screen yet\.|A new card, but the Cards list is full \(\d+\), so it was not saved\./g;
+function mnCheck(p){
+  const was = String(p.checkWhy || ""), why = was.replace(MN_NEWCARD, "").replace(/\s+/g, " ").trim();
+  return !p.needsReview || why === was.trim() ? {} : { checkWhy: why, needsReview: !!why || !!p.possibleRepeat };
+}
+const mnMove = p => ({ bucket: MAINACC, ...mnMark(MAINACC), ...mnCheck(p) });
+// How many purchases with this card name sit in Food or Spending (of what is loaded). From MN_SEVERAL on, it may be more than one card.
+const MN_SEVERAL = 3;
+const mnUsed = key => data.purchases.filter(p => !aDupHid(p) && ["food", "spending"].includes(cleanPurchaseBucket(p)) && mnOfCard(p, key)).length;
+// A card was just set to Main account: what it already paid for in this pay cycle can come along. Asked once, nothing moves by itself.
+// pick: the name may cover several cards, so each purchase is shown and only the ticked ones move. None is ticked to start with.
+function mnAskMove(key, name, pick){
+  const rows = inCycle(data.purchases).filter(p => !p.excluded && !aDupHid(p) && ["food", "spending"].includes(cleanPurchaseBucket(p)) && mnOfCard(p, key));
+  if(!rows.length) return;
+  const n = rows.length, one = n === 1;
+  if(pick){
+    rows.sort(newestFirst);
+    return aSheetOpen({
+      title: "Were any of these paid with the Main card?", what: name,
+      html: `<div>${insN(n, "purchase")} this pay cycle.${n > 4 ? " Scroll to see them all." : ""} Tick the ones that came out of your Main account. The others stay in Food or Spending.</div><div class="mnPick">` + rows.map(p => `<label class="aDupPick"><input type="checkbox" data-mn="${esc(p.id)}"><span><b>${esc(p.merchant || "Unknown shop")} \u00b7 ${esc(signedMoney(p.amount))}</b><small>${esc(fmtDate(new Date(dateOf(p))))} \u00b7 ${esc(bucketName(cleanPurchaseBucket(p)))}</small></span></label>`).join("") + "</div>",
+      yes: "Move the ticked ones", no: "Leave them all",
+      onYes: async () => {
+        const ids = [...document.querySelectorAll("#aSheetSub input[data-mn]")].filter(b => b.checked).map(b => b.dataset.mn);
+        if(!ids.length) throw new Error("Tick at least one, or tap Leave them all.");
+        mnMoveNow(ids, key);
+      }
+    });
+  }
+  aSheetOpen({
+    title: "Move " + (one ? "it" : "them") + " to Main account?", what: name,
+    lines: ["This card already has " + insN(n, "purchase") + " in Food or Spending this pay cycle, " + signedMoney(bSumC(rows) / 100) + (one ? "." : " in total."), "From now on, what you pay with it goes to Main account."],
+    yes: "Yes, move " + (one ? "it" : "them"), no: "No, leave " + (one ? "it" : "them"),
+    onYes: async () => mnMoveNow(rows.map(p => p.id), key)
+  });
+}
+function mnMoveNow(ids, key){
+  const done = [];
+  for(const id of ids){
+    const live = data.purchases.find(x => x.id === id);                  // fixed, left out or deleted on another phone while the question was open: theirs stays
+    if(!live || live.excluded || aDupHid(live) || !["food", "spending"].includes(cleanPurchaseBucket(live)) || !mnOfCard(live, key)) continue;
+    const to = { ...mnMove(live), mnFrom: cleanPurchaseBucket(live) }, was = {}, drop = [];
+    for(const k of Object.keys(to)){ if(k in live) was[k] = live[k]; else drop.push(k); }
+    if(bWriteItem("purchases", id, { ...to, ...stamp() }, { merge: true, quiet: true }) !== "gone") done.push({ id, was, drop });
+  }
+  if(!done.length) return notify("Those were already changed on another phone.");
+  showUndo("Moved " + insN(done.length, "purchase") + " to Main account.", () => {
+    let kept = 0;
+    for(const d of done){
+      const live = data.purchases.find(x => x.id === d.id);
+      if(!live || !isMainAcc(live)){ kept++; continue; }
+      bWriteItem("purchases", d.id, { ...d.was, ...stamp() }, { merge: true, quiet: true, drop: d.drop });
+    }
+    notifySoon(kept ? "Put back " + (done.length - kept) + ". " + kept + " changed since, so " + (kept === 1 ? "it was" : "they were") + " left alone." : "Put back where " + (done.length === 1 ? "it was." : "they were."));
+  });
+}
+// ===== Fuel puts itself right (names start with ff) =====
+// Old Apple Pay purchases were filed under Fuel when the app did not know better. When the shop list knows the shop as something else (Kmart, Toymate) and no
+// person has touched the purchase, only its category changes, by itself. One notice with Undo; an Undo stays with the purchase (fuelKeep), so no phone moves it again.
+// What a person has touched keeps the button on the Fuel screen (notFuelMoves, tidyFuel).
+const FF_SERVO = /\b(fuel|petrol|diesel|servo|service station|roadhouse|truckstop|truck stop|autogas|lpg|7 eleven|7eleven|ampol|caltex|bp|shell|otr|supercharger|chargefox|ampcharge|evie|ev charging|charging)\b/;
+const FF_WHY = /Not sure which category it belongs in\.|Many payments arrived at once\./g;
+function ffTo(p){
+  if(!p || p.source !== "applepay" || p.via === "hand" || p.updatedBy || p.by || p.fuelKeep || aDupHid(p) || p.category !== "Fuel" || cleanPurchaseBucket(p) !== "spending") return null;
+  const only = b => b === "spending", own = shopRule(p.merchant, only), sent = p.tapShop ? shopRule(p.tapShop, () => true) : null;
+  if(!own || own.category === "Fuel" || (sent && sent.category === "Fuel") || FF_SERVO.test(cardKey(p.merchant) + " " + cardKey(p.tapShop))) return null;
+  const to = { category: own.category };
+  if(p.needsReview){ const why = String(p.checkWhy || "").replace(FF_WHY, "").replace(/\s+/g, " ").trim(); if(why !== String(p.checkWhy || "").trim() || !p.checkWhy) Object.assign(to, { checkWhy: why, needsReview: !!why || !!p.possibleRepeat }); }
+  return to;
+}
+let ffTimer = null, ffBusy = false, ffDone = [];
+function ffSoon(){ clearTimeout(ffTimer); ffTimer = setTimeout(() => { ffRun().catch(() => {}); }, 900); }
+async function ffRun(){
+  if(ffBusy || !canDrain() || document.hidden || navigator.onLine === false || typeof FSX.runTransaction !== "function") return;
+  const todo = data.purchases.filter(ffTo);
+  if(!todo.length) return;
+  ffBusy = true;
+  const moved = [];
+  try{
+    for(let i = 0; i < todo.length; i += 8) await Promise.all(todo.slice(i, i + 8).map(async p => {
+      const ref = familyItem("purchases", p.id);
+      let was = null, to = null;                                          // two phones at once: the one that comes second finds nothing to do
+      const ok = await withTimeout(FSX.runTransaction(db, async tx => {
+        was = null;
+        const s = await tx.get(ref), d = s.exists() ? s.data() : null;
+        to = d && ffTo(d);
+        if(to){ was = d; tx.update(ref, to); }
+      }), A_TIMEOUT).then(() => true, () => false);
+      if(ok && was){ moved.push({ id: p.id, was, to }); olFix(p.id, { ...p, ...was, ...to }); }
+    }));
+  } finally { ffBusy = false; }
+  if(!moved.length) return;
+  ffLog(moved, false);
+  ffDone.push(...moved); ffSay();
+}
+function ffLog(list, undone){
+  if(list.length === 1){ const m = list[0], b = { category: "Fuel" }, a = { category: m.to.category }; return logChange({ kind: "edit", col: "purchases", docId: m.id, ...whOf("purchases", m.was), before: undone ? a : b, after: undone ? b : { ...a, auto: true } }); }
+  logChange({ kind: "edit", col: "purchases", docId: list[0].id, label: list.length + " entries", amount: null, bucket: "spending", before: { category: "Fuel" }, after: { tidy: true, ...(undone ? { undone: true } : { auto: true }), n: list.length, ids: list.slice(0, 40).map(m => m.id) } });
+}
+window.ffForTest = { to: ffTo, run: ffRun };   // for tests
+// One notice for everything that moved. It waits for a message (and its Undo) that is still on the screen.
+function ffSay(tries = 0){
+  if(!ffDone.length) return;
+  if(tries < 20 && (document.hidden || aAsk || !toast.classList.contains("hidden"))) return void setTimeout(() => ffSay(tries + 1), 700);
+  const list = ffDone; ffDone = [];
+  const n = list.length, names = [...new Set(list.map(m => m.was.merchant || "a purchase"))];
+  showUndo("Moved " + (n === 1 ? names[0] : n + " purchases") + " out of Fuel" + (n === 1 ? "." : " (" + names.slice(0, 2).join(", ") + (names.length > 2 ? " and more" : "") + ")."), () => {
+    const back = [];
+    for(const m of list){
+      const live = data.purchases.find(x => x.id === m.id);
+      if(!live || live.category !== m.to.category || cleanPurchaseBucket(live) !== "spending") continue;
+      const put = { category: "Fuel", fuelKeep: true };
+      if("needsReview" in m.to && !live.needsReview === !m.to.needsReview){ put.needsReview = true; put.checkWhy = m.was.checkWhy || ""; }
+      wh.batch = [];                                                      // one history line for the lot, below
+      try{ bWriteItem("purchases", m.id, { ...put, ...stamp() }, { merge: true, quiet: true }); } finally { wh.batch = null; }
+      back.push(m);
+    }
+    if(back.length) ffLog(back, true);
+    notifySoon("Put " + (back.length === 1 ? "1 purchase" : back.length + " purchases") + " back in Fuel" + (back.length ? " to stay." : ".") + (back.length < n ? " Left " + (n - back.length) + " alone (changed since)." : ""));
+  }, 15000);
+}
+// ----- one tap between Entries and Main account
+// Card names Wallet gives to more than one card: "Your Visa Debit" from one phone, "Spending card" from the other. The app cannot tell which card it was.
+const MN_SHARED = /^(your )?visa debit( \d+)?$|^spending card( \d+)?$/;
+const mnSharedName = name => MN_SHARED.test(cardKey(name));
+// Entries: an Apple Pay purchase in Food or Spending whose card name may be the Main account card.
+function mnCanMove(p){
+  if(!p || p.source !== "applepay" || !p.card || p.excluded || aDupHid(p) || !["food", "spending"].includes(cleanPurchaseBucket(p))) return false;
+  if(mnSharedName(p.card)) return true;
+  const c = findCard(p.card);
+  return !!c && c.tag === MAINACC;
+}
+const mnToBtn = p => `<button type="button" class="mnMv" data-id="${esc(p.id)}" onclick="mnTo(this.dataset.id)" aria-label="Move ${esc(p.merchant || "this purchase")} to Main account">${ico("receipt")}To Main account</button>`;
+// Where it goes back to: where it was, else what its category says.
+const mnHome = p => ["food", "spending"].includes(p.mnFrom) ? p.mnFrom : ["Groceries", "Takeaway"].includes(p.category) ? "food" : "spending";
+const mnBackHtml = p => `<button type="button" class="mnMv mnBackBtn" data-id="${esc(p.id)}" onclick="mnBack(this.dataset.id)" aria-label="Move ${esc(p.merchant || "this purchase")} back to ${bucketName(mnHome(p))}">To ${bucketName(mnHome(p))}</button>`;
+function mnSwap(p, to, drop, msg){
+  const was = {}, gone = [];
+  for(const k of [...Object.keys(to), ...drop]){ if(k in p) was[k] = p[k]; else if(!drop.includes(k)) gone.push(k); }
+  if(bWriteItem("purchases", p.id, { ...to, ...stamp() }, { merge: true, quiet: true, drop }) === "gone") return notify("That one was deleted on another phone.");
+  showUndo(msg, () => {
+    const live = data.purchases.find(x => x.id === p.id);
+    if(!live || cleanPurchaseBucket(live) !== to.bucket) return notifySoon("It was changed since, so it was left alone.");
+    bWriteItem("purchases", p.id, { ...was, ...stamp() }, { merge: true, quiet: true, drop: gone });
+    notifySoon("Put back in " + bucketName(was.bucket) + ".");
+  });
+}
+window.mnTo = function(id){
+  const p = data.purchases.find(x => x.id === id);
+  if(!p || !mnCanMove(p)) return notify("That one was already changed.");
+  mnSwap(p, { ...mnMove(p), mnFrom: cleanPurchaseBucket(p) }, [], "Moved " + (p.merchant || "it") + " to Main account.");
+};
+window.mnBack = function(id){
+  const p = data.purchases.find(x => x.id === id);
+  if(!p || !isMainAcc(p)) return notify("That one was already changed.");
+  mnSwap(p, { bucket: mnHome(p) }, ["account", "mnFrom"].filter(k => k in p), "Moved " + (p.merchant || "it") + " to " + bucketName(mnHome(p)) + ".");
+};
+const notifySoon = msg => setTimeout(() => notify(msg), 60);              // the toast closes itself right after Undo
+// A phone that still runs an older version files a tap of this card in Food or Spending. It is put right here, once, and only while no person has
+// touched it. A purchase from before the card was set is never moved this way (that was the question above).
+const mnStray = p => {
+  if(!p || p.source !== "applepay" || p.via === "hand" || p.updatedBy || p.excluded || aDupHid(p) || !["food", "spending"].includes(cleanPurchaseBucket(p)) || String(p.merchant).startsWith("TEST - ")) return false;
+  const c = p.card ? findCard(p.card) : null;
+  return !!c && c.tag === MAINACC && mnTs(p.createdAt) > (Number(c.goesAt) || Infinity);
+};
+let mnTimer = null, mnBusy = false;
+function mnHealSoon(){ if(!cards.some(c => c.tag === MAINACC)) return; clearTimeout(mnTimer); mnTimer = setTimeout(() => { mnHeal().catch(() => {}); }, 700); }
+async function mnHeal(){
+  if(mnBusy || !canDrain() || navigator.onLine === false || typeof FSX.runTransaction !== "function") return;
+  mnBusy = true;
+  try{
+    for(const p of data.purchases.filter(mnStray)){
+      const ref = familyItem("purchases", p.id);
+      await withTimeout(FSX.runTransaction(db, async tx => {
+        const s = await tx.get(ref);
+        if(s.exists() && mnStray(s.data())) tx.update(ref, mnMove(s.data()));
+      }), A_TIMEOUT).catch(() => {});
+    }
+  } finally { mnBusy = false; }
+}
+// Main account screen: the list, looking like Entries. Nothing paid with the card: nothing extra on the screen.
+function mnRenderPaid(){
+  const card = document.getElementById("mainPaidCard");
+  if(!card) return;
+  const all = inCycle(data.purchases).filter(isMainAcc).sort(newestFirst), rows = all.filter(p => !aDupHid(p)), hid = all.filter(aDupHid);
+  card.classList.toggle("hidden", !all.length);
+  mainPaidList.innerHTML = !all.length ? "" : rows.map(e => itemRowHtml({
+    excluded: e.excluded, tile: categoryChip(e.category, MAINACC), name: esc(e.merchant || "Unknown shop"), amount: bAmtCell(e), note: reviewNote(e) + mnBackHtml(e),
+    meta: excludedBadge(e) + "<span>" + esc(fmtDate(new Date(dateOf(e)))) + " · " + esc(e.category || "Other") + (e.card ? ` · <span title="${esc(e.card)}">${esc(shortCard(e.card))}</span>` : "") + "</span>",
+    actions: excludeButton("purchases", e) + editButton("editPurchase", e.id) + deleteButton("purchases", e.id)
+  })).join("") + `<div class="row totalRow"><span>Total paid with the card</span><strong>${signedMoney(mainPaidTotal())}</strong></div>`
+    + (hid.length ? `<div class="olDay"><span>${hid.length === 1 ? "1 double" : hid.length + " doubles"} hidden</span></div><div class="olHid">` + hid.map(aDupRow).join("") + "</div>" : "");
+}
+
+// Home: a tile between Spending and Fuel, only when something was paid with the Main card this pay cycle. The money is part of the Main account total in
+// Bills; the tile only shows it, it adds nothing. When it comes or goes above what is on the screen, the page stays where the eye is.
+function mnRenderTile(){
+  const el = document.getElementById("mainTile"), sp = bSpend(), n = sp.mainList.length;
+  if(!el) return;
+  if(el.classList.contains("hidden") !== !n){
+    const fuel = document.getElementById("fuelCard"), y0 = fuel && fuel.getClientRects().length ? fuel.getBoundingClientRect().top : 0;
+    const past = window.scrollY > 0 && y0 && y0 < 60 + (n ? 0 : el.offsetHeight);
+    el.classList.toggle("hidden", !n);
+    if(past){ const d = fuel.getBoundingClientRect().top - y0; if(Math.abs(d) > 0.5) window.scrollBy(0, d); }
+  }
+  if(!n) return;
+  const back = sp.main < 0, t = money(Math.abs(sp.main) / 100), big = document.getElementById("mainTileAmt"), say = insN(n, "purchase") + " this pay cycle", unit = back ? "put back" : "taken out";
+  if(big.textContent !== t){ big.textContent = t; big.style.fontSize = t.length > 11 ? "16px" : ""; }
+  mainTileUnit.textContent = unit; mainTileN.textContent = say;
+  el.setAttribute("aria-label", "Main account: " + t + " " + unit + ", " + say + ". Part of Bills. Open the list");
+}
+V14_HOME_RENDERERS.push(() => { try{ mnRenderTile(); }catch(e){ console.warn("main tile:", e && e.message); } });
 
 // ===== Screens: the Apple Pay log and the older purchases that need a look =====
 function aAgoDay(ms){ return ms ? agoText(ms) : ""; }
@@ -14906,7 +15353,7 @@ function olListRender(){
     days[days.length - 1].items.push(p);
   }
   const html = `<div class="card"><div class="olHead"><button type="button" class="ghost" aria-label="Older pay cycle" onclick="recapStep(-1)"${recapOffset <= -24 ? " disabled" : ""}><svg class="ic" aria-hidden="true"><use href="#i-chev-l"/></svg></button>
-      <div><b>${withYear(fmtDate(s), s)} – ${withYear(fmtDate(e), e)}</b><div class="small">${st === "load" || st === "fail" ? "&nbsp;" : money(sum.cents / 100) + " in " + insN(sum.list.length, "purchase")}</div></div>
+      <div><b>${withYear(fmtDate(s), s)} – ${withYear(fmtDate(e), e)}</b><div class="small">${st === "load" || st === "fail" ? "&nbsp;" : money((sum.cents + sum.main) / 100) + " in " + insN(sum.list.length + sum.mainList.length, "purchase")}</div></div>
       <button type="button" class="ghost" aria-label="Newer pay cycle" onclick="recapStep(1)"${recapOffset === 0 ? " disabled" : ""}><svg class="ic" aria-hidden="true"><use href="#i-chev-r"/></svg></button></div>
     ${st ? olSay(st) : !all.length ? `<div class="olMsg">Nothing was recorded in this cycle.</div>` : ""}
     ${days.map(d => `<div class="olDay"><span>${d.h}</span>${d.items.length > 1 ? `<span>${money(bSumC(counted(d.items)) / 100)}</span>` : ""}</div><div class="dayRows">` + d.items.map(p => itemRowHtml({
@@ -14927,6 +15374,7 @@ function bCents(v){ const n = Number(v); return Number.isFinite(n) && Math.abs(n
 function bz(v){ const c = bCents(v); return Number.isFinite(c) ? c : 0; }                                                                       // an unreadable figure counts as 0
 function bAmtC(x){ if(!x || x.amount === undefined || x.amount === null || x.amount === "") return NaN; const c = bCents(x.amount); return Math.abs(c) < 1e11 ? c : NaN; }   // NaN = "can't be read"
 function bSumC(arr){ let c = 0; for(const x of arr || []){ const v = bAmtC(x); if(Number.isFinite(v)) c += v; } return c; }
+// Paid with the Main account card is kept apart (main, mainList): it is in no Food, Spending, Fuel or cents figure and not in list.
 // THE one definition of what counts as spending: in the pay cycle (or the dates given), not excluded, a real Food / Spending entry.
 // Home, the Report, Entries, the payday recap and Where it went all read it. An entry whose amount can't be read is skipped and listed in .bad.
 function bSpend(from, to){
@@ -14934,17 +15382,18 @@ function bSpend(from, to){
   const s = from || currentCycleStart(), e = from ? to : currentCycleEnd(), all = inRange(data.purchases, s, e), key = "spend " + s.getTime() + "/" + e.getTime();
   let r = rangeMemo.out.get(key);
   if(!r) rangeMemo.out.set(key, r = bSpendSum(all));
-  return { ...r, list: r.list.slice(), bad: r.bad.slice() };
+  return { ...r, list: r.list.slice(), bad: r.bad.slice(), mainList: r.mainList.slice() };
 }
 function bSpendSum(all){
   const rows = all.filter(p => !p.excluded && cleanPurchaseBucket(p));
-  const r = { list: [], bad: [], food: 0, spending: 0, fuel: 0, cents: 0 };
+  const r = { list: [], bad: [], food: 0, spending: 0, fuel: 0, cents: 0, main: 0, mainList: [] };
   for(const p of rows){
     const c = bAmtC(p);
     if(!Number.isFinite(c)){ r.bad.push(p); continue; }
     if(c === 0) continue;
-    r.list.push(p);
     const b = cleanPurchaseBucket(p);
+    if(b === MAINACC){ r.main += c; r.mainList.push(p); continue; }
+    r.list.push(p);
     r[b] += c; r.cents += c;
     if(b === "spending" && p.category === "Fuel") r.fuel += c;
   }
@@ -15073,8 +15522,9 @@ function bUpdateChanged(col, existing, item, was){
 // Save of a bill / debit / income / South Africa item. Editing by id updates that one; a new item whose name is already used asks first.
 function bSaveItem(o){
   const { col, editingId, existing, item } = o;
-  const doc = existing && existing.excluded ? { ...item, excluded: true } : item;
-  const finish = msg => { notify(msg); o.clear(); try{ if(o.form) acFormSet(o.form, ""); }catch(e){} };
+  const doc = existing && existing.excluded ? { ...item, excluded: true, ...(col === "futureItems" && bsSaved(existing) ? { saved: true } : {}) } : item;
+  const more = col === "futureItems" && existing && bsSaved(existing) && Number(item.amount) > Number(existing.amount) ? " It is still marked All saved. Tap Save again if you need to save more." : "";
+  const finish = msg => { more && !/added/.test(msg) ? notifyLong(msg + more) : notify(msg); o.clear(); try{ if(o.form) acFormSet(o.form, ""); }catch(e){} };
   const add = () => { write(addDoc(familyCol(col), wsData(item))); finish(o.noun + " added."); };
   const replace = keepName => { const d2 = keepName ? { ...doc, name: existing.name } : doc; bWriteItem(col, existing.id, wsData(d2), { drop: o.drop, readd: wsData(d2) }); finish(o.noun + " updated."); };
   if(editingId && !existing){
@@ -15142,9 +15592,9 @@ function bCardsEdit(fn){
       try{
         await withTimeout(FSX.runTransaction(db, async tx => {
           const s = await tx.get(ref);
-          const list = s.exists() && Array.isArray(s.data().list) ? s.data().list.map(c => ({ ...c })) : [];
+          const list = s.exists() && Array.isArray(s.data().list) ? s.data().list.map(c => ({ ...cardIn(c) })) : [];
           const out = fn(list);
-          if(out) tx.set(ref, { list: out }, { merge: true });
+          if(out) tx.set(ref, { list: out.map(cardOut) }, { merge: true });
         }), 9000);
         tried("Card change saved.");
         return;
@@ -15153,9 +15603,9 @@ function bCardsEdit(fn){
     let snap = null;
     try{ if(navigator.onLine) snap = await withTimeout(getDocFromServer(ref), 4000); }catch(e){}
     if(!snap) snap = await getDoc(ref);
-    const list = snap.exists() && Array.isArray(snap.data().list) ? snap.data().list.map(c => ({ ...c })) : [];
+    const list = snap.exists() && Array.isArray(snap.data().list) ? snap.data().list.map(c => ({ ...cardIn(c) })) : [];
     const out = fn(list);
-    const saved = out ? fsSetDoc(ref, { list: out }, { merge: true }) : null;   // on this phone from here on; the promise waits for the server
+    const saved = out ? fsSetDoc(ref, { list: out.map(cardOut) }, { merge: true }) : null;   // on this phone from here on; the promise waits for the server
     tried(out ? "Card change saved on this phone." : "");
     await saved;
   })().finally(() => tried("")));
@@ -15325,7 +15775,7 @@ function wNotes(who){
 // items switched off (not counted) that belong to this person
 function wOff(who){
   let n = 0, first = null;
-  for(const col of ["fixedItems", "futureItems"]) for(const x of data[col] || []) if(x && x.excluded && acClean(x.from) === who){ n++; if(!first) first = { col, id: x.id }; }
+  for(const col of ["fixedItems", "futureItems"]) for(const x of data[col] || []) if(x && x.excluded && !(col === "futureItems" && bsSaved(x)) && acClean(x.from) === who){ n++; if(!first) first = { col, id: x.id }; }
   return { n, first };
 }
 
@@ -15401,7 +15851,7 @@ function wRows(opt){
   for(const x of data.incomeItems || []) if(x && x.id) R.pay.push(mk("pay", "incomeItems", x.id, wNameOf(x) || "Pay", money(wSafe(x.amount)), "Comes in every pay cycle", x.from, ""));
   for(const x of inCycle(data.onceOffIncome || [])) if(x && x.id) R.pay.push(mk("pay", "onceOffIncome", x.id, wNameOf(x) || "Once-off pay", money(wSafe(x.amount)), "Once-off, this pay cycle", x.from, ""));
   for(const x of data.fixedItems || []) if(x && x.id) R.debit.push(mk("debit", "fixedItems", x.id, wNameOf(x) || "Debit order", money(wSafe(x.amount)), x.dueDay ? "Comes out on the " + ordinal(Number(x.dueDay)) : "No day set", x.from, x.excluded ? "excluded" : ""));
-  for(const x of data.futureItems || []) if(x && x.id) R.bills.push(mk("bills", "futureItems", x.id, wNameOf(x) || "Bill", money(wSafe(futureSetAside(x))) + " set aside", money(wSafe(x.amount)) + " bill, " + futureFreqLabel(x).toLowerCase(), x.from, x.excluded ? "excluded" : ""));
+  for(const x of data.futureItems || []) if(x && x.id) R.bills.push(mk("bills", "futureItems", x.id, wNameOf(x) || "Bill", (bsSaved(x) ? "$0.00" : money(wSafe(futureSetAside(x)))) + " set aside", money(wSafe(x.amount)) + " bill, " + futureFreqLabel(x).toLowerCase(), x.from, bsSaved(x) ? "saved" : x.excluded ? "excluded" : ""));
   let spent = null;
   if(opt.spend){
     spent = new Map(); const memo = new Map();
@@ -15411,7 +15861,7 @@ function wRows(opt){
     if(!c || !c.name) continue;
     const k = cardKey(c.name); if(!k) continue;
     const tag = String(c.tag || "");
-    R.cards.push(mk("cards", "cards", k, acTrim(c.name, 60), spent ? "Spent " + wMon(spent.get(k) || 0) : "", tag === "food" ? "Food card" : tag === "spending" ? "Spending card" : tag === "ignore" ? "Ignored card" : "No tag yet", c.owner, tag === "ignore" ? "ignore" : "", { tag }));
+    R.cards.push(mk("cards", "cards", k, acTrim(c.name, 60), spent ? "Spent " + wMon(spent.get(k) || 0) : "", tag === "food" ? "Food card" : tag === "spending" ? "Spending card" : tag === MAINACC ? "Main account card" : tag === "ignore" ? "Ignored card" : "No tag yet", c.owner, tag === "ignore" ? "ignore" : "", { tag }));
   }
   if(opt.guess){
     const hist = wHistory(), norm = v => cardKey(v);
@@ -15470,7 +15920,7 @@ function wCardsList(changes){            // freshest list, entries changed by na
 function wSetCards(changes){
   const ch = wCardsList(changes);
   cards = ch.list;
-  write(Promise.resolve().then(() => setDoc(cardsDoc(), { list: ch.list })).catch(e => wFail(e, () => { cards = wCardsList(ch.prev).list; })));
+  write(Promise.resolve().then(() => setDoc(cardsDoc(), { list: ch.list.map(cardOut) })).catch(e => wFail(e, () => { cards = wCardsList(ch.prev).list; })));
   render();
   return ch;
 }
@@ -15546,8 +15996,9 @@ window.wYesAll = function(){
 window.wInclude = function(col, id){
   const it = (data[col] || []).find(v => v.id === id);
   if(!it){ notify("That one was deleted on another phone."); render(); return; }
+  if(col === "futureItems" && bsSaved(it)) return bsOff(id);
   const who = () => ({ excludedBy: auth.currentUser?.email || "", excludedAt: serverTimestamp() });
-  wWriteItem(col, id, { excluded: false }, who());
+  wWriteItem(col, id, { excluded: false, ...(it.saved ? { saved: false } : {}) }, who());
   try{ whLogExclude(col, it, false); }catch(e){}
   render();
   showUndo(wDone(acTrim(wNameOf(it) || "That one", 30) + " is counted again."), () => { wWriteItem(col, id, { excluded: true }, who()); try{ whLogExclude(col, it, true); }catch(e){} render(); }, 5000);
@@ -15622,6 +16073,7 @@ function wBillRowsHtml(S){
   return S.billAll.map(x => {
     const name = acTrim(x.name || "Bill", 60);
     const dues = x.excluded ? [] : acDueDates(x).map(d => `<div class="acDue">${esc(name)} ${money(x.amount)} due ${esc(shortDate(d))}${acPaid(x, d) ? " (marked paid)" : ""}</div>`).join("");
+    if(bsSaved(x)) return `<div class="acRow"><b class="acName">${esc(name)}</b><b class="acAmt">$0.00</b><div class="acMeta">${acMoveChip(x, "futureItems")}<span class="tag tag-done">All saved</span> ${money(x.amount)} bill</div>${acDueDates(x).map(d => `<div class="acDue">${esc(name)} due ${esc(shortDate(d))}. The money is saved.</div>`).join("")}</div>`;
     const meta = x.excluded ? `<span class="tag tag-done">Not counted</span>` : esc(futureFreqLabel(x) + " · " + money(x.amount) + " bill");
     return `<div class="acRow${x.excluded ? " acOff" : ""}"><b class="acName">${esc(name)}</b><b class="acAmt">${money(futureSetAside(x))}</b><div class="acMeta">${acMoveChip(x, "futureItems")}${meta}</div>${dues}</div>`;
   }).join("");
@@ -15715,13 +16167,13 @@ function wCardNote(r){
   return "";
 }
 function wRowHtml(r){
-  const tag = r.off === "ignore" ? `<span class="tag tag-done">Never counted</span>` : r.off ? `<span class="tag tag-done">Not counted</span>` : r.needs ? `<span class="tag tag-upcoming">Pick</span>` : "";
+  const tag = r.off === "ignore" ? `<span class="tag tag-done">Never counted</span>` : r.off === "saved" ? `<span class="tag tag-done">All saved</span>` : r.off ? `<span class="tag tag-done">Not counted</span>` : r.needs ? `<span class="tag tag-upcoming">Pick</span>` : "";
   const noTag = r.sec === "cards" && !r.tag ? `<button type="button" class="wLinkBtn wWarn" data-w="goto" data-id="cards">Needs a tag</button>` : "";
   let body = "";
   if(r.off === "ignore") body = `<div class="wCardNote">Ignored cards are never counted.</div><button type="button" class="wLinkBtn" data-w="goto" data-id="cards">Change this on the Cards screen</button>`;
   else if(r.off){
     const chip = r.owner ? `<span class="acChip insP-${r.owner}"><i class="whDot" aria-hidden="true"></i>${esc(captureName(r.owner))}</span>` : "";
-    body = `<div class="wOffRow">${chip}<button type="button" class="wBtn wGhost" style="margin:0;min-height:44px;width:auto" data-w="include" data-col="${esc(r.col)}" data-id="${esc(r.id)}" data-f="i-${wf(r.key)}">Include</button><span class="small">Switched off, so it is not counted.</span></div>`;
+    body = `<div class="wOffRow">${chip}<button type="button" class="wBtn wGhost" style="margin:0;min-height:44px;width:auto" data-w="include" data-col="${esc(r.col)}" data-id="${esc(r.id)}" data-f="i-${wf(r.key)}">${r.off === "saved" ? "Save again" : "Include"}</button><span class="small">${r.off === "saved" ? "The money is saved, so nothing is put aside for it." : "Switched off, so it is not counted."}</span></div>`;
   }else{
     if(r.needs && r.guess) body += `<div class="wGuess"><span><b>Looks like ${esc(acPoss(r.guess.who))}. Right?</b>${esc(r.guess.why)} Not right? Tap another name.</span><button type="button" class="insP-${r.guess.who}" data-w="yes" data-col="${esc(r.col)}" data-id="${esc(r.id)}" data-who="${r.guess.who}" data-f="y-${wf(r.key)}">Yes, ${esc(captureName(r.guess.who))}</button></div>`;
     body += wSegHtml(r);
@@ -15820,7 +16272,7 @@ function wzHtml(){
   if(!r){ setTimeout(() => { if(wz) wzGo(wzFresh(wz.i)); }, 0); return `<div class="${cls}">${bar}</div>`; }
   const names = capNames();
   const sub = r.sec === "pay" ? (r.col === "onceOffIncome" ? "Once-off, this pay cycle." : "Comes in every pay cycle.")
-    : r.sec === "cards" ? "What it spends comes out of their account." + (r.tag === "food" ? " It is a Food card." : r.tag === "spending" ? " It is a Spending card." : "")
+    : r.sec === "cards" ? "What it spends comes out of their account." + (r.tag === "food" ? " It is a Food card." : r.tag === "spending" ? " It is a Spending card." : r.tag === MAINACC ? " It is a Main account card." : "")
     : r.sec === "debit" ? r.sub + "." : "Kept for this bill: " + r.amt.replace(" set aside", "") + " each pay cycle.";
   const thing = `<div class="wQThing"><span class="wName">${esc(r.name)}</span>${r.amt ? `<span class="wAmt">${esc(r.amt)}</span>` : ""}<div class="wMeta">${esc(sub)}</div></div>`;
   const btn = (k, yes) => `<button type="button" class="wQBtn insP-${k}${yes ? " wYes" : ""}" data-w="wq-pick" data-who="${k}" data-f="q-${k}" aria-pressed="${r.owner === k}"><i class="whDot" aria-hidden="true"></i><span>${yes ? "Yes, " + esc(acPoss(k)) : esc(names[k])}</span></button>`;
@@ -16532,7 +16984,8 @@ function maLab(...parts){
 }
 function maCard(o){ return Object.assign({ kind: "answer", label: "", big: "", tone: "", lines: [], tiles: [], rows: [], chips: [], actions: [], how: null, foot: "" }, o); }
 function maReady(){ return !!auth.currentUser && purchasesLoaded && cardsLoaded && defaultsChecked; }
-const maBname = b => b === "food" ? "Food" : b === "fuel" ? "Fuel" : "Spending";
+const maBname = b => b === "fuel" ? "Fuel" : bucketName(b);
+const maSpentList = (s, e) => { const sp = bSpend(s, e); return sp.mainList.length ? sp.list.concat(sp.mainList).sort((a, b) => dateOf(b) - dateOf(a)) : sp.list; };   // "how much did we spend": the Main account card is money spent too; a question about Food, Spending or Fuel filters it out
 // leave the sheet, then do something on a normal screen (the Back entry is taken off first)
 function maLeave(fn){
   if(!ma.open) return fn();
@@ -16610,12 +17063,15 @@ function maRunSpent(ex, over){
   f.person = who;
   const rg = maRangeOf(ex);
   let shopName = "";
-  if(ex.shopTokens.length && !(ex.shopTokens.length === 1 && (MA_BUCKETW.has(ex.shopTokens[0])))){
-    const text = ex.shopTokens.join(" ");
+  const onMain = /\bmain (account|card)\b/.test(ex.s), toks = onMain ? ex.shopTokens.filter(t => !/^(main|account|card|cards)$/.test(t)) : ex.shopTokens;   // "how much on the main account": what was paid with its card
+  if(onMain){ f.bucket = MAINACC; if(f.fuel){ f.fuel = false; f.category = "Fuel"; } }
+  if(toks.length && !(toks.length === 1 && (MA_BUCKETW.has(toks[0])))){
+    const text = toks.join(" ");
     f.shops = maShopSet(text);
-    const noun = maNounOf(ex.shopTokens);
+    const noun = maNounOf(toks);
     if(!f.shops){
-      if(noun && !f.category && !f.bucket){ f.category = noun.category; f.bucket = noun.bucket === "food" ? "food" : null; if(noun.category === "Fuel"){ f.fuel = true; f.bucket = null; } }
+      if(noun && onMain) f.category = noun.category;
+      else if(noun && !f.category && !f.bucket){ f.category = noun.category; f.bucket = noun.bucket === "food" ? "food" : null; if(noun.category === "Fuel"){ f.fuel = true; f.bucket = null; } }
       else if(!noun){
         const top = maHistShops().sort((a, b) => b.n - a.n).slice(0, 3);
         return maCard({ kind: "ask", label: maLab("Spent"), lines: ["I haven't seen “" + maTitle(text) + "” in your purchases."], chips: top.map(e => maA(e.name, maPhrase("how much at " + e.name + " " + rg.label))) });
@@ -16639,8 +17095,7 @@ function maRunSpent(ex, over){
     if(!olCovers(rg.s.getTime())) return maCard({ kind: "nope", label: maLab("Sorry"), lines: ["I couldn't get your purchases from before " + shortDate(new Date(ol.from)) + ", so I won't guess a total. Try again when you have signal."] });
     prev = null;
   }
-  const sp = bSpend(rg.s, rg.e);
-  const rows = maFilterSpend(sp.list, f);
+  const rows = maFilterSpend(maSpentList(rg.s, rg.e), f), byCardC = maSum(rows.filter(isMainAcc));
   const totalC = maSum(rows);
   const excludedN = inRange(data.purchases, rg.s, rg.e).filter(p => p.excluded && !aDupHid(p) && cleanPurchaseBucket(p) && maFilterSpend([p], f).length).length;
   const foot = [];
@@ -16672,9 +17127,11 @@ function maRunSpent(ex, over){
     lines.push(nTx + ". Biggest: " + maClip(top.merchant || "Unknown", 30) + " " + money(top.amount) + ".");
   }
   if(prev){
-    const pc = maSum(maFilterSpend(bSpend(prev.s, prev.e).list, f)), diff = totalC - pc;
+    const pc = maSum(maFilterSpend(maSpentList(prev.s, prev.e), f)), diff = totalC - pc;
     if(pc > 0) lines.push(prev.name + ": " + maM(pc) + (diff === 0 ? " (the same)" : " (" + maM(Math.abs(diff)) + (diff < 0 ? " less)" : " more)")));
   }
+  if(byCardC && byCardC !== totalC) lines.push(maM(byCardC) + " of that was paid with the Main account card.");
+  if(onMain) lines.push("Only what was paid with the Main account card. Debit orders are not in this.");
   if(personLine) lines.push(personLine);
   const card = maCard({ label, big: maSM(totalC), lines, foot: foot.join(". "), actions: act });
   // whole family, no other filter: who spent it, adding up to the big number
@@ -16763,7 +17220,7 @@ function maDueItems(horizonEnd){
     if(!d || d >= horizonEnd) continue;
     out.push({ x, d, c: bz(x.amount), auto: true, over: false, col: "fixedItems" });
   }
-  for(const x of counted(data.futureItems || [])){
+  for(const x of bsLive(data.futureItems)){
     const nx = (() => { try{ return bpNextDue(x); }catch(e){ return null; } })();
     if(nx && nx < horizonEnd && nx >= today) out.push({ x, d: nx, c: bz(x.amount), auto: false, over: false, col: "futureItems" });
   }
@@ -16804,10 +17261,11 @@ function maRunDue(ex){
     const card = maCard({ label, lines: [week ? "Nothing due this week." : "Nothing due before payday."] });
     return maAddUndated(card);
   }
-  const card = maCard({ label, rows: items.map(it => ({ name: maClip(it.x.name || "Bill", 40), amt: maM(it.c), when: it.over ? "Overdue, was " + maFD(it.d) : maFD(it.d), who: maWhoTag(it.x), over: it.over, auto: it.auto })) });
-  const totC = items.reduce((a, it) => a + it.c, 0);
+  const card = maCard({ label, rows: items.map(it => ({ name: maClip(it.x.name || "Bill", 40), amt: maM(it.c), when: (it.over ? "Overdue, was " + maFD(it.d) : maFD(it.d)) + (bsSaved(it.x) ? ", all saved" : ""), who: maWhoTag(it.x), over: it.over, auto: it.auto })) });
+  const kept = items.filter(it => bsSaved(it.x)), pay = items.filter(it => !bsSaved(it.x)), totC = pay.reduce((a, it) => a + it.c, 0);
   card.big = maM(totC);
-  card.lines.push(items.length + (items.length === 1 ? " thing, " : " things, ") + maM(totC) + ".");
+  if(pay.length) card.lines.push(pay.length + (pay.length === 1 ? " thing, " : " things, ") + maM(totC) + ".");
+  if(kept.length) card.lines.push("The money for " + maClip(kept[0].x.name || "a bill", 30) + (kept.length > 1 ? " and " + (kept.length - 1) + " more" : "") + " (" + maM(kept.reduce((a, it) => a + it.c, 0)) + ") is already saved" + (pay.length ? ", so it is not in this total." : "."));
   if(items.some(it => it.over)) card.lines.push({ t: items.filter(it => it.over).length + " overdue and not ticked off yet.", tone: "warn" });
   if(items.some(it => it.auto)) card.lines.push("Debit orders come out by themselves.");
   card.actions.push(maA("Show the bills", () => maLeave(() => showScreen("future"))));
@@ -16833,6 +17291,7 @@ function maDueOne(h, whenOnly){
     if(maWhoTag(x)) card.lines.push("Paid from " + maWhoTag(x) + "'s account.");
     return card;
   }
+  if(bsSaved(x)) card.lines.push("All saved: the money for it is put away.");
   if(!x.nextDue){ card.lines.push("No due date set for " + nm + " yet."); card.actions.push(maA("Set one", () => maLeave(() => { showScreen("future"); setTimeout(() => { try{ editFutureItem(x.id); }catch(e){} }, 80); }))); return card; }
   let ask = null; try{ ask = bpQuestions().find(q => q.x.id === x.id); }catch(e){}
   let nx = null; try{ nx = bpNextDue(x); }catch(e){}
@@ -16879,7 +17338,7 @@ function maRunWhy(ex){
     return maCard({ label: maLab("Why " + nm + " looks like that"), big: signedMoney(f.left), tone: f.left < 0 ? "over" : "", lines, actions: [maShow(b)] });
   }
   const p = plan();
-  const parts = [["Food", p.foodUsed], ["Spending", p.spendingUsed], ["Main account", p.fixed], ["Future bills", p.future], ["South Africa", p.sa], ["Savings", p.savings]].sort((a, c) => c[1] - a[1]);
+  const parts = [["Food", p.foodUsed], ["Spending", p.spendingUsed], ["Main account", p.main], ["Future bills", p.future], ["South Africa", p.sa], ["Savings", p.savings]].sort((a, c) => c[1] - a[1]);
   const how = [["Income", money(p.inc)]].concat(parts.map(q => ["− " + q[0], money(q[1])]), [["Left after all planned", signedMoney(p.buffer)]]);
   if(p.buffer < 0 && p.inc > 0){
     const spendTop = parts.find(q => q[0] === "Spending");
@@ -16925,7 +17384,7 @@ function maBucketGuess(ex, itemText){
   if(ex.fuel) return "fuel";
   if(itemText){
     const m = maResolveShop(itemText);
-    if(m.entry){ const hb = cleanPurchaseBucket(m.entry.last); if(m.entry.last.category === "Fuel" && hb === "spending") return "fuel"; if(hb) return hb; }
+    if(m.entry){ const hb = isMainAcc(m.entry.last) ? null : cleanPurchaseBucket(m.entry.last); if(m.entry.last.category === "Fuel" && hb === "spending") return "fuel"; if(hb) return hb; }
     const rule = shopRule(itemText, () => true);
     if(rule) return rule.category === "Fuel" ? "fuel" : rule.bucket;
     const n = maNounOf(itemText.split(" "));
@@ -17126,7 +17585,7 @@ function maChecks(d){
 }
 function maCatBtns(d){ return QA_CATS[d.bucket].map(c => `<button type="button" data-m="cat" data-v="${esc(c)}" aria-pressed="${c === d.category}">${esc(c)}</button>`).join(""); }
 function maDraftHtml(d){
-  const bn = d.bucket === "food" ? "Food" : "Spending";
+  const bn = bucketName(d.bucket);
   const notes = [];
   if(d.unknown) notes.push("I haven't seen this shop before. Check the bucket.");
   if(d.vague) notes.push("I wasn't sure which day, so it says Today. Change it if that's wrong.");
@@ -17146,7 +17605,7 @@ function maDraftHtml(d){
       <label for="maShopIn">Shop</label><input id="maShopIn" type="text" maxlength="80" autocomplete="off" autocapitalize="words" value="${esc(d.shop)}">
       <label for="maAmtIn">Amount</label><input id="maAmtIn" type="text" inputmode="decimal" autocomplete="off" value="${esc((d.amountC / 100).toFixed(2))}">
       <div class="maSegLab">Budget</div>
-      <div class="maSeg" role="group" aria-label="Budget"><button type="button" id="maBFood" data-m="bucket" data-v="food" aria-pressed="${d.bucket === "food"}">Food</button><button type="button" id="maBSpend" data-m="bucket" data-v="spending" aria-pressed="${d.bucket === "spending"}">Spending</button></div>
+      <div class="maSeg" role="group" aria-label="Budget"><button type="button" id="maBFood" data-m="bucket" data-v="food" aria-pressed="${d.bucket === "food"}">Food</button><button type="button" id="maBSpend" data-m="bucket" data-v="spending" aria-pressed="${d.bucket === "spending"}">Spending</button><button type="button" id="maBMain" class="mnBtn" data-m="bucket" data-v="mainacc" aria-pressed="${d.bucket === MAINACC}">Main account</button></div>
       <div class="maSegLab">Category</div>
       <div class="maCats" id="maCats" role="group" aria-label="Category">${catBtns}</div>
       <div class="maSegLab">Day</div>
@@ -17159,7 +17618,7 @@ function maDraftSync(){
   const ok = d.amountC > 0 && !!d.shop && d.amountC <= MA_MAX_ADD_C;
   const big = maEl("maBig"); big.textContent = d.amountC > 0 ? maM(d.amountC) : "$0.00";
   const sh = maEl("maPShop"); if(!sh.querySelector(".maTyped") || d.how !== "fuzzy") sh.textContent = d.shop || "No shop yet";
-  const bn = d.bucket === "food" ? "Food" : "Spending";
+  const bn = bucketName(d.bucket);
   maEl("maPMeta").textContent = bn + " › " + d.category + " · " + maDayLabel(d) + (d.person ? " · " + maName(d.person) : "");
   const ck = ok ? maChecks(d) : { block: false, html: "" };
   const host = maEl("maChecks"); if(host.innerHTML !== ck.html) host.innerHTML = ck.html;
@@ -17170,7 +17629,7 @@ function maDraftSync(){
   pr.textContent = ok ? "Add " + maM(d.amountC) + (older ? " · last cycle" : "") : d.amountC > MA_MAX_ADD_C ? "Amount too big" : !(d.amountC > 0) ? "Add an amount" : "Add a shop";
   maEl("maChg").classList.toggle("hidden", ck.block);
   maEl("maBig").classList.toggle("maBigOff", !ok);
-  maEl("maBFood").setAttribute("aria-pressed", String(d.bucket === "food")); maEl("maBSpend").setAttribute("aria-pressed", String(d.bucket === "spending"));
+  maEl("maBFood").setAttribute("aria-pressed", String(d.bucket === "food")); maEl("maBSpend").setAttribute("aria-pressed", String(d.bucket === "spending")); maEl("maBMain").setAttribute("aria-pressed", String(d.bucket === MAINACC));
   const cb = maEl("maCats"); if(cb){ const h = maCatBtns(d); if(cb.innerHTML !== h) cb.innerHTML = h; }
 }
 function maDraftClick(btn){
@@ -17182,7 +17641,7 @@ function maDraftClick(btn){
   if(m === "slipfix"){ d.amountC = Number(btn.dataset.c); d.slipOk = true; maEl("maAmtIn").value = (d.amountC / 100).toFixed(2); }
   else if(m === "slipok") d.slipOk = true;
   else if(m === "dupok") d.dupOk = true;
-  else if(m === "bucket"){ const v = btn.dataset.v; if(v !== d.bucket){ d.bucket = v; d.bucketPick = true; d.catPick = false; d.category = v === "food" ? (d.category === "Takeaway" ? "Takeaway" : "Groceries") : "Other"; d.unknown = false; maEl("maNotes").innerHTML = ""; } }
+  else if(m === "bucket"){ const v = btn.dataset.v; if(v !== d.bucket){ d.bucket = v; d.bucketPick = true; d.catPick = false; d.category = v === MAINACC ? d.category : v === "food" ? (d.category === "Takeaway" ? "Takeaway" : "Groceries") : "Other"; d.unknown = false; maEl("maNotes").innerHTML = ""; } }
   else if(m === "day"){ d.dayKey = btn.dataset.v; d.vague = false; }
   else if(m === "cat"){ if(QA_CATS[d.bucket].includes(btn.dataset.v)){ d.category = btn.dataset.v; d.catPick = true; } }
   maDraftSync();
@@ -17211,15 +17670,15 @@ const maAddNow = guarded(async function(){
     const amount = d.amountC / 100, shop = maClip(d.shop, 80), bucket = d.bucket, category = d.category;
     const date = dateFromInput(maDraftDay(d), new Date().toISOString());
     const ref = doc(familyCol("purchases"));   // the id is known now, so Undo deletes exactly this purchase
-    const fresh = { bucket, amount, merchant: shop, category, date, createdAt: serverTimestamp(), createdBy: auth.currentUser.email, ...(d.person ? { by: d.person } : qaByField()) };
+    const fresh = { bucket, ...mnMark(bucket), amount, merchant: shop, category, date, createdAt: serverTimestamp(), createdBy: auth.currentUser.email, ...(d.person ? { by: d.person } : qaByField()) };
     const inThisCycle = new Date(date) >= currentCycleStart();
     let after = null;
-    try{ if(inThisCycle){ const p = plan(); after = (bz(bucket === "food" ? p.foodLeft : p.spendingLeft) - d.amountC) / 100; } }catch(e){}
+    try{ if(inThisCycle && bucket !== MAINACC){ const p = plan(); after = (bz(bucket === "food" ? p.foodLeft : p.spendingLeft) - d.amountC) / 100; } }catch(e){}
     write(setDoc(ref, fresh));
     whLogAdd("purchases", whIdOf(ref), fresh);
-    let msg = "Added " + maM(d.amountC) + " " + (Array.from(shop).length > 28 ? Array.from(shop).slice(0, 27).join("") + "…" : shop) + " to " + (bucket === "food" ? "Food" : "Spending") + ", " + category + ".";
+    let msg = "Added " + maM(d.amountC) + " " + (Array.from(shop).length > 28 ? Array.from(shop).slice(0, 27).join("") + "…" : shop) + " to " + bucketName(bucket) + ", " + category + ".";
     if(!inThisCycle) msg += " That's the last pay cycle.";
-    if(after !== null && after < 0) msg += " " + (bucket === "food" ? "Food" : "Spending") + " is now " + money(-after) + " over.";
+    if(after !== null && after < 0) msg += " " + bucketName(bucket) + " is now " + money(-after) + " over.";
     if(!navigator.onLine) msg += " Saved on this phone, it will send when you have signal.";
     ma.draft = null;
     maHide();
@@ -17616,7 +18075,7 @@ function mbSteps(pd){
     steps.push(row);
   }
   const ft = futureTotal();
-  if(mbC(ft) > 0) steps.push({ id: "kk", title: "Future bills set-aside", amt: money(ft), moveC: mbC(ft), sub: mbPlural(counted(data.futureItems || []).length, "bill", "bills") + ", set aside evenly", why: "The same set-aside total Home shows for Future bills." });
+  if(mbC(ft) > 0) steps.push({ id: "kk", title: "Future bills set-aside", amt: money(ft), moveC: mbC(ft), sub: mbPlural(counted(data.futureItems || []).length, "bill", "bills") + ", set aside evenly" + (bsList().length ? ". " + bsList().length + " more all saved" : ""), why: "The same set-aside total Home shows for Future bills." });
   const sp_ = Number(data.settings.savingsPlan || 0);
   if(mbC(sp_) > 0){
     const got = mbSavedC(pd), rec = got >= mbC(sp_), left = rec ? 0 : mbC(sp_) - got, part = !rec && got > 0;
@@ -17668,17 +18127,17 @@ function mbSigBill(){
   const qs = bpQuestions();
   if(qs.length){
     const q = qs.slice().sort((a, b) => a.d - b.d)[0];
-    return { id: "bill", score: 85, title: String(q.x.name ?? "A bill") + " was due " + shortDate(q.d), body: bpMoney(q.x.amount) + ". Not ticked off yet." + (qs.length > 1 ? " " + (qs.length - 1) + " more to check." : ""), cta: "Tick it off", itemId: q.x.id, due: q.key };
+    return { id: "bill", score: 85, title: String(q.x.name ?? "A bill") + " was due " + shortDate(q.d), body: bpMoney(q.x.amount) + (bsSaved(q.x) ? ". The money is saved" : "") + ". Not ticked off yet." + (qs.length > 1 ? " " + (qs.length - 1) + " more to check." : ""), cta: "Tick it off", itemId: q.x.id, due: q.key };
   }
   let best = null;
-  for(const x of counted(data.futureItems || [])){
+  for(const x of bsLive(data.futureItems)){
     if(!bpIdOk(x.id)) continue;
     const d = bpNextDue(x); if(!d) continue;
     const n = daysFromToday(d); if(n < 0 || n > 3) continue;
     if(!best || d < best.d) best = { x, d, n };
   }
   if(!best) return null;
-  return { id: "bill", score: 70, title: String(best.x.name ?? "A bill") + " is due " + (best.n === 0 ? "today" : best.n === 1 ? "tomorrow" : "in " + best.n + " days"), body: bpMoney(best.x.amount) + ". Tick it off when it's paid.", cta: "Tick it off", itemId: best.x.id, due: bpDay(best.d) };
+  return { id: "bill", score: 70, title: String(best.x.name ?? "A bill") + " is due " + (best.n === 0 ? "today" : best.n === 1 ? "tomorrow" : "in " + best.n + " days"), body: bpMoney(best.x.amount) + (bsSaved(best.x) ? ". The money is saved" : "") + ". Tick it off when it's paid.", cta: "Tick it off", itemId: best.x.id, due: bpDay(best.d) };
 }
 // A phone that normally sends a lot has gone quiet: more than 48 hours AND more than 2.5 times its usual longest gap.
 function mbQuietList(){
@@ -17736,18 +18195,18 @@ function mbSoonList(){
       if(d.getDate() === Math.min(dd, last)){ out.push({ name: String(x.name ?? "Payment"), c: mbC(x.amount), d, who: acClean(x.from) }); break; }
     }
   }
-  if(workspace === "main") for(const x of counted(data.futureItems || [])){
+  if(workspace === "main") for(const x of bsLive(data.futureItems)){
     if(!bpIdOk(x.id)) continue;
     const d = bpNextDue(x); if(!d) continue;
-    const n = daysFromToday(d); if(n >= 0 && n <= 7) out.push({ name: String(x.name ?? "Bill"), c: mbC(x.amount), d, who: acClean(x.from) });
+    const n = daysFromToday(d); if(n >= 0 && n <= 7) out.push({ name: String(x.name ?? "Bill"), c: mbC(x.amount), d, who: acClean(x.from), ...(bsSaved(x) ? { saved: true } : {}) });
   }
   return out.sort((a, b) => a.d - b.d || (a.name < b.name ? -1 : 1));
 }
 function mbSigSoon(){
   if(workspace !== "main") return null;
   const l = mbSoonList(); if(!l.length) return null;
-  const shown = l.slice(0, 2).map(i => i.name + " " + money(i.c / 100) + " on " + mbDayLabel(i.d));
-  return { id: "soon", score: 30, title: "This week: " + shown.join(", ") + (l.length > 2 ? " and " + (l.length - 2) + " more" : "") + ".", body: "", cta: mb.soonOpen ? "Hide" : "Show", list: l, sigKey: "soon:" + l.map(i => i.name + i.c + mbDayLabel(i.d)).join("|") };
+  const shown = l.slice(0, 2).map(i => i.name + " " + money(i.c / 100) + (i.saved ? " (saved)" : "") + " on " + mbDayLabel(i.d));
+  return { id: "soon", score: 30, title: "This week: " + shown.join(", ") + (l.length > 2 ? " and " + (l.length - 2) + " more" : "") + ".", body: "", cta: mb.soonOpen ? "Hide" : "Show", list: l, sigKey: "soon:" + l.map(i => i.name + i.c + mbDayLabel(i.d) + (i.saved ? "s" : "")).join("|") };
 }
 // A purchase that arrived after a Balance check had filed the same money as unlisted spending (see bcPartNext).
 function mbSigPart(){
@@ -17772,13 +18231,14 @@ function mbSignals(){
   list.sort((a, b) => b.score - a.score || a.order - b.order);
   return { list, errs };
 }
+window.mbForTest = () => mbSignals().list.map(s => [s.id, s.title, s.body, s.list ? mbSoonHtml(s.list) : ""]);   // for tests
 function mbSnoozed(s, sn, now){ const z = sn && sn[s.id]; return !!z && z.until > now && z.sig === s.sig; }
 
 // ---------- the Now card ----------
 function mbSoonHtml(list){
   const by = {};
-  list.forEach(i => { const k = i.who || "none"; (by[k] || (by[k] = [])).push(i); });
-  const h = `<ul class="mbSoonList">` + list.map(i => `<li><span>${esc(i.name)}</span><b>${esc(money(i.c / 100))}</b><em>${esc(mbDayLabel(i.d))}</em></li>`).join("") + `</ul>`;
+  list.forEach(i => { if(i.saved) return; const k = i.who || "none"; (by[k] || (by[k] = [])).push(i); });
+  const h = `<ul class="mbSoonList">` + list.map(i => `<li><span>${esc(i.name)}</span><b>${esc(money(i.c / 100))}</b><em>${esc(mbDayLabel(i.d))}${i.saved ? ", saved" : ""}</em></li>`).join("") + `</ul>`;
   const lines = Object.keys(by).filter(k => k !== "none").map(k => {
     const c = by[k].reduce((a, i) => a + i.c, 0), first = by[k][0].d;
     return `<div class="mbNeeds">${esc(captureName(k) + "'s account needs " + money(c / 100) + " by " + mbWeekday.format(first))}</div>`;
@@ -17857,7 +18317,8 @@ window.mbRun = function(id){
     else if(id === "review"){
       const l = mbReviewList(); if(!l.length){ notify("Already sorted."); return mbNowRender(); }
       const nf = l.filter(p => cleanPurchaseBucket(p) === "food").length;
-      openEntries(nf * 2 >= l.length ? "food" : "spending");
+      const nm = l.filter(isMainAcc).length;
+      openEntries(nm === l.length ? MAINACC : nf * 2 >= l.length - nm ? "food" : "spending");
     }else if(id === "soon"){ mb.soonOpen = !mb.soonOpen; mbNowRender(); }
     else if(id === "unsorted"){
       if(!(wCounts(wRows()).left > 0)){ notify("Already sorted."); return mbNowRender(); }
@@ -18138,7 +18599,7 @@ V14_SCREENS.mbfc = { title: "Where it will land", render: mbFcRender };
 const mc = { open:false, skip:new Set(), one:new Set(), filed:false, warn:null, skipSlip:false, skipDup:false, memoU:null, memoS:null, opener:null };
 const mcCents = n => Math.round(Number(n) * 100);
 const mcMs = v => { try{ if(v == null) return NaN; if(typeof v.toMillis === "function") return v.toMillis(); if(v instanceof Date) return v.getTime(); if(typeof v === "number") return v; if(typeof v === "string") return Date.parse(v); if(typeof v.seconds === "number") return v.seconds * 1000; }catch(e){} return NaN; };
-const mcBName = b => b === "food" ? "Food" : "Spending";
+const mcBName = b => bucketName(b);
 const mcMoneyC = c => money(c / 100);
 const mcSigned = c => signedMoney(c / 100);
 const mcShortC = c => mcMoneyC(c).replace(/\.00$/, "");
@@ -18166,7 +18627,7 @@ function mcUsuals(){
   if(m && m.list === list && m.n === list.length && m.who === who && m.dk === dk) return m.out;
   const now = Date.now(), cut = now - 120 * 86400000, wd = new Date().getDay(), g = new Map(), out = [];
   for(const p of list){
-    if(!mcReal(p)) continue;
+    if(!mcReal(p) || isMainAcc(p)) continue;
     const t = dateOf(p);
     if(!(t >= cut) || t > now + 86400000) continue;
     const k = qaKey(p.merchant);
@@ -18237,6 +18698,7 @@ window.mcUsual = function(key){
 }
 
 // ----- 2. Sort these: the purchases in this pay cycle that are not filed yet, grouped by where they belong
+const MC_ORDER = ["food", "spending", MAINACC];
 function mcSortModel(){
   const cyc = inCycle(data.purchases), held = Array.isArray(inboxHeld) ? inboxHeld.length : 0, cs = currentCycleStart().getTime();
   const m = mc.memoS;
@@ -18249,7 +18711,7 @@ function mcSortModel(){
   }
   const ids = new Set(items.map(p => p.id)), hist = [], by = new Map();
   for(const p of items.length ? olHist() : []){   // the history is only needed when there is something to sort
-    if(ids.has(p.id) || p.needsReview || p.excluded || !cleanPurchaseBucket(p)) continue;
+    if(ids.has(p.id) || p.needsReview || p.excluded || !cleanPurchaseBucket(p) || isMainAcc(p)) continue;
     const s = String(p.merchant ?? "").trim();
     if(!s || s === "Unknown" || s.startsWith("TEST - ")) continue;
     hist.push(p);
@@ -18259,6 +18721,7 @@ function mcSortModel(){
   const rows = items.sort(newestFirst).map(p => {
     const name = String(p.merchant ?? "").trim() || "Unknown shop", key = payShopKey(name), seen = (by.get(key) || []);
     let conf = 1, bucket, cat, n = 0;
+    if(isMainAcc(p)) return { id: p.id, p, name, c: bAmtC(p), bucket: MAINACC, cat: classifyPay(name, hist, MAINACC).category, conf: 2, n, now: MAINACC };   // the card said where it goes: only a look is needed
     const top = mcModeOf(seen, cleanPurchaseBucket);
     const nTop = seen.filter(x => cleanPurchaseBucket(x) === top).length, nOther = seen.length - nTop;
     if(top && nTop >= 2 && nTop > nOther){   // the same shop, filed the same way at least twice, and nothing pulling the other way
@@ -18279,7 +18742,7 @@ function mcSortModel(){
     const k = r.bucket + "|" + r.cat; let g = groups.get(k); if(!g) groups.set(k, g = { key: k, bucket: r.bucket, cat: r.cat, rows: [] });
     g.rows.push(r);
   }
-  const gl = [...groups.values()].sort((a, b) => (a.bucket === b.bucket ? 0 : a.bucket === "food" ? -1 : 1) || b.rows.length - a.rows.length);
+  const gl = [...groups.values()].sort((a, b) => (MC_ORDER.indexOf(a.bucket) - MC_ORDER.indexOf(b.bucket)) || b.rows.length - a.rows.length);
   const out = { rows, groups: gl, unsure, need, held, count: rows.length, ready: rows.filter(r => r.conf >= 2).length };
   mc.memoS = { list: data.purchases, held, cs, ws: workspace, out };
   return out;
@@ -18313,6 +18776,7 @@ function mcRowHtml(r, mode){   // mode: "grp" (Not this toggle), "pick" (Food / 
   const off = mc.skip.has(r.id), c = r.c;
   const meta = [shortDate(new Date(dateOf(r.p)))];
   if(r.conf === 3) meta.push("Filed " + mcBName(r.bucket) + " " + r.n + " times before");
+  else if(r.now === MAINACC) meta.push("Paid with the Main account card");
   else if(r.conf === 2) meta.push("A shop Hugo knows");
   if(!r.now) meta.push("Not in any budget yet");
   else if(r.now !== r.bucket && r.conf >= 2) meta.push("Now in " + mcBName(r.now));
@@ -18320,7 +18784,7 @@ function mcRowHtml(r, mode){   // mode: "grp" (Not this toggle), "pick" (Food / 
   const price = Number.isFinite(c) ? mcSigned(c) : "Can't read";
   let tail = "";
   if(mode === "grp") tail = `<button type="button" class="mcNot" data-id="${esc(r.id)}" data-f="n${esc(r.id)}" aria-pressed="${off}" aria-label="${esc((off ? "Include " : "Leave out ") + r.name)}" onclick="mcToggle(this.dataset.id)">${off ? "Include" : "Not this"}</button>`;
-  else tail = `<div class="mcPick" role="group" aria-label="${esc("File " + r.name)}">` + ["food", "spending"].map(b => `<button type="button" data-b="${b}" data-id="${esc(r.id)}" data-f="p${esc(r.id)}${b}" class="${r.conf >= 2 && r.bucket === b ? "mcSug" : ""}" onclick="mcPick(this.dataset.id,this.dataset.b)" aria-label="${esc("File " + r.name + " in " + mcBName(b))}">${mcBName(b)}</button>`).join("") + `</div>`;
+  else tail = `<div class="mcPick" role="group" aria-label="${esc("File " + r.name)}">` + (r.now === MAINACC || cards.some(c => c.tag === MAINACC) ? MC_ORDER : ["food", "spending"]).map(b => `<button type="button" data-b="${b}" data-id="${esc(r.id)}" data-f="p${esc(r.id)}${b}" class="${r.conf >= 2 && r.bucket === b ? "mcSug" : ""}" onclick="mcPick(this.dataset.id,this.dataset.b)" aria-label="${esc("File " + r.name + " in " + mcBName(b))}">${mcBName(b)}</button>`).join("") + `</div>`;
   return `<li class="mcRow${off ? " mcOff" : ""}"><span class="mcShop">${esc(r.name)}</span><span class="mcPrice">${esc(price)}</span><span class="mcMeta">${esc(meta.join(" · "))}</span>${tail}</li>`;
 }
 function mcSheetHtml(sm){
@@ -18398,7 +18862,7 @@ window.mcAll = function(g){
   mcFile(grp.rows.filter(r => !mc.skip.has(r.id)).map(r => ({ id: r.id, bucket: r.bucket, category: r.cat })));
 };
 window.mcPick = function(id, b){
-  if(b !== "food" && b !== "spending") return;
+  if(!MC_ORDER.includes(b)) return;
   const r = mcSortModel().rows.find(x => x.id === id);
   if(!r){ notify("That one was already sorted."); return; }
   let cat = r.cat;
@@ -18417,24 +18881,24 @@ function mcFile(picks){
     const r = open.get(pk.id), live = r && data.purchases.find(x => x.id === pk.id);
     if(!live){ skipped++; continue; }
     const prev = {};
-    for(const k of ["bucket", "category", "needsReview"]) prev[k] = k in live ? { v: live[k] } : null;
+    for(const k of ["bucket", "account", "category", "needsReview"]) prev[k] = k in live ? { v: live[k] } : null;
     const was = cleanPurchaseBucket(live), c = bAmtC(live);
-    const res = bWriteItem("purchases", pk.id, { bucket: pk.bucket, category: pk.category, needsReview: false, ...stamp() }, { merge:true, quiet:true });
+    const res = bWriteItem("purchases", pk.id, { bucket: pk.bucket, ...mnMark(pk.bucket), category: pk.category, needsReview: false, ...stamp() }, { merge:true, quiet:true });
     if(res === "gone"){ skipped++; continue; }
     done.push({ id: pk.id, prev, bucket: pk.bucket, category: pk.category });
     if(Number.isFinite(c)){ if(was) left[was] += c; left[pk.bucket] -= c; }
   }
   if(!done.length){ notify("Those were already sorted on another phone."); mcRenderSheet(); return; }
   mc.filed = true;
-  const to = ["food", "spending"].filter(b => done.some(d => d.bucket === b));
-  const tail = to.map(b => mcBName(b) + " is now " + mcMoneyC(Math.abs(left[b])) + (left[b] < 0 ? " over." : " left.")).join(" ");
+  const to = MC_ORDER.filter(b => done.some(d => d.bucket === b));
+  const tail = to.map(b => b === MAINACC ? "Filed in Main account." : mcBName(b) + " is now " + mcMoneyC(Math.abs(left[b])) + (left[b] < 0 ? " over." : " left.")).join(" ");
   showUndo("Sorted " + done.length + (skipped ? " (" + skipped + (skipped === 1 ? " was" : " were") + " already done)" : "") + ". " + tail, () => {
     let back = 0, kept = 0;
     for(const d of done){
       const live = data.purchases.find(x => x.id === d.id);
       if(!live || live.bucket !== d.bucket || live.category !== d.category || live.needsReview !== false){ kept++; continue; }   // gone, or changed on another phone since: theirs stays
       const pay = { ...stamp() }, drop = [];
-      for(const k of ["bucket", "category", "needsReview"]){ if(d.prev[k]) pay[k] = d.prev[k].v; else drop.push(k); }
+      for(const k of ["bucket", "account", "category", "needsReview"]){ if(d.prev[k]) pay[k] = d.prev[k].v; else drop.push(k); }
       bWriteItem("purchases", d.id, pay, { merge:true, quiet:true, drop });
       back++;
     }
@@ -18530,7 +18994,7 @@ window.mcWarnPick = function(what){
           const w = mcCheck(shop, amount);
           if(w){ mcShowWarn(w); return; }
           const pl = plan(), d = dateFromInput(qaDateValue(), new Date().toISOString());
-          pre = { bucket: qa.bucket, left: mcCents(qa.bucket === "food" ? pl.foodLeft : pl.spendingLeft) - mcCents(amount), counted: !(new Date(d) < currentCycleStart()) && !(new Date(d) >= currentCycleEnd()) };
+          pre = { bucket: qa.bucket, left: mcCents(qa.bucket === "food" ? pl.foodLeft : pl.spendingLeft) - mcCents(amount), counted: qa.bucket !== MAINACC && !(new Date(d) < currentCycleStart()) && !(new Date(d) >= currentCycleEnd()) };
           before = toastText.textContent;
         }
       }
@@ -18890,7 +19354,7 @@ window.mcWarnPick = function(what){
   function setTotals(){
     try{
       const body = document.querySelector("#home .miniTotal.fixed .miniBody"); if(!body) return;
-      const total = fixedTotal(), come = fixedStillToComeTotal(), has = data.fixedItems.some(x => x.dueDay);
+      const total = planCents(fixedTotal(), mainPaidTotal()), come = fixedStillToComeTotal(), has = data.fixedItems.some(x => x.dueDay);
       let host = $("hx-fixed-bar");
       if(!host){ body.insertAdjacentHTML("beforeend", '<div class="hx-tilebar" id="hx-fixed-bar"></div>'); host = $("hx-fixed-bar"); }
       const notYet = counted(data.fixedItems).filter(x => !x.dueDay || debitAfterPayday(x)).reduce((s, x) => s + Number(x.amount || 0), 0);   // no day set, or after payday: not gone out (same as the debit screen)
@@ -19001,7 +19465,7 @@ V14_ALWAYS.push(exAddSync);
 // ---- success moments: a check-pop when a purchase is saved, a progress line on the Undo toast ----
 function exSaved(){ try{ if(window.DS) DS.success(); }catch(e){} }
 function exToastKind(msg){
-  return /^(Deleted|Dismissed)/.test(msg) ? "del" : /^(Added|Saved|Updated|Put back|Moved)/.test(msg) ? "ok" : /xclud|couldn't|Couldn't|Skipped|Nothing/.test(msg) ? "warn" : "info";
+  return /^(Deleted|Dismissed)/.test(msg) ? "del" : /^(Added|Saved|Updated|Put back|Moved)|: all saved\. /.test(msg) ? "ok" : /xclud|couldn't|Couldn't|Skipped|Nothing/.test(msg) ? "warn" : "info";
 }
 function exToastRun(msg, ms, undo){
   try{
@@ -19206,7 +19670,7 @@ function exRecap(){
     const catRows = cats.map(([key, amt]) => { const [b, c] = key.split("|"); const t = categoryTone(c, b);
       return `<div class="catRow ex-cat tone-${t}">${categoryChip(c, b)}<span>${esc(c)}<small class="catPct">${spent > 0 ? Math.round(amt / spent * 100) : 0}%</small></span><strong>${money(amt)}</strong></div>`; }).join("");
     const donut = cats.length ? DS.donut(segs, { size: 172, stroke: 15, gap: 2.4, center: `<span class="ex-dn"><small>Spent</small><b>${DS.fmt.short(spent)}</b></span>`, label: "Where it went: " + cats.map(([k, a]) => k.split("|")[1] + " " + money(a)).join(", ") }) : "";
-    const facts = `${r.topShop ? `<div class="row"><span>Top shop</span><strong>${esc(r.topShop[0])} • ${money(r.topShop[1])} (${r.topShopVisits} visit${r.topShopVisits === 1 ? "" : "s"})</strong></div>` : ""}
+    const facts = `${recapMainHtml(r)}${r.topShop ? `<div class="row"><span>Top shop</span><strong>${esc(r.topShop[0])} • ${money(r.topShop[1])} (${r.topShopVisits} visit${r.topShopVisits === 1 ? "" : "s"})</strong></div>` : ""}
       ${r.savings ? `<div class="row"><span>Savings</span><strong class="${r.savings > 0 ? "goodText" : "badText"}">${r.savings > 0 ? "+" : "−"}${money(Math.abs(r.savings))}</strong></div>` : ""}
       ${r.onceOff ? `<div class="row"><span>Once-off income</span><strong class="goodText">+${money(r.onceOff)}</strong></div>` : ""}`;
     const html = `<div class="recapHero ex-rhero ${cur ? "is-live" : spent <= budget ? "is-good" : "is-bad"} ds-hero ds-st-${st}">
@@ -19219,7 +19683,7 @@ function exRecap(){
       ${cats.length ? `<div class="recapSection ex-where"><h3>Where it went</h3><div class="ex-where__grid">${donut}<div class="ex-where__list">${catRows}</div></div></div>` : ""}
       <div class="recapFacts">${facts}</div>
       ${cmp}`;
-    const sig = [recapOffset, spent, budget, r.count, r.buys, String(r.topShop), r.topShopVisits, r.cats.length, r.cats.map(c => c.join(":")).join(","), r.bad, r.savings, r.onceOff, cmp ? prevSpent : ""].join("|");
+    const sig = [recapOffset, spent, budget, r.count, r.buys, String(r.topShop), r.topShopVisits, r.cats.length, r.cats.map(c => c.join(":")).join(","), r.bad, r.savings, r.onceOff, r.main, r.mainN, cmp ? prevSpent : ""].join("|");
     DS.mount(body, html, sig);
   }catch(e){ console.warn("ex recap:", e && e.message); }
 }
@@ -19335,16 +19799,16 @@ function exEmptyFix(root, art, tone){
     function paint(){
       const list = (typeof cards !== "undefined" && Array.isArray(cards)) ? cards : [];
       const n = list.length, f = list.filter(c => c.tag === "food").length, s = list.filter(c => c.tag === "spending").length,
-            g = list.filter(c => c.tag === "ignore").length, w = list.filter(c => !c.tag).length;
+            m = list.filter(c => c.tag === MAINACC).length, g = list.filter(c => c.tag === "ignore").length, w = list.filter(c => !c.tag).length;
       let say;
       if(!n) say = "No cards yet. They show up here the first time you tap to pay.";
-      else if(w) say = "<b>" + plural(w, "card needs", "cards need") + " a home.</b> Pick Food, Spending or Ignore below.";
-      else say = "<b>All sorted.</b> " + plural(f + s, "card feeds", "cards feed") + " your budgets" + (g ? ", " + g + " ignored." : ".");
-      const segs = [{ v: f, color: "var(--c-food)", label: "Food" }, { v: s, color: "var(--c-spend)", label: "Spending" }, { v: g, color: "var(--text-3)", label: "Ignore" }, { v: w, color: "var(--warn)", label: "Not sorted" }];
+      else if(w) say = "<b>" + plural(w, "card needs", "cards need") + " a home.</b> Pick Food, Spending, Main account or Ignore below.";
+      else say = "<b>All sorted.</b> " + plural(f + s, "card feeds", "cards feed") + " your budgets" + (m ? ", " + m + " for Main account" : "") + (g ? ", " + g + " ignored." : ".");
+      const segs = [{ v: f, color: "var(--c-food)", label: "Food" }, { v: s, color: "var(--c-spend)", label: "Spending" }, { v: m, color: "var(--c-fixed)", label: "Main account" }, { v: g, color: "var(--text-3)", label: "Ignore" }, { v: w, color: "var(--warn)", label: "Not sorted" }];
       const key = (k, label, v, cls) => v ? '<span class="cx2-key ' + (cls || "") + '"><i style="--k:' + k + '"></i>' + label + " <b>" + v + "</b></span>" : "";
       const html = '<div class="cx2-chero__top"><div class="cx2-fan" aria-hidden="true"><i></i><i></i><i></i></div><div class="cx2-chero__txt"><div class="cx2-chero__num">' + n + '<small>' + (n === 1 ? "card" : "cards") + '</small></div><div class="cx2-chero__say ' + (w ? "is-warn" : "") + '" role="status">' + say + "</div></div></div>"
-        + (n ? DS.ribbon(segs, { h: 14, label: "Cards: " + f + " Food, " + s + " Spending, " + g + " Ignore, " + w + " not sorted" }) + '<div class="cx2-keys">' + key("var(--c-food)", "Food", f) + key("var(--c-spend)", "Spending", s) + key("var(--text-3)", "Ignore", g) + key("var(--warn)", "Not sorted", w, "is-new") + "</div>" : "");
-      DS.mount(host, html, [n, f, s, g, w].join("|"));
+        + (n ? DS.ribbon(segs, { h: 14, label: "Cards: " + f + " Food, " + s + " Spending, " + (m ? m + " Main account, " : "") + g + " Ignore, " + w + " not sorted" }) + '<div class="cx2-keys">' + key("var(--c-food)", "Food", f) + key("var(--c-spend)", "Spending", s) + key("var(--c-fixed)", "Main account", m) + key("var(--text-3)", "Ignore", g) + key("var(--warn)", "Not sorted", w, "is-new") + "</div>" : "");
+      DS.mount(host, html, [n, f, s, m, g, w].join("|"));
     }
     const cl = $("cardsList"); if(cl) new MutationObserver(paint).observe(cl, { childList: true });
     paint();
@@ -19549,6 +20013,7 @@ function exEmptyFix(root, art, tone){
         if(mi >= 0 && mi < 12){ col[mi].v += Number(x.amount || 0); col[mi].n++; }
       }
     });
+    var nSaved = bsList().length;
     if(!items.length){ DS.mount(host, "", "none"); return; }
     var W = 340, H = 140, base = 92, top = 24, cw = 26, gap = 2.2, x0 = (W - (cw * 12)) / 2, mx = 1;
     col.forEach(function(c){ mx = Math.max(mx, c.v); });
@@ -19566,8 +20031,8 @@ function exEmptyFix(root, art, tone){
     });
     sv += '<text class="pxRun__yr" x="' + x0 + '" y="' + (H - 2) + '">' + m0.getFullYear() + (m0.getMonth() ? "  to  " + (m0.getFullYear() + 1) : "") + "</text></svg>";
     var aria = "Bills over the next 12 months: " + nBills + (nBills === 1 ? " bill" : " bills") + " adding up to " + money(total) + ".";
-    var chips = '<div class="pxKey">' + (nBills ? '<span><b>' + nBills + "</b> " + (nBills === 1 ? "bill" : "bills") + " in 12 months</span><span><b>" + E(short(total)) + "</b> to pay</span>" + (late ? "<span><b>" + late + "</b> of them in " + MON[end.getMonth()] + " " + end.getFullYear() + "</span>" : "") : undated < items.length ? "<span>Nothing due in 12 months</span>" : "<span>No dates set yet</span>") + (undated ? "<span>" + undated + " with no date</span>" : "") + "</div>";
-    DS.mount(host, '<div class="pxRunWrap" role="img" aria-label="' + E(aria) + '">' + sv + "</div>" + chips, col.map(function(c){ return c.v; }).join(",") + "|" + [undated, nBills, total, late].join("|"));
+    var chips = '<div class="pxKey">' + (nBills ? '<span><b>' + nBills + "</b> " + (nBills === 1 ? "bill" : "bills") + " in 12 months</span><span><b>" + E(short(total)) + "</b> to pay</span>" + (late ? "<span><b>" + late + "</b> of them in " + MON[end.getMonth()] + " " + end.getFullYear() + "</span>" : "") : undated < items.length ? "<span>Nothing due in 12 months</span>" : "<span>No dates set yet</span>") + (undated ? "<span>" + undated + " with no date</span>" : "") + (nSaved ? "<span>" + nSaved + " all saved, not shown here</span>" : "") + "</div>";
+    DS.mount(host, '<div class="pxRunWrap" role="img" aria-label="' + E(aria) + '">' + sv + "</div>" + chips, col.map(function(c){ return c.v; }).join(",") + "|" + [undated, nBills, total, late, nSaved].join("|"));
   }
 
   /* ---------- South Africa: rand to dollars ---------- */
@@ -19661,7 +20126,7 @@ function exEmptyFix(root, art, tone){
   var EMPTY = { fixedList: ["receipt", "252,111,145"], futureList: ["calendar", "255,200,87"], saList: ["wallet", "47,213,196"], incomeList: ["wallet", "61,220,151"], onceOffIncomeList: ["sparkle", "61,220,151"], savingsEntryList: ["piggy", "177,151,252"] };
   var EMPTY_TEXT = { fixedList: "Add your mortgage, phone or internet in the box below.", futureList: "Add car rego, insurance or the power bill below.", saList: "Add an item below and we turn Rand into dollars.", incomeList: "Add pay below so the plan knows what comes in.", onceOffIncomeList: "A bonus or tax refund shows up here.", savingsEntryList: "A deposit shows up here the moment you save it." };
   function pxLists(){
-    ["fixedList", "futureList", "saList"].forEach(function(id){ wrapRows(id, true); });
+    ["fixedList", "mainPaidList", "futureList", "saList"].forEach(function(id){ wrapRows(id, true); });
     ["incomeList", "onceOffIncomeList", "savingsEntryList"].forEach(function(id){ wrapRows(id, false); });
     Object.keys(EMPTY).forEach(function(id){
       var el = $(id), e = el && el.querySelector(".listEmpty"); if(!e || e.querySelector(".ds-empty")) return;
@@ -20029,7 +20494,7 @@ function axDecorate(){
       const k = x.who;
       const chip = k ? axChipHtml(k)
         : `<button type="button" class="axWho insP-none" onclick="axAsk('${esc(x.id)}')" aria-label="Not sure who. Tap to say who it was."><i class="whDot" aria-hidden="true"></i>${axNoneName}</button>`;
-      const meta = body.querySelector(".itemMeta"), line = `<div class="axLine">${chip}<span class="axSrc">${axSource(x.p)}</span></div>`;
+      const meta = body.querySelector(".itemMeta"), mv = mnCanMove(x.p), line = `<div class="axLine${mv ? " axMv" : ""}">${chip}<span class="axSrc">${axSource(x.p)}</span>${mv ? mnToBtn(x.p) : ""}</div>`;
       if(meta) meta.insertAdjacentHTML("beforebegin", line); else body.insertAdjacentHTML("beforeend", line);
     }
     // the little "Who was it?" row under the purchase being fixed
@@ -21101,6 +21566,8 @@ V14_HOME_RENDERERS.push(bcRenderHome);
     if(legend) bk.appendChild(legend);
     bk.appendChild(grid);
     // Fuel is a small tile of its own under Spending. Its money is still part of Spending: the orange slice in the Spending bar.
+    // The Main account tile (only there when its card was used this pay cycle) comes before it.
+    if($("mainTile")) bk.appendChild($("mainTile"));
     if(fuel) bk.appendChild(fuel);
     // "$395.18 of $2,200" sits right under the big figure, beside the jar, so the three tiles fit on one screen
     bk.querySelectorAll(".bucketCard").forEach(c => { const l = c.querySelector(".trackFoot > .cardLine"), m = c.querySelector(".trackMain"); if(l && m){ l.classList.add("hbOf"); m.insertBefore(l, m.children[1] || null); } });
