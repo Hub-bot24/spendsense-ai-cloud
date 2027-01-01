@@ -6096,6 +6096,12 @@ body[data-screen="entries"]:not([data-screen="home"]) .appBar{background:rgba(va
 #future .savedRow .futureSaved{color:var(--good-text)}
 @media (max-width:374px){:is(#debit,#future) .mnMv.mnBackBtn{margin-left:-55px;padding:0 8px}:is(#debit,#future) .itemMeta:has(.mnBackBtn){column-gap:3px}}
 #aSheetSub .mnPick{max-height:38vh;overflow-y:auto;overscroll-behavior:contain;margin-top:8px}
+#capOnline{scroll-margin-top:84px}
+#capOnline .aAlert{margin:12px 0 0}
+#entries .itemMeta:has(.wmSrc){flex-wrap:wrap;row-gap:0}
+#entries .itemMeta > .small:has(.wmSrc){flex:1 1 100%}
+/* the source is the point of this row: never cut short */
+#capture .capLimits .aLinkBtn{display:inline;padding:0;font-size:inherit}
 </style>
 </head>
 <body>
@@ -6736,6 +6742,7 @@ body[data-screen="entries"]:not([data-screen="home"]) .appBar{background:rgba(va
         <div id="sortResult"></div>
       </div>
       <button class="yellow linkRow" onclick="showScreen('paysetup')"><span class="icon tone-spend"><svg class="ic"><use href="#i-card"/></svg></span><span class="linkText"><b>Apple Pay setup guide</b><small>Step by step for each phone</small></span><svg class="ic chev"><use href="#i-chev-r"/></svg></button>
+      <button class="yellow linkRow" onclick="wmGuide()"><span class="icon tone-spend"><svg class="ic"><use href="#i-card"/></svg></span><span class="linkText"><b>Online payments</b><small>Add them by themselves. Needs iOS 27 or newer.</small></span><svg class="ic chev"><use href="#i-chev-r"/></svg></button>
     </section>
 
     <section id="paysetup" class="hidden">
@@ -6788,7 +6795,7 @@ body[data-screen="entries"]:not([data-screen="home"]) .appBar{background:rgba(va
         <div class="small">The old link opens Safari, which fails when the phone is locked and wants its own login. <b>Silent capture</b> fixes both: the shortcut drops each Apple Pay tap straight into a private inbox in your database. Nothing opens and nobody logs in. The next time any phone opens this app (or within a minute if it is already open) the app files each one the way the link did: the card picks Food or Spending and the shop picks the category.</div>
         <div class="label osLabel">The honest limits</div>
         <ul class="capLimits">
-          <li>Only <b>Apple Pay taps</b>. Plastic cards, online buys, transfers and direct debits are still added by hand.</li>
+          <li>Only <b>Apple Pay taps</b>. Plastic cards, transfers and direct debits are still added by hand. <b>Online payments</b> can come in too, on iOS 27 or newer: see <button type="button" class="aLinkBtn" onclick="wmGuide()">Online payments</button>.</li>
           <li>A tap made with <b>no signal is lost</b>. The phone does not send it again.</li>
           <li>The Wallet trigger can <b>occasionally skip</b> a tap.</li>
           <li>A payment is counted <b>when someone next opens the app</b>, usually within a day.</li>
@@ -6861,6 +6868,23 @@ body[data-screen="entries"]:not([data-screen="home"]) .appBar{background:rgba(va
           <div class="cardTitle"><span class="icon tone-fuel"><svg class="ic" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><h2>The link and header</h2></div>
           <div class="small">For the Get Contents of URL action. Brackets around <b>default</b> are part of the link.</div>
           <div class="linkParts" id="capLinks"></div>
+        </div>
+        <div class="card" id="capOnline">
+          <div class="cardTitle"><span class="icon tone-spend"><svg class="ic"><use href="#i-card"/></svg></span><div class="cardTitleText"><h2>5. Online payments</h2><div class="small">For iOS 27 or newer. About 3 minutes.</div></div></div>
+          <div class="small">Paying online is not a tap, so the tap shortcut never sees it. Wallet does send a message with the shop and the amount. A second shortcut passes that message on.</div>
+          <div class="small" style="margin-top:8px"><b>An older iPhone</b> can't do this. It keeps working as it does now.</div>
+          <div id="wmState"></div>
+          <div class="label osLabel">Do this on the phone</div>
+          <ol class="stepList" id="wmSteps"></ol>
+          <div class="linkParts"><div class="linkPart isType"><span class="linkNo">6</span><div class="linkBody"><small>Words for step 6</small><code>Wallet message</code></div><button class="tiny ghost copyBtn" onclick="copyText('Wallet message')"><svg class="ic"><use href="#i-copy"/></svg>Copy</button></div></div>
+          <div class="small capWarn" style="margin-top:12px"><b>Never share a picture of the Text box.</b> It shows this phone's secret code.</div>
+          <div class="label osLabel">Good to know</div>
+          <ul class="capLimits">
+            <li>A shop tap now arrives twice. The app counts it <b>once</b>.</li>
+            <li>An online payment shows in Spending as <b>Online or no tap</b>, a few minutes after the message. The message doesn't say which card, so tap <b>To Main account</b> if it was that card.</li>
+            <li>Refunds wait on Home under <b>Needs a look</b>. Declined payments and order news are not added.</li>
+            <li>Some messages come late, and a few never come. The Balance check on Home finds what is missing.</li>
+          </ul>
         </div>
       </div>
     </section>
@@ -7124,7 +7148,7 @@ const WORKSPACES = {
   main:   { prefix:"",        title:"Hugo Budget" },
   second: { prefix:"second_", title:"Hugo Budget · Second", heading:"Second Budget" }   // heading: the short words shown on Home
 };
-const APP_VERSION = "v14.32";
+const APP_VERSION = "v14.33";
 appVersionTop.textContent = APP_VERSION;
 let workspace = "main";
 try{ if(WORKSPACES[localStorage.getItem("hbWorkspace")]) workspace = localStorage.getItem("hbWorkspace"); }catch(e){}
@@ -7765,7 +7789,7 @@ function startSync(){
   }, err=>{ syncStatus.textContent = "Sync error (settings): " + err.message; }));
   // The card list is shared by both budgets.
   if(shared) sharedUnsubs.push(onSnapshot(cardsDoc(), snap=>{
-    cards = snap.exists() ? dedupeCards((snap.data().list || []).map(cardIn)) : [];
+    cards = snap.exists() ? dedupeCards(cardsReal(snap.data().list || []).map(cardIn)) : [];
     cardsLoaded = true; aSyncFail("cards", null);
     cloudRender(snap);
     maybeProcessPay(); mnHealSoon(); ffSoon();
@@ -7945,7 +7969,7 @@ function classifyPay(merchant, purchases, forcedBucket){
     return { ...g, bucket: MAINACC, needsReview: false };
   }
   const bucketOk = b => forcedBucket === "*" || (b !== MAINACC && (!forcedBucket || b === forcedBucket));   // what was paid with the Main account card never pulls another purchase there
-  const seen = matchMerchant(merchant, purchases.filter(p => !aDupHid(p) && cleanPurchaseBucket(p) && bucketOk(cleanPurchaseBucket(p))));
+  const seen = matchMerchant(merchant, purchases.filter(p => !aDupHid(p) && cleanPurchaseBucket(p) && bucketOk(cleanPurchaseBucket(p)) && (p.updatedBy || !wmIs(p))));   // a Wallet message nobody looked at teaches nothing
   if(seen){
     // "Woolworths" vs "WOOLWORTHS 1234 SYDNEY" is the same shop. A first-word-only match ("Coles Penrith" vs "COLES EXPRESS")
     // (or a prefix match: "Coles" vs "Coles Express") is trusted only when the built-in list reads both names the same way,
@@ -7995,6 +8019,7 @@ const DEFAULT_CARDS = [
 ];
 let cards = [];
 let cardsLoaded = false, purchasesLoaded = false;
+const cardsReal = list => { const out = list.filter(c => !(c && wmName(c.name))); if(out.length < list.length){ wmCardSeen = true; aDupSoon(); } return out; };   // "Wallet message" is a mark, never a card
 function cardsDoc(){ return doc(db, "families", FAMILY_ID, "meta", "cards"); }
 function cardKey(name){ return String(name ?? "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); }
 // A tap from a phone that had not seen the card yet can add a second, untagged copy of it: keep one per card, preferring the tagged one.
@@ -8010,7 +8035,7 @@ function dedupeCards(list){
 // An Ignore card is matched this way only when Wallet just added digits to its name, so a short Ignore entry never swallows a different card.
 function findCard(name){
   const k = cardKey(name);
-  if(!k) return null;
+  if(!k || wmName(name)) return null;
   const exact = cards.find(c => cardKey(c.name) === k);
   if(exact) return exact;
   const padded = " " + k + " ";
@@ -8034,6 +8059,7 @@ window.removeCard = function(i){
 window.addCardManual = function(){
   const name = newCardName.value.trim();
   if(!name) return;
+  if(wmName(name)) return notify("Those words mark a Wallet message. They are not a card.");
   if(cards.some(c => cardKey(c.name) === cardKey(name))) return notify("That card is already in the list.");
   const key = cardKey(name);
   bCardsEdit(list => list.some(c => cardKey(c.name) === key) ? null : [...list, { name, tag:"spending" }]);
@@ -8201,7 +8227,7 @@ async function drainInbox(opts){
   opts = opts || {};
   if(inboxBusy || !canDrain()) return null;
   inboxBusy = true;
-  const run = { filed: [], held: [], newHeld: 0, ignored: 0, rejected: 0, failed: 0, already: 0, gone: 0, hid: 0, burst: false, error: null };
+  const run = { filed: [], held: [], newHeld: 0, ignored: 0, rejected: 0, failed: 0, already: 0, gone: 0, hid: 0, left: 0, wait: 0, burst: false, error: null };
   const started = Date.now();
   const late = () => Date.now() - started > A_RUN_MS;
   try{
@@ -8212,7 +8238,7 @@ async function drainInbox(opts){
     await aWaitLog();
     const items = snap.docs.map(d => readInboxItem(d.id, d.data())).map(it => ({ ...it, tapMs: aTapMs(it.at) }))
       .sort((a, b) => ((a.tapMs || Infinity) - (b.tapMs || Infinity)) || (a.id < b.id ? -1 : 1)).slice(0, INBOX_READ_MAX);
-    const now = Date.now(), counts = {}, tapMax = {}, ignCounts = {}, ignTap = {}, held = [], fileable = [], tombs = aTombs();
+    const now = Date.now(), counts = {}, tapMax = {}, ignCounts = {}, ignTap = {}, held = [], fileable = [], tombs = aTombs(), msgs = [], ignored = [];
     const bump = (who, tap) => { if(CAPTURE_WHO.includes(who)){ counts[who] = (counts[who] || 0) + 1; tapMax[who] = Math.max(tapMax[who] || 0, tap || 0); } };   // the heartbeat counts what left the inbox
     for(const it of items){
       if(late()){ run.failed++; continue; }
@@ -8227,10 +8253,12 @@ async function drainInbox(opts){
           const t = payWhen(it.at, now);
           if(!t.exact || !olCovers(t.ms - OL_DAY)){ if(await olAsk("ap_" + it.id)){ await removeInboxItem(it.id); run.already++; continue; } ol.asked.add(it.id); }
         }
+        if(!it.test && wmName(it.card)){ msgs.push(it); continue; }                 // a Wallet message: after the taps, see wmRun
         const known = it.card && !it.test ? findCard(it.card) : null;
         if(known && known.tag === "ignore"){
           const t = payWhen(it.at, now);
           if(!(await aRecord("ignored", it, { tapMs: t.ms }))){ run.failed++; continue; }   // the trace is saved first
+          ignored.push({ ...it, tapMs: t.ms });
           await removeInboxItem(it.id); run.ignored++;
           if(CAPTURE_WHO.includes(it.who)){ ignCounts[it.who] = (ignCounts[it.who] || 0) + 1; ignTap[it.who] = Math.max(ignTap[it.who] || 0, t.ms); }
           continue;
@@ -8247,7 +8275,7 @@ async function drainInbox(opts){
     }
     const burst = fileable.length > INBOX_BURST;
     run.burst = burst;
-    const tapFrom = it => payWhen(it.at, now).ms - OL_DAY, first = Math.min(Infinity, ...fileable.slice(0, INBOX_FILE_MAX).map(x => tapFrom(x.it)));
+    const tapFrom = it => payWhen(it.at, now).ms - OL_DAY, first = Math.min(Infinity, ...fileable.slice(0, INBOX_FILE_MAX).map(x => tapFrom(x.it)), ...msgs.map(m => payWhen(m.at, now).ms - WM_FAR));
     if(!olCovers(first)){                                              // a very late tap: its double or its repeat may be older than what is loaded
       const got = olOpen(first);
       if(fileable.slice(0, INBOX_FILE_MAX).some(x => olCovers(tapFrom(x.it)))) got.then(ok => { if(ok) setTimeout(drainInbox, 1500); });   // the others do not wait for it
@@ -8255,6 +8283,7 @@ async function drainInbox(opts){
     }
     const pool = data.purchases.slice(), newCards = [];                // plus what this run files, so two taps in one run can see each other
     const here = new Set(pool.map(p => p.id)), older = olHist().filter(p => !here.has(p.id));   // only for "which shop is this", never for doubles
+    const wmOn = msgs.length > 0 || wmUsed(pool), wmDone = new Set(), wmHist = wmOn && fileable.some(x => !x.it.test) ? await wmLines(Math.min(now, ...fileable.map(x => payWhen(x.it.at, now).ms)) - WM_FAR) : null;
     for(const { it, amount } of fileable.slice(0, INBOX_FILE_MAX)){
       if(late() || !olCovers(tapFrom(it))){ run.failed++; continue; }
       const refId = "ap_" + it.id, ref = doc(familyCol("purchases"), refId);   // fixed id: two phones filing the same item write the same purchase
@@ -8287,18 +8316,21 @@ async function drainInbox(opts){
           if(when.raw && (when.review || !when.exact)) d.tapAt = when.raw;   // the tap time exactly as the phone sent it
           return d;
         };
+        const msg = wmOn && !it.test ? wmForTap(it, amount, when, pool, wmHist || wh.log, wmDone) : null;   // the Wallet message of this same tap, filed before it
         // skip: a purchase that is not to be compared (the other copy of this same tap)
-        const looks = skip => !it.test && pool.some(p => p.id !== refId && p.id !== skip && looksLikeRepeat(p, amount, r.merchant, sent, when.ms));
+        const looks = skip => !it.test && pool.some(p => p.id !== refId && p.id !== skip && !(msg && p.id === msg.id) && looksLikeRepeat(p, amount, r.merchant, sent, when.ms));
         const twin = it.test ? null : aDupTwin({ ...make(false), id: refId }, pool);
-        const res = await withTimeout(aFileTx(ref, it.id, make, looks, twin, pool), A_TIMEOUT);
+        const res = await withTimeout(aFileTx(ref, it.id, make, looks, twin, pool, msg), A_TIMEOUT);
         if(res.kind === "gone"){ run.gone++; continue; }                 // dismissed, or filed and deleted, on another phone since the list was read
         const at = pool.findIndex(p => p.id === refId);
         if(at >= 0) pool.splice(at, 1);
         if(res.kind === "already"){ pool.push({ ...res.d, id: refId }); run.already++; continue; }   // another phone filed it: later look-alikes in this run still see it
         const d = res.d;
+        if(res.took){ wmDone.add(msg.key); const i = pool.findIndex(p => p.id === msg.id); if(i >= 0) pool.splice(i, 1); olFix(msg.id, null); const f = run.filed.findIndex(f => f.refId === msg.id); if(f >= 0) run.filed.splice(f, 1); }
         if(res.kind === "swap") pool.forEach((p, i) => { if(p.id === twin.id) pool[i] = { ...p, excluded: true, dupOf: refId }; else if(p.dupOf === twin.id) pool[i] = { ...p, dupOf: refId }; });
         pool.push({ ...d, id: refId, needsReview: !!r.needsReview });   // only the sorting doubt is passed on to later look-alikes
         if(!it.test) bump(it.who, when.ms);
+        if(res.took && d.excluded){ run.left++; continue; }              // the same payment was left out or deleted before: it is in the list, not counted
         const was = res.kind === "swap" ? run.filed.findIndex(f => f.refId === twin.id) : -1;
         if(was >= 0) run.filed.splice(was, 1);
         if(res.kind !== "new") run.hid++;
@@ -8307,6 +8339,14 @@ async function drainInbox(opts){
           run.filed.push({ id: it.id, who: it.who, amount, merchant: d.merchant, bucket: d.bucket, category: d.category, test: it.test, ref, refId, saved, why: d.checkWhy || "" });
         }
       }catch(e){ run.failed++; }                                       // not filed: it stays in the inbox for the next run
+    }
+    if(msgs.length || wmWaiting){
+      const inb = new Set(pool.map(p => p.id));
+      await wmRun(msgs, { pool, older, held, ignored, stuck: fileable.map(x => x.it).filter(i => !i.test && !inb.has("ap_" + i.id)), lines: wmHist, run, now, late });
+    }
+    if(wmOn && held.some(h => !wmName(h.card))){                         // a tap under Needs a look whose message was already added by hand
+      const mine = wmTraces(pool, wh.log, true).filter(t => t.p && t.hand);
+      for(const h of held) if(!wmName(h.card) && mine.some(t => t.who === h.who && wmGap(t, h.tapMs || now) <= WM_NEAR && t.shops.some(s => wmShop(s, h.merchant)))) h.why += ". It may be in your list already, from its Wallet message";
     }
     aNewCards(newCards, run.filed);
     const before = new Set(inboxHeld.map(h => h.id));
@@ -8358,7 +8398,7 @@ function renderInboxCard(){
     <div class="inboxRow">
       <div class="inboxTop">${esc(h.merchant || "(no shop name)")} · ${esc(h.amt || "(no amount)")}</div>
       <div class="small">${esc(h.card || "no card")} · ${esc(captureName(h.who))} · ${esc(h.why)}</div>
-      <div class="small">Tapped ${esc(aTapText(h.tapMs, h.at))}</div>
+      <div class="small">${wmName(h.card) ? "Came" : "Tapped"} ${esc(aTapText(h.tapMs, h.at))}</div>
       <div class="btnRow"><button class="tiny ghost" data-id="${esc(h.id)}" onclick="inboxHand(this.dataset.id)">${aHandRefund(h) ? "Take off as refund" : "Add by hand"}</button><button class="tiny ghost" data-id="${esc(h.id)}" onclick="inboxDismiss(this.dataset.id)">Dismiss</button></div>
     </div>`).join("")
     + (more > 0 ? `<div class="small aMore">and ${more} more. <button type="button" class="aLinkBtn" onclick="aShowAllHeld(true)">Show all</button></div>` : "")
@@ -8451,7 +8491,37 @@ function capPieces(code, who){
     { text: '"}}}' }
   ];
 }
+const WM_STEPS = [
+  "First open this app once on <b>every family phone</b>, so they all have the new version. On this iPhone, <b>Settings → Notifications → Wallet</b> must be <em>on</em>.",
+  "Open <b>Shortcuts</b> → <b>Library → Automation</b>. Press and hold your working one (<b>Text</b>) and tap <b>Duplicate</b>. <em>Keep the old one on.</em> No working one yet? Do <b>4. Shortcut for this phone</b> above first.",
+  "Open the <b>new</b> one (the two look the same, so change only one). Take the line <b>\"When Any Card is tapped\"</b> off the top (look for its grey <b>×</b>). At the bottom tap the <b>Automation</b> chip and choose <b>Notification</b>. Tap <b>App</b> and pick <b>Wallet</b>. The top must now read: <b>\"When I receive a notification from Wallet\"</b>",
+  "In the <b>Text</b> box, delete the blue <b>Merchant</b> pill. In that same spot tap <b>Select Variable</b>, tap the blue <b>Notification</b> pill, then tap the new pill and choose <b>Subtitle</b>.",
+  "Do the same with the blue <b>Amount</b> pill, but choose <b>Body</b>.",
+  "Delete the blue <b>Card or Pass</b> pill. In that same spot paste <b>Wallet message</b> (copy it below). Leave the rest alone: the date pill, the quote marks, the code and the link stay as they are.",
+  "Tap the small circled <b>›</b> at the end of the top line: <b>Automation</b> on, <b>Confirm Before Run</b> off. Tap the back arrow to save. <b>Both</b> shortcuts must be switched on.",
+  "Open the new one again and tap <b>▶ Play</b> once. If the iPhone asks to connect to <b>firestore.googleapis.com</b>, tap <b>Allow</b>. Play adds nothing to your list.",
+  "<b>Test it:</b> buy something small online. Open this app 5 minutes later: it is in Spending, marked <b>Online or no tap</b>. Then tap in a shop. That one must show only once."
+];
+// The steps for online payments, and when the last Wallet message from this phone came in.
+function wmRenderGuide(){
+  const ol_ = document.getElementById("wmSteps"), st = document.getElementById("wmState");
+  if(!ol_ || !st || currentScreen !== "capture") return;
+  if(!ol_.firstChild) ol_.innerHTML = WM_STEPS.map(t => `<li>${t}</li>`).join("");
+  // It works = a message with an amount AND a shop. Play, order news or a wrong pill send one without, and that is said.
+  const got = aLog.filter(r => wmName(r.card) && r.who === capPerson).concat(inboxHeld.filter(h => wmName(h.card) && h.who === capPerson)), full = r => r.kind !== "nopay" && r.why !== "Not sure this is a payment" && !aBlankShop(r.merchant) && Number.isFinite(payAmountRead(r.amt).n), last = l => Math.max(0, ...l.map(r => r.tapMs || r.atMs || 0));
+  const at = Math.max(last(got.filter(full)), ...data.purchases.filter(p => wmIs(p) && p.tapShop && wmWhoOf(p) === capPerson).map(wmAt)), bad = got.filter(r => !full(r) && (aBlankShop(r.merchant) || !/\d/.test(r.amt))).sort((a, b) => (b.tapMs || b.atMs || 0) - (a.tapMs || a.atMs || 0))[0];
+  const name = esc(captureName(capPerson)) + "'s phone", ago = t => esc(agoText(Math.min(t, Date.now()))), none = bad && (!/\d/.test(bad.amt) ? "without an amount" : "without the shop");
+  const html = at ? `<div class="aAlert" role="status">It works. The last payment message from ${name} came ${ago(at)}.</div>`
+    : bad ? `<div class="aAlert" role="status">A message from ${name} came ${ago(bad.tapMs || bad.atMs || Date.now())}, but ${none}. After pressing Play that is normal. After a real payment, check steps 4 and 5.</div>` : "";
+  if(st._h !== html){ st._h = html; st.innerHTML = html; }
+}
+window.wmGuide = function(){
+  if(currentScreen !== "capture") showScreen("capture");
+  if(!capCodes()) return notify("First make the codes (step 1), then set up the tap shortcut (step 4).");
+  setTimeout(() => { const el = document.getElementById("capOnline"); if(el) el.scrollIntoView({ behavior: "auto", block: "start" }); }, 350);
+};
 function renderCapture(){
+  wmRenderGuide();
   const codes = capCodes(), names = capNames();
   for(const w of CAPTURE_WHO){
     setInput(document.getElementById("capName_" + w), names[w]);
@@ -9473,7 +9543,7 @@ function excludeButton(col, x){
     : `<button class="tiny ghost" onclick="toggleExcluded('${col}','${x.id}')">Exclude</button>`;
 }
 // "Westpac Debit Mastercard" -> "Westpac Debit" in lists, so a row stays on two lines.
-function shortCard(name){ return String(name || "").replace(/\s+(mastercard|visa|card)$/i, "").trim() || String(name || ""); }
+function shortCard(name){ return wmName(name) ? WM_SAY : String(name || "").replace(/\s+(mastercard|visa|card)$/i, "").trim() || String(name || ""); }
 // (reviewBadge moved to the A block: it also shows why a purchase has a CHECK.)
 function excludedBadge(x){ return x.excluded ? `<span class="exclBadge">NOT COUNTED</span>` : ""; }
 function editButton(fn, id){ return `<button class="tiny ghost actBtn" onclick="${fn}('${id}')" aria-label="Edit">${ico("edit")}<span class="srOnly">Edit</span></button>`; }
@@ -10281,7 +10351,7 @@ function renderEntries(){
       const dayTotal = !cut && d.items.length > 1 ? `<span class="dayTotal">${money(bSumC(counted(d.items)) / 100)}</span>` : "";
       return `<div class="dayGroup"><div class="feedDay"><span>${d.heading}</span>${dayTotal}</div><div class="dayRows">` + items.map(e => itemRowHtml({
         excluded: e.excluded, tile: categoryChip(e.category, bucket), name: esc(e.merchant || "Unknown Store"), amount: bAmtCell(e),
-        note: reviewNote(e), meta: excludedBadge(e) + esc(e.category || "Other") + (e.card ? ` · <span title="${esc(e.card)}">${esc(shortCard(e.card))}</span>` : "") + `<span class="srOnly"> · ${fmtDate(new Date(dateOf(e)))}</span>`,
+        note: reviewNote(e), meta: excludedBadge(e) + esc(e.category || "Other") + (e.card ? ` · <span${wmIs(e) ? ' class="wmSrc"' : ""} title="${esc(wmIs(e) ? WM_SAY : e.card)}">${esc(shortCard(e.card))}</span>` : "") + `<span class="srOnly"> · ${fmtDate(new Date(dateOf(e)))}</span>`,
         actions: excludeButton("purchases", e) + editButton("editPurchase", e.id) + deleteButton("purchases", e.id)
       })).join("") + "</div></div>";
     }).join("") || `<div class="small listEmpty emptyState"><span class="emptyIc">${ico("receipt")}</span><b>No ${title.toLowerCase()} entries yet.</b><span>Tap Add above to log the first one.</span></div>`;
@@ -11642,7 +11712,7 @@ function bkCsvText(list){
     out.push([
       bkCell(d ? localDateValue(d) : ""), bkCell(d && !noon ? z(d.getHours()) + ":" + z(d.getMinutes()) : ""),
       bkCell(p.merchant, true), bkCell(amount), bkCell(bucket ? bucketName(bucket) : "", true),
-      bkCell(p.category, true), bkCell(p.card, true), bkCell(p.source === "applepay" ? "Apple Pay" : "manual", true), bkCell(bkPerson(p), true),
+      bkCell(p.category, true), bkCell(wmIs(p) ? "" : p.card, true), bkCell(wmIs(p) ? WM_SAY : p.source === "applepay" ? "Apple Pay" : "manual", true), bkCell(bkPerson(p), true),
       p.needsReview ? "yes" : "no", bkCell(notes, true), p.excluded || !bucket ? "no" : "yes"
     ].join(","));
   }
@@ -14106,6 +14176,7 @@ V14_SCREENS.acct = { get title(){ return acPoss(acWho) + " account"; }, render: 
 //   kind "dismissed"  a held tap the person dismissed (kept 30 days, can be Put back): d_<inboxId>
 //   kind "ignored"    a tap on an Ignore card, written BEFORE its inbox item goes: i_<inboxId>
 //   kind "thrown"     a tap with an impossible amount, written BEFORE its inbox item goes: x_<inboxId>
+//   kind "msg"        a Wallet message that belongs to a tap: m_<inboxId of the tap>; kind "nopay" a message that is no payment: n_<inboxId> (v14.33, see wm)
 //   kind "gone"       a tombstone: the person deleted the purchase ap_<inboxId>, so a leftover inbox item must not bring it back: t_<inboxId>
 // Every document has at (server time); the log keeps 30 days.
 const A_LOG_DAYS = 30, A_TIMEOUT = 15000, A_RUN_MS = 120000, A_HELD_SHOW = 5, A_REMEMBER_RUN = 3, A_CARD_CAP = 30, A_BACK_DAYS = 35, A_BACK_FULL = 400, A_LOAD_MS = 30000;
@@ -14245,10 +14316,10 @@ function aTapText(ms, raw){
 function aLogRow(id, d){
   if(!d || typeof d !== "object") return null;
   const at = toDateMaybe(d.at);
-  const kind = ["dismissed", "ignored", "thrown", "gone"].includes(d.kind) ? d.kind : "";
+  const kind = ["dismissed", "ignored", "thrown", "gone", "msg", "nopay"].includes(d.kind) ? d.kind : "";
   if(!kind) return null;
   return { id, kind, itemId: aClip(d.itemId, 60), who: aClip(d.who, 20), amt: aClip(d.amt, 40), merchant: aClip(d.merchant, 80), card: aClip(d.card, 80),
-    tapRaw: aClip(d.tapRaw, 40), tapMs: Number(d.tapMs) || 0, why: aClip(d.why, 120), by: aClip(d.by, 20), atMs: at ? +at : Date.now() };
+    tapRaw: aClip(d.tapRaw, 40), tapMs: Number(d.tapMs) || 0, why: aClip(d.why, 120), by: aClip(d.by, 20), atMs: at ? +at : Date.now(), ...(kind === "msg" ? { tapId: aClip(d.tapId, 60), kept: d.kept === true, gone: d.gone === true } : {}) };
 }
 function aLogStart(){
   const email = auth.currentUser ? auth.currentUser.email : "";
@@ -14260,6 +14331,7 @@ function aLogStart(){
     aLogUnsub = onSnapshot(collection(db, "families", FAMILY_ID, "capLog"), snap => {
       aLog = snap.docs.map(x => aLogRow(x.id, x.data({ serverTimestamps: "estimate" }))).filter(Boolean);
       aLogReady = true; aLogErr = ""; cloudRender(snap);
+      if(data.purchases.some(wmIs) || aLog.some(r => r.kind === "ignored" && wmName(r.card))) aDupSoon();
     }, err => { aLogErr = String(err && err.message || err); aLogReady = true; scheduleRender(); });
   }catch(e){ aLogReady = true; }
 }
@@ -14267,7 +14339,7 @@ const aLogRecent = kind => { const cut = Date.now() - A_LOG_DAYS * 86400000; ret
 async function aWaitLog(){ for(let i = 0; i < 30 && !aLogReady; i++) await aSleep(100); }
 // Writes the log copy of a tap. Resolves true only when the server has it, so nothing leaves the inbox unrecorded.
 async function aRecord(kind, it, extra){
-  const pre = kind === "ignored" ? "i_" : kind === "dismissed" ? "d_" : "x_";
+  const pre = kind === "ignored" ? "i_" : kind === "dismissed" ? "d_" : kind === "nopay" ? "n_" : "x_";
   const ref = doc(familyCol("capLog"), pre + aSafeId(it.id));
   try{
     await withTimeout(fsSetDoc(ref, { kind, itemId: aClip(it.id, 60), who: it.who, amt: it.amt, merchant: it.merchant, card: it.card, tapRaw: it.at, tapMs: aTapMs(it.at) || 0, at: serverTimestamp(), ...(extra || {}) }), A_TIMEOUT);
@@ -14304,6 +14376,7 @@ function resolvePayCard(raw, remember){
   let cardName = String(raw ?? "").trim();
   const k = cardKey(cardName);
   if(!k || A_BLANK_CARD.has(k)) cardName = "";          // blank, symbols only or "Unknown": there is no card to remember
+  if(wmName(cardName)) return { cardName: WM_CARD, card: null, blank: false, isNew: false, saved: false };   // a Wallet message: the card is not known, and it is no card to remember
   let card = cardName ? findCard(cardName) : null, isNew = false, saved = false;
   if(cardName && !card){
     card = { name: cardName, tag: "" };                // new card: shows on the Cards screen to be tagged
@@ -14324,7 +14397,7 @@ function aCardWhy(rc){
 }
 
 // ===== Filing an Apple Pay purchase by hand (from Needs a look) =====
-const aHandNoteText = h => "From an Apple Pay tap: " + (h.merchant || "no shop name") + " · " + (h.amt || "no amount") + " · " + (h.card || "no card") + " · " + captureName(h.who) + " · " + aTapText(h.tapMs, h.at) + ".";
+const aHandNoteText = h => (wmName(h.card) ? "From a Wallet message: " : "From an Apple Pay tap: ") + (h.merchant || "no shop name") + " · " + (h.amt || "no amount") + " · " + (h.card || "no card") + " · " + captureName(h.who) + " · " + aTapText(h.tapMs, h.at) + ".";
 function aHandTapMs(h){   // the held tap's own time when it is believed (the same rule as payWhen), else 0
   const t = h && String(h.at ?? "").trim() ? aParseTap(aClip(h.at, 40)) : null, now = Date.now();
   return t && t.ms > 0 && t.ms <= now && aTapKept(t, now) ? t.ms : 0;
@@ -14461,7 +14534,7 @@ window.inboxDismiss = function(x){
   aSheetOpen({
     title: "Dismiss this payment?",
     what: (h.merchant || "(no shop name)") + " · " + (h.amt || "(no amount)"),
-    lines: [(h.card || "No card") + " · " + captureName(h.who), "Tapped " + aTapText(h.tapMs, h.at), "A copy is kept for " + A_LOG_DAYS + " days in the Apple Pay log" + (capCodes() ? ", so you can put it back." : ".")],
+    lines: [(h.card || "No card") + " · " + captureName(h.who), (wmName(h.card) ? "Came " : "Tapped ") + aTapText(h.tapMs, h.at), "A copy is kept for " + A_LOG_DAYS + " days in the Apple Pay log" + (capCodes() ? ", so you can put it back." : ".")],
     yes: "Dismiss", no: "Keep it", danger: true, busyText: "Saving a copy...",
     onYes: () => aDismissDo(id)
   });
@@ -14546,7 +14619,7 @@ const aDupTagged = p => { const c = findCard(p.card); return !!c && !!payForcedB
 // Surely one tap: same person, both from the inbox, both tap times exact and 10 seconds apart or less, same shop and amount, two different card names.
 function aDupSure(a, b){
   const ka = cardKey(a.card), kb = cardKey(b.card), who = String(a.createdBy || "");
-  return a.id !== b.id && a.via === "inbox" && b.via === "inbox" && who === b.createdBy && CAPTURE_WHO.includes(who.replace(/^inbox:/, "")) && !a.timeGuess && !b.timeGuess
+  return a.id !== b.id && !wmIs(a) && !wmIs(b) && a.via === "inbox" && b.via === "inbox" && who === b.createdBy && CAPTURE_WHO.includes(who.replace(/^inbox:/, "")) && !a.timeGuess && !b.timeGuess
     && bAmtC(a) === bAmtC(b) && bAmtC(a) > 0 && !!aDupShop(a) && aDupShop(a) === aDupShop(b) && !String(a.merchant).startsWith("TEST - ")
     && !!ka && !!kb && ka !== kb && Math.abs(dateOf(a) - dateOf(b)) <= A_DUP_MS;
 }
@@ -14564,11 +14637,14 @@ function aDupTwin(me, pool){
 
 // Files one tap: the purchase goes in and the inbox item goes out together, or nothing happens. Returns { kind, d }:
 // "new" counted, "hidden" a double of twin, "swap" counted with twin now hidden behind it, "already" filed by another phone, "gone" no longer in the inbox.
-function aFileTx(ref, itemId, make, looks, twin, pool){
+// msg: the Wallet message of this same tap that is a purchase already ({ p }), or that a person deleted ({ gone }): the tap takes its place (took).
+function aFileTx(ref, itemId, make, looks, twin, pool, msg){
   const itemRef = inboxItem(itemId), twinRef = twin && familyItem("purchases", twin.id), kidRefs = twin ? aDupKids(twin.id, pool).map(k => familyItem("purchases", k.id)) : [];
   return FSX.runTransaction(db, async tx => {
     const mine = await tx.get(ref), item = await tx.get(itemRef), t = twin ? await tx.get(twinRef) : null, kids = [];
     for(const r of kidRefs) kids.push([r, await tx.get(r)]);
+    const mr = msg && familyItem("purchases", msg.id), lr = msg && wmLinkRef(itemId), m = msg ? await tx.get(mr) : null, lk = msg ? await tx.get(lr) : null;
+    const gr = msg && msg.gone && !m.exists() ? doc(familyCol("capLog"), "t_" + aSafeId(msg.key)) : null, g = gr ? await tx.get(gr) : null;   // one deleted payment answers for one tap: its tombstone keeps which
     if(mine.exists()){ if(item.exists()) tx.delete(itemRef); return { kind: "already", d: mine.data() }; }
     if(!item.exists()) return { kind: "gone" };
     const T = t && t.exists() ? { ...t.data(), id: twin.id } : null;     // the other copy as it is on the server right now
@@ -14584,9 +14660,23 @@ function aFileTx(ref, itemId, make, looks, twin, pool){
         delete d.checkWhy;
       }
     }else d = make(looks(twin && !T ? twin.id : ""));                    // the other copy was deleted meanwhile: nothing left to compare with
+    let took = false;
+    if(msg && kind === "new" && !lk.exists() && (m.exists() || (gr && !(g.exists() && g.data().tapId)))){
+      took = true;
+      if(m.exists()){
+        const M = { ...m.data(), _id: msg.key }, up = wmInto(d, M);
+        if(up){ Object.assign(d, up.set); up.drop.forEach(k => delete d[k]); }
+        if(!M.excluded && mnTs(M.createdAt)) d.createdAt = M.createdAt;   // counted since then: a balance check made in between knew about it
+        tx.delete(mr); tx.set(lr, wmRow(msg.key, itemId, wmRowOf(M)));
+      }else{                                                             // a person deleted this payment: the late tap is in the list, but not counted
+        Object.assign(d, { excluded: true, excludedAt: serverTimestamp(), needsReview: false }); delete d.checkWhy; delete d.possibleRepeat;
+        tx.set(lr, { ...wmRow(msg.key, itemId, { who: msg.who, amt: money(d.amount), merchant: d.merchant, ms: msg.spans[0][0] }), why: "You deleted this payment, so its tap is not counted.", gone: true });
+        tx.set(gr, { kind: "gone", itemId: msg.key, at: serverTimestamp(), ...(g.exists() ? g.data() : {}), tapId: itemId });
+      }
+    }
     tx.set(ref, d);
     tx.delete(itemRef);
-    return { kind, d };
+    return { kind, d, took };
   });
 }
 
@@ -14637,7 +14727,7 @@ function aDupLateEdit(p, q){
   const t = k => { const d = toDateMaybe(p[k]); return d ? d.getTime() : 0; }, says = x => [bAmtC(x), x.bucket, x.category, x.merchant, localDateValue(new Date(dateOf(x)))].join("|");
   return aDupHid(p) && p.dupBy === "auto" && t("dupAt") > 0 && t("updatedAt") > t("dupAt") && !(t("excludedAt") > t("dupAt")) && !q.excluded && says(p) !== says(q);
 }
-function aDupSoon(){ clearTimeout(aDupTimer); aDupTimer = setTimeout(() => { aDupSettle().catch(() => {}); }, 900); }
+function aDupSoon(){ clearTimeout(aDupTimer); aDupTimer = setTimeout(() => { wmSettle().catch(() => {}).then(aDupSettle).catch(() => {}); }, 900); }
 async function aDupSettle(){
   if(aDupBusy || !canDrain() || navigator.onLine === false) return;
   aDupBusy = true;
@@ -14697,6 +14787,354 @@ function aDupRelease(id){
   return { undo: () => { put(first, { excluded: true, dupBack: false, dupKeep: false }); rest.forEach(k => put(k, { dupOf: id })); } };
 }
 
+// ===== Wallet messages (names start with wm) =====
+// An iPhone on iOS 27 can also send what the Wallet message says (shop and amount, never the card), with the fixed words "Wallet message" as the card.
+// That is a payment SEEN, not a tap. A shop tap sends both, an online payment only the message. So:
+//   - a message that belongs to a tap is not a purchase: its inbox item goes, and capLog keeps { kind:"msg" } as m_<inbox id of the tap>. One document per tap,
+//     written in a transaction, so a tap can only ever answer for one message, whichever phone is first;
+//   - a message with no tap waits a few minutes, then it is a purchase in Spending (msgAt, msgC, msgB: the time, cents and budget it came with);
+//   - a tap that turns up later takes the place of that purchase, with whatever a person changed on it (wmInto);
+//   - a message that is no payment is only noted: { kind:"nopay" } as n_<inbox id>.
+// A phone on v14.32 files a message like a tap from a new card. wmSettle puts that right.
+var WM_CARD = "Wallet message", WM_SAY = "Online or no tap";
+var WM_WAIT = 3 * 60000, WM_NEAR = 12 * 3600000, WM_FAR = 48 * 3600000;
+var WM_SURE = 25 * 86400000;                                     // older than this nothing is matched: the log only keeps 30 days, so "this tap has its message" may be forgotten
+var wmBusy = false, wmWaiting = 0, wmCardSeen = false;
+const WM_CODES = "AUD|USD|EUR|GBP|NZD|ZAR|JPY|SGD|CAD|HKD|CHF|INR|THB|IDR|FJD|KRW|CNY";
+const WM_MONEY = new RegExp("^(?:(?:" + WM_CODES + "|A|AU|US|NZ|CA|HK|S|C|R)\\s?)?\\p{Sc}?\\s?\\d[\\d.,]*\\s?(?:" + WM_CODES + "|\\p{Sc})?$", "iu");
+function wmName(v){ return typeof v === "string" && v.length < 40 && /^\W*wallet\s*(message|notification)s?\W*$/i.test(v); }
+function wmIs(p){ return !!p && wmName(p.card); }
+const wmTouched = p => !!(p.updatedBy || p.by || p.via === "hand" || p.bcPart || p.fuelKeep || p.dupKeep || (p.excluded && !p.dupOf));   // a person did something with it
+const wmCents = n => Math.round(Number(n) * 100);
+
+// What the message says. -> { n, amt } a payment | { hold } shown under Needs a look | { skip } not a payment, only noted in the log
+function wmRead(it){
+  const body = String(it.amt || "").replace(/[\u200b-\u200f\u202a-\u202e\u2060-\u2069]/g, "").replace(/\s+/g, " ").trim(), shop = String(it.merchant || "");
+  if(/\b(declined|unsuccessful|not approved|payment failed)\b/i.test(body + " " + shop)) return { skip: "Declined, so nothing was paid." };
+  const core = body.replace(/\b(refund(ed)?|credit(ed)?|returned|reversed|reversal|cr)\b/gi, "").replace(/[−–]/g, "-").replace(/^[\s:()+-]+|[\s:()+.,-]+$/g, "");
+  if(!WM_MONEY.test(core) || !(/\p{Sc}|[a-z]/iu.test(core) || /[.,]\d\d$/.test(core))) return /\p{Sc}\s?\d/u.test(body) ? { hold: "Not sure this is a payment", amt: body } : { skip: "Not a payment." };
+  const back = /\b(refund(ed)?|credit(ed)?|returned|reversed|reversal)\b/i.test(body) || /\b(refund(ed)?|returned(?!\s*(&|and\b))|reversed|reversal|cancell?ed)\b/i.test(shop) || /^[(\s]*\+/.test(body) || payAmountRead(body).n < 0, a = payAmountRead(core);
+  if(a.unclear || isNaN(a.n)) return { hold: "The amount isn't clear", amt: core };
+  if(a.n === 0) return { skip: "The amount was zero." };
+  if(back) return { hold: "It looks like a refund", amt: "-" + core };                 // never taken off by itself: a person says so
+  if(payAmountIsForeign(core)) return { hold: "Not in Australian dollars", amt: core };
+  if(aBlankShop(shop)) return { hold: "No shop name came with it", amt: core, n: a.n };
+  return { n: a.n, amt: core };
+}
+
+// ----- is it the same payment?
+// The shop: the same words, one name inside the other, or one cut short. Words that many shops share do not count on their own.
+const WM_PROC = new Set(["sq", "sp", "zlr", "ls", "tst", "smp", "square", "paypal"]);
+const WM_COMMON = new Set("the a and of for my au aus australia australian sydney melbourne brisbane perth adelaide canberra hobart darwin gold coast north south east west city shop store online parking cafe coffee payment pay group co com www hotel market fuel bar kitchen centre center".split(" "));
+const wmWords = s => merchantWords(s).filter(w => !WM_PROC.has(w));
+function wmShop(a, b){
+  const x = wmWords(a), y = wmWords(b), j = x.join(" "), k = y.join(" ");
+  if(!j || !k) return !!String(a || "").trim() && String(a).trim().toLowerCase() === String(b || "").trim().toLowerCase();
+  if(j === k || x.join("") === y.join("")) return true;
+  const [s, l] = x.length <= y.length ? [x, y] : [y, x], own = s.some(w => w.length > 2 && !WM_COMMON.has(w));
+  return own && (s.every(w => l.includes(w)) || (Math.min(j.length, k.length) >= 6 && (j.startsWith(k) || k.startsWith(j))));
+}
+// The time as the phone sent it, also when its clock is wrong: both shortcuts run on the same phone, so the two are wrong by the same amount.
+function wmMs(raw, else_){ const t = raw ? aParseTap(aClip(raw, 40)) : null; return t && !t.dateOnly ? t.ms : else_; }
+const wmAt = p => Number(p.msgAt) || wmMs(p.tapAt, dateOf(p));
+const wmGap = (t, ms) => Math.min(...t.spans.map(([a, b]) => ms < a ? a - ms : ms > b ? ms - b : 0));
+// x: { who, cents, raw, shop, blank, foreign, ms }. t: something it may be the same payment as.
+function wmFit(t, x, reach){
+  if(t.who !== x.who) return false;
+  const same = (Number.isFinite(x.cents) && t.cents.has(x.cents)) || (x.raw && t.raw === x.raw) || (x.foreign && t.hand);
+  return same && (x.blank || t.blank ? wmGap(t, x.ms) <= 10 * 60000 : t.shops.some(s => wmShop(s, x.shop)) && wmGap(t, x.ms) <= reach);
+}
+// The nearest one that is still free. One from before the message goes first: a message is often late, a tap hardly ever.
+function wmPick(list, x, taken, reach){
+  const far = t => wmGap(t, x.ms) + (t.spans.every(([a]) => a > x.ms + 5 * 60000) ? WM_NEAR : 0);
+  return list.filter(t => !taken.has(t.key) && wmFit(t, x, reach)).sort((a, b) => far(a) - far(b))[0] || null;
+}
+const wmWhoOf = p => { const c = String(p.createdBy || ""); return c.startsWith("inbox:") ? c.slice(6) : String(p.by || ""); };
+// One purchase as something to compare with. edits: its history lines, so the amount and the day it came with still count after a person changed them.
+function wmTrace(id, p, edits, more){
+  const t = { key: String(id).slice(3), id, who: wmWhoOf(p), cents: new Set([bAmtC(p)]), shops: [p.tapShop, p.merchant].filter(Boolean), blank: !p.tapShop && p.merchant === "Apple Pay", spans: [[wmAt(p), wmAt(p)]], hand: p.via === "hand", ...more };
+  if(Number.isFinite(p.msgC)) t.cents.add(p.msgC);
+  for(const L of edits || []){
+    if(L.before && typeof L.before.amount === "number") t.cents.add(wmCents(L.before.amount));
+    const d = L.before && typeof L.before.date === "string" && L.before.date.match(/^(\d{4})-(\d\d)-(\d\d)/);
+    if(d){ const a = +new Date(+d[1], d[2] - 1, +d[3]); t.spans.push([a, a + OL_DAY]); }
+  }
+  return t;
+}
+const wmRowTrace = (r, more) => ({ key: r.itemId, who: r.who, cents: new Set([wmCents(payAmountRead(r.amt).n)]), raw: String(r.amt || "").replace(/\s/g, ""), shops: [r.merchant].filter(Boolean), spans: [[r.tapMs || r.atMs, r.tapMs || r.atMs]], row: r.kind, ...more });
+// Everything that a message can be the same payment as (msgs false), or that a tap can be the same payment as (msgs true): purchases, and the deleted ones from the history.
+function wmTraces(pool, lines, msgs){
+  const out = [], edits = new Map(), cut = Date.now() - (A_BACK_DAYS + 5) * OL_DAY, have = new Set(pool.map(p => p.id)), parts = new Map(pool.filter(wmIs).map(p => [p.id, p]));
+  const mine = p => wmIs(p) === msgs && (p.via === "inbox" || p.via === "hand") && !String(p.merchant).startsWith("TEST - ");
+  const day = p => { const c = toDateMaybe(p.createdAt); return Math.max(dateOf(p), c ? +c : 0); };
+  for(const L of lines) if(L.col === "purchases" && L.docId.startsWith("ap_") && L.kind === "edit") edits.set(L.docId, (edits.get(L.docId) || []).concat(L));
+  for(const p of pool){
+    if(!String(p.id).startsWith("ap_") || !mine(p) || day(p) < cut || (aDupHid(p) && !parts.has(p.dupOf) && !msgs)) continue;   // a hidden double of a tap is that tap
+    out.push(wmTrace(p.id, p, edits.get(p.id), { p }));
+  }
+  const seen = new Set();
+  for(const L of lines){
+    if(L.col !== "purchases" || L.kind !== "delete" || !L.docId.startsWith("ap_") || have.has(L.docId) || seen.has(L.docId) || !L.before) continue;
+    seen.add(L.docId);
+    if(mine(L.before) && !aDupHid(L.before)) out.push(wmTrace(L.docId, L.before, edits.get(L.docId), { gone: L.at }));
+  }
+  if(!msgs) for(const r of aLog) if((r.kind === "ignored" || r.kind === "dismissed") && r.itemId && !wmName(r.card) && !have.has("ap_" + r.itemId)) out.push(wmRowTrace(r));
+  return out;
+}
+const wmLinks = () => new Map(aLog.filter(r => r.kind === "msg").map(r => [r.tapId, r]));       // tap -> its message
+const wmUsed = pool => pool.some(wmIs) || aLog.some(r => r.kind === "msg" || r.kind === "nopay") || wh.log.some(L => wmIs(L.before));  // a family that never sent a message: nothing here does anything
+// The history since `from`, asked from the cloud (what was deleted or changed, by a phone on any version). null: no answer.
+async function wmLines(from){
+  try{
+    const s = await withTimeout(getDocsFromServer(FSX.query(familyCol("changes"), FSX.where("at", ">=", new Date(from)), FSX.orderBy("at", "desc"), FSX.limit(500))), A_TIMEOUT);
+    return s.docs.map(d => whReadLine({ ...(d.data({ serverTimestamps: "estimate" }) || {}), id: d.id })).filter(Boolean);
+  }catch(e){ return null; }
+}
+
+// ----- the purchase a message makes when no tap belongs to it. Always Spending: nobody can know the card. The shop only picks the category.
+// m: { id, who, shop, amount, when, ms }. No CHECK for "new card" or "not sure of the category": only when something is really in doubt.
+function wmDoc(m, pool, older, taps, taken){
+  const r = classifyPay(m.shop, older.length ? pool.concat(older) : pool, "spending"), sent = payShopKey(m.shop), c = wmCents(m.amount), why = [], refId = "ap_" + m.id;
+  const x = { who: m.who, cents: c, shop: m.shop, ms: m.ms }, on = p => aTapText(dateOf(p));
+  let twice = false, hand = "";
+  if(m.when.review) why.push(m.when.why.replace(/^Tapped/, "Paid").replace("The tap time", "The time").replace("No tap time", "No time").replace("The tap was", "It was"));
+  const old = wmPick(taps.filter(t => t.p && !t.p.excluded), x, taken, WM_FAR), side = taps.find(t => t.p && !t.p.excluded && !taken.has(t.key) && t.who === m.who && t.cents.has(c) && wmGap(t, m.ms) < A_LOOSE_MS);
+  const used = new Set(pool.filter(p => p.id !== refId).map(p => p.msgHand).filter(Boolean)), typed = p => !used.has(p.id) && !p.msgTwin && wmTyped(p) && bAmtC(p) === c;
+  const day = localDateValue(new Date(m.when.ms)), own = pool.filter(p => typed(p) && Math.abs(dateOf(p) - m.when.ms) < 3.5 * OL_DAY && (wmShop(p.merchant, m.shop) || localDateValue(new Date(dateOf(p))) === day)).sort((a, b) => wmShop(b.merchant, m.shop) - wmShop(a.merchant, m.shop) || Math.abs(dateOf(a) - m.when.ms) - Math.abs(dateOf(b) - m.when.ms))[0];
+  if(own){ twice = true; hand = own.id; why.push("You may have added this already: " + aClip(own.merchant || "a purchase", 40) + " " + money(own.amount) + "."); }
+  else if(pool.some(p => p.id !== refId && looksLikeRepeat(p, m.amount, r.merchant, sent, m.when.ms))){ twice = true; why.push(A_TWICE); }
+  else if(old || side){ const p = (old || side).p; twice = true; why.push("It may be your tap at " + aClip(p.merchant || "a shop", 40) + ", " + on(p) + "."); }
+  if(m.amount > 1000) why.push("Over " + money(1000) + ", please check it.");
+  const food = r.needsReview && shopRule(m.shop, b => b === "food");
+  if(food && !why.length) why.push("This shop looks like Food. If it is, tap the pencil and pick Food.");
+  const d = applePayDoc(r, m.amount, m.when.ms, WM_CARD, null, why.length > 0, "inbox:" + m.who, aClip(why.join(" "), 240));
+  Object.assign(d, { via: "inbox", tapShop: sent, msgAt: m.ms, msgC: c, msgB: d.bucket });
+  if(twice) d.possibleRepeat = true;
+  if(hand) d.msgHand = hand;
+  if(!m.when.exact) d.timeGuess = true;
+  if(m.when.raw && (m.when.review || !m.when.exact)) d.tapAt = m.when.raw;
+  return d;
+}
+
+// ----- the tap takes the place of the message's purchase M. Gives what the tap's purchase gets from it: { set, drop }, or null for nothing.
+// What a person changed on M stays: amount, shop, day, left out, moved. The tap brings the card, and with it Food, Spending or Main account when nobody chose one.
+function wmInto(T, M){
+  const set = {}, drop = [], take = (...k) => { for(const f of k) if(M[f] !== undefined) set[f] = M[f]; };
+  if(T.excluded && T.dupOf === "ap_" + M._id){ set.excluded = false; drop.push("dupOf", "dupAt", "dupBy", "dupBack"); }   // a v14.32 phone hid the tap behind the message
+  if(aDupHid(M)){ /* hidden as the tap's own double: nothing to keep */ }
+  else if(wmTouched(M) && !T.updatedBy){
+    const moved = cleanPurchaseBucket(M) !== (M.msgB || "spending");
+    const old = !Number.isFinite(M.msgC) && !!M.updatedBy;               // changed on a v14.32 phone: what it came with was not kept, so what the person left there counts
+    if(old || bAmtC(M) !== (Number.isFinite(M.msgC) ? M.msgC : bAmtC(M)) || M.via === "hand") take("amount");
+    if(payShopKey(M.merchant) !== M.tapShop) take("merchant");
+    if(M.updatedBy && (old ? localDateValue(new Date(dateOf(M))) !== localDateValue(new Date(dateOf(T))) && Math.abs(dateOf(M) - dateOf(T)) > WM_NEAR : !(Math.abs(dateOf(M) - (Number(M.msgAt) || dateOf(M))) < 60000))) take("date");
+    if(moved){ take("bucket", "account", "category", "mnFrom"); if(M.account === undefined && T.account !== undefined) drop.push("account"); }
+    else if(cleanPurchaseBucket(M) === cleanPurchaseBucket(T)) take("category");
+    take("excluded", "excludedBy", "excludedAt", "by", "bcPart", "bcPartC", "fuelKeep", "note", "notes", "updatedBy", "updatedAt", "possibleRepeat");
+    set.needsReview = !!M.needsReview; set.checkWhy = M.needsReview ? M.checkWhy || "" : "";
+  }else if(M.msgHand && M.possibleRepeat && M.needsReview && !T.updatedBy) take("possibleRepeat", "needsReview", "checkWhy");   // the question about the one typed in by hand stays
+  return Object.keys(set).length || drop.length ? { set, drop } : null;
+}
+const wmRow = (itemId, tapId, r) => ({ kind: "msg", itemId, tapId, who: r.who, amt: aClip(r.amt, 40), merchant: aClip(r.merchant, 80), card: WM_CARD, tapRaw: aClip(r.at, 40), tapMs: r.ms || 0, why: r.why || "", at: serverTimestamp() });
+const wmLinkRef = tapId => doc(familyCol("capLog"), "m_" + aSafeId(tapId));
+const wmRowOf = p => ({ who: wmWhoOf(p), amt: money(Number.isFinite(p.msgC) ? p.msgC / 100 : p.amount), merchant: p.merchant, at: "", ms: wmAt(p) });
+// The message (still in the inbox, or a purchase already) belongs to the tap t. All of it, or nothing.
+// "done" | "kept" (a person changed the purchase and the tap itself does not count: the person's word stays) | "taken" by another message | "stale" (that tap is gone) | "gone"
+function wmTakeTx(msgId, row, t, unmark){
+  const lr = wmLinkRef(t.key), ir = inboxItem(msgId), mr = familyItem("purchases", "ap_" + msgId), tr = t.p ? familyItem("purchases", t.id) : null;
+  return withTimeout(FSX.runTransaction(db, async tx => {
+    const l = await tx.get(lr), i = await tx.get(ir), m = await tx.get(mr), s = tr ? await tx.get(tr) : null;
+    if(l.exists() && l.data().itemId !== msgId) return "taken";
+    if(!i.exists() && !m.exists()) return "gone";
+    if(tr && !s.exists()) return "stale";
+    const M = m.exists() ? { ...m.data(), _id: msgId } : null, keep = !!M && !tr && !aDupHid(M) && wmTouched(M), T = s && s.data(), born = M && !M.excluded ? mnTs(M.createdAt) : 0;
+    let more = null;
+    if(M && T && !!M.excluded !== !!T.excluded && !aDupHid(M) && !aDupHid(T)){      // both were in the list and a person left out one of them: a double was taken away, the payment still counts
+      const [x, o] = M.excluded ? [M, T] : [T, M];
+      if(mnTs(x.excludedAt) > mnTs(o.createdAt)){
+        if(x === M) for(const k of ["excluded", "excludedBy", "excludedAt"]) delete M[k];
+        else more = { set: { excluded: false }, drop: ["excludedBy", "excludedAt"] };
+      }
+    }
+    let up = M && T ? wmInto(T, M) : null;
+    if(T && born && born < mnTs(T.createdAt)) more = { set: { ...(more ? more.set : {}), createdAt: M.createdAt }, drop: more ? more.drop : [] };   // counted since then, see aFileTx
+    if(more) up = { set: { ...(up ? up.set : {}), ...more.set }, drop: [...(up ? up.drop : []), ...more.drop] };
+    if(T && !T.updatedBy && t.blank && !aBlankShop(row.merchant) && !(up && up.set.merchant)) up = { set: { ...(up ? up.set : {}), merchant: tidyMerchant(row.merchant), tapShop: payShopKey(row.merchant) }, drop: up ? up.drop : [] };   // the tap came without a shop name
+    if(unmark && T && !T.updatedBy && T.possibleRepeat && T.needsReview && !(up && up.set.possibleRepeat)) up = { set: { ...(up ? up.set : {}), ...unmark }, drop: [...(up ? up.drop : []), "possibleRepeat"] };
+    if(up) tx.update(tr, { ...up.set, ...Object.fromEntries(up.drop.map(k => [k, FSX.deleteField()])) });
+    tx.set(lr, { ...wmRow(msgId, t.key, row), ...(keep ? { kept: true } : {}) });
+    if(i.exists()) tx.delete(ir);
+    if(M && !keep) tx.delete(mr);
+    return keep ? "kept" : "done";
+  }), A_TIMEOUT);
+}
+const wmWhy = t => t.gone ? "You deleted this payment." : t.row === "ignored" ? "Paid with a card set to Ignore." : t.row === "dismissed" ? "You dismissed this payment." : t.row === "held" ? "The tap is under Needs a look." : "";
+
+// ----- the messages of one run of drainInbox, after its taps. c: { pool, older, held, ignored, stuck, lines, run, now, late }
+async function wmRun(msgs, c){
+  wmWaiting = 0;
+  if(!msgs.length) return;
+  const { run, pool, now } = c, taken = new Set(wmLinks().keys());
+  let lines = c.lines || wh.log, asked = !!c.lines, list = null;
+  const all = () => list || (list = wmTraces(pool, lines, false).concat(c.held.filter(h => !wmName(h.card)).map(h => wmRowTrace({ ...h, itemId: h.id, kind: "held" })), c.ignored.map(h => wmRowTrace({ ...h, itemId: h.id, kind: "ignored" })), c.stuck.map(h => wmRowTrace({ ...h, itemId: h.id }, { stuck: true }))));
+  for(const it of msgs){
+    if(c.late()){ run.failed++; continue; }
+    try{
+      const when = payWhen(it.at, now), r = wmRead(it), ms = wmMs(it.at, when.ms);
+      if(!olCovers(when.ms - WM_FAR)){ run.failed++; continue; }
+      if(r.skip){
+        if(!(await aRecord("nopay", it, { why: r.skip }))){ run.failed++; continue; }
+        await removeInboxItem(it.id); continue;
+      }
+      if(r.n >= 100000){
+        if(!(await aRecord("thrown", it, { why: "Impossible amount" }))){ run.failed++; continue; }
+        await removeInboxItem(it.id); run.rejected++; continue;
+      }
+      const x = { who: it.who, cents: wmCents(payAmountRead(r.amt).n), raw: r.hold ? String(r.amt).replace(/\s/g, "") : "", foreign: payAmountIsForeign(r.amt), shop: it.merchant, blank: aBlankShop(it.merchant), ms };
+      if(x.foreign) x.cents = NaN;                                          // 20 US dollars is not 20 dollars
+      const fresh = when.exact && now - ms < WM_WAIT;
+      let done = false;
+      for(let n = 0; n < 6 && !done; n++){
+        let t = Math.min(ms, when.ms) < now - WM_SURE ? null : wmPick(all(), x, taken, WM_NEAR);
+        if(!t && fresh) break;
+        if(!t && !asked){                                                   // before it counts on its own: was its tap deleted or changed?
+          const got = await wmLines(when.ms - WM_FAR);
+          if(!got) throw new Error("no history");
+          asked = true; lines = got; list = null; continue;
+        }
+        if(!t) break;
+        if(t.stuck){ wmWaiting++; done = true; break; }                     // its tap is not filed yet: next run
+        const res = await wmTakeTx(it.id, { ...it, ms, why: wmWhy(t) }, t);
+        if(res === "stale"){ list = all().filter(o => o !== t); continue; }
+        taken.add(t.key);
+        done = res !== "taken";
+      }
+      if(done) continue;
+      if(fresh){ wmWaiting++; continue; }                                   // its tap may be a moment behind it
+      if(r.hold){ c.held.push({ ...it, amt: r.amt, why: r.hold }); continue; }
+      const ref = familyItem("purchases", "ap_" + it.id), d = wmDoc({ id: it.id, who: it.who, shop: it.merchant, amount: r.n, when, ms }, pool, c.older, all(), taken);
+      const res = await withTimeout(aFileTx(ref, it.id, () => d, () => false, null, pool), A_TIMEOUT);
+      if(res.kind === "gone"){ run.gone++; continue; }
+      const at = pool.findIndex(p => p.id === "ap_" + it.id); if(at >= 0) pool.splice(at, 1);
+      pool.push({ ...res.d, id: "ap_" + it.id });
+      if(res.kind === "already"){ run.already++; continue; }
+      const { createdAt: _c, ...saved } = d;
+      run.filed.push({ id: it.id, who: it.who, amount: r.n, merchant: d.merchant, bucket: d.bucket, category: d.category, test: false, msg: true, ref, refId: "ap_" + it.id, saved, why: d.checkWhy || "" });
+    }catch(e){ run.failed++; }
+  }
+  run.wait = wmWaiting;
+}
+// A tap that is about to be filed: the message's purchase it replaces ({ p }), or one that a person deleted ({ gone }), or null.
+// done: the messages that a tap of this same run has used already (the log is a moment behind).
+function wmForTap(it, amount, when, pool, lines, done){
+  const taken = new Set([...done].concat(aLog.filter(r => r.kind === "msg").map(r => r.itemId)));
+  return wmPick(wmTraces(pool, lines, true), { who: it.who, cents: wmCents(amount), shop: it.merchant, blank: aBlankShop(it.merchant), ms: wmMs(it.at, when.ms) }, taken, WM_NEAR);
+}
+
+// ----- putting right what other phones did: a tap and its message both filed (two phones at once, or v14.32), a message filed as a tap from a new card
+async function wmSettle(){
+  if(wmBusy || !canDrain() || !aLogReady || inboxBusy || navigator.onLine === false || typeof FSX.runTransaction !== "function") return;
+  wmBusy = true;
+  try{
+    if(wmCardSeen) await wmCards();
+    for(const r of aLog.filter(r => r.kind === "ignored" && wmName(r.card)).slice(0, 20)) await wmRefile(r).catch(() => {});
+    const all = data.purchases, cut = Date.now() - WM_SURE, ms = all.filter(p => wmIs(p) && String(p.id).startsWith("ap_"));
+    if(!ms.length) return;
+    const links = wmLinks(), byMsg = new Map([...links.values()].map(r => [r.itemId, r])), taken = new Set(links.keys());
+    let taps = null;
+    for(const p of ms.sort((a, b) => dateOf(a) - dateOf(b))){
+      const id = p.id.slice(3), made = mnTs(p.createdAt) || Date.now(), l = byMsg.get(id);
+      if(l){ if(l.gone || (!l.kept && !wmTouched(p))) await wmDropTx(id, l.tapId).catch(() => {}); continue; }     // answered before, and back again (put back by a person, or from an old copy)
+      if(Math.min(dateOf(p), made, wmAt(p)) < cut || !olCovers(dateOf(p) - WM_FAR)) continue;
+      if(!taps) taps = wmTraces(all, wh.log, false);
+      const first = Number.isFinite(p.msgC) || !p.updatedBy ? null : wh.log.filter(L => L.col === "purchases" && L.docId === p.id && L.kind === "edit" && L.before && typeof L.before.amount === "number").pop();   // the oldest change: what it came with
+      const x = { who: wmWhoOf(p), cents: Number.isFinite(p.msgC) ? p.msgC : first ? wmCents(first.before.amount) : bAmtC(p), shop: p.tapShop || p.merchant, blank: false, ms: !p.msgAt && !p.tapAt && p.updatedBy && Math.abs(dateOf(p) - made) > WM_NEAR ? made : wmAt(p) };   // its day was changed on a v14.32 phone: when it was filed is the nearest thing known
+      const t = wmPick(taps.filter(t => !(t.gone && t.gone >= made)), x, taken, WM_NEAR);              // a tap deleted while this one was in the list: this is the one that was kept
+      if(t){
+        const alike = t.p && all.some(o => o !== p && o !== t.p && !o.excluded && looksLikeRepeat(o, Number(t.p.amount), t.p.merchant, t.p.tapShop || "", dateOf(t.p)));
+        const res = await wmTakeTx(id, { ...wmRowOf(p), why: wmWhy(t) }, t, t.p && !alike ? aDupUnmark(t.p, p.id) : null).catch(() => "");
+        if(res && res !== "stale") taken.add(t.key);
+        if(res === "done") olFix(p.id, null);
+        if(res) continue;
+      }
+      if(!p.msgAt && p.via === "inbox" && !wmTouched(p) && !aDupHid(p)) await wmAdoptTx(p, all, taps, taken).catch(() => {});
+    }
+    const typed = all.filter(p => wmTyped(p) && p.possibleRepeat === undefined && !p.excluded && !p.updatedBy && mnTs(p.createdAt) > cut);
+    if(typed.length) for(const m of ms) await wmTypedTx(m, all, typed).catch(() => {});
+  } finally { wmBusy = false; }
+}
+// Typed in by hand AFTER its message was filed: the typed one is marked REPEAT?, once. Both stay until a person decides.
+const wmTyped = p => p.source !== "balance" && p.via !== "inbox" && p.via !== "hand" && !wmIs(p) && !aDupHid(p);
+async function wmTypedTx(m, all, typed){
+  const made = mnTs(m.createdAt), c = [bAmtC(m), m.msgC], free = p => wmTyped(p) && !p.excluded && p.possibleRepeat === undefined && !p.needsReview && !p.updatedBy && !p.msgTwin && c.includes(bAmtC(p));
+  if(m.excluded || m.msgHand || !made || made < Date.now() - WM_SURE) return;
+  const p = typed.filter(p => free(p) && mnTs(p.createdAt) > made && Math.abs(dateOf(p) - dateOf(m)) < 3.5 * OL_DAY && wmShop(p.merchant, m.merchant)).sort((a, b) => mnTs(a.createdAt) - mnTs(b.createdAt))[0];
+  if(!p || all.some(o => o.msgTwin === m.id)) return;
+  const pr = familyItem("purchases", p.id), mr = familyItem("purchases", m.id);
+  await withTimeout(FSX.runTransaction(db, async tx => {
+    const s = await tx.get(pr), o = await tx.get(mr);
+    if(!s.exists() || !o.exists() || o.data().excluded || !free(s.data())) return;
+    tx.update(pr, { possibleRepeat: true, needsReview: true, msgTwin: m.id, checkWhy: "It may be in your list already: " + aClip(m.merchant || "a purchase", 40) + " " + money(m.amount) + ", from a Wallet message." });
+  }), A_TIMEOUT);
+}
+// A message's purchase that is back while its tap has answered for it. Exactly one of the two may count, and never none:
+// - deleted by a person, its tap came in as "not counted", and then the person put it back: the tap counts again, with what was changed on this one;
+// - else (an old copy): it goes when its tap is there, and it stays when the tap is gone.
+function wmDropTx(msgId, tapId){
+  const lr = wmLinkRef(tapId), mr = familyItem("purchases", "ap_" + msgId), tr = familyItem("purchases", "ap_" + tapId);
+  return withTimeout(FSX.runTransaction(db, async tx => {
+    const l = await tx.get(lr), m = await tx.get(mr), t = await tx.get(tr);
+    if(!l.exists() || l.data().itemId !== msgId || !m.exists()) return;
+    const L = l.data(), M = { ...m.data(), _id: msgId }, T = t.exists() ? t.data() : null;
+    if(L.gone !== true){ if(!wmTouched(M) && (T || L.why)) tx.delete(mr); return; }      // why: its tap was on an Ignore card, dismissed or deleted
+    if(!T) return;
+    if(T.excluded){
+      const up = wmInto(T, M) || { set: {}, drop: [] };
+      if(!M.excluded){ up.set.excluded = false; up.drop.push("excludedAt", "excludedBy"); }
+      tx.update(tr, { ...up.set, ...Object.fromEntries(up.drop.map(k => [k, FSX.deleteField()])) });
+    }
+    tx.update(lr, { gone: false, why: "" });
+    tx.delete(mr);
+  }), A_TIMEOUT);
+}
+// A message that a v14.32 phone filed: the same purchase as this phone would have made of it.
+function wmAdoptTx(p, all, taps, taken){
+  const ref = familyItem("purchases", p.id), raw = p.tapAt || "", made = mnTs(p.createdAt) || Date.now();
+  return withTimeout(FSX.runTransaction(db, async tx => {
+    const s = await tx.get(ref);
+    if(!s.exists()) return;
+    const q = { ...s.data(), id: p.id };
+    if(q.msgAt || wmTouched(q) || q.excluded || !(Number(q.amount) > 0)) return;
+    const when = raw ? payWhen(raw, made) : { ms: dateOf(q), exact: !q.timeGuess, review: false, raw: "" };
+    const d = wmDoc({ id: p.id.slice(3), who: wmWhoOf(q), shop: q.tapShop && payShopKey(q.merchant) !== q.tapShop ? q.tapShop : q.merchant, amount: Number(q.amount), when: { ...when, ms: dateOf(q) }, ms: wmAt(q) }, all.filter(o => o.id !== p.id), olHist().filter(o => o.id !== p.id && !all.includes(o)), taps, taken);
+    const up = { bucket: d.bucket, category: d.category, merchant: q.merchant, card: WM_CARD, needsReview: d.needsReview, checkWhy: d.checkWhy || "", msgAt: d.msgAt, msgC: d.msgC, msgB: d.msgB };
+    if(d.possibleRepeat) up.possibleRepeat = true; else if("possibleRepeat" in q) up.possibleRepeat = FSX.deleteField();
+    if(d.msgHand) up.msgHand = d.msgHand;
+    if("account" in q) up.account = FSX.deleteField();
+    tx.update(ref, up);
+  }), A_TIMEOUT);
+}
+// The words "Wallet message" are not a card: a v14.32 phone puts them in the Cards list.
+async function wmCards(){
+  await withTimeout(FSX.runTransaction(db, async tx => {
+    const s = await tx.get(cardsDoc()), list = s.exists() && Array.isArray(s.data().list) ? s.data().list : [];
+    if(list.some(c => c && wmName(c.name))) tx.set(cardsDoc(), { list: list.filter(c => !(c && wmName(c.name))) }, { merge: true });
+  }), A_TIMEOUT).then(() => { wmCardSeen = false; }, () => {});
+}
+// Set to Ignore as a "card" on a v14.32 phone: the messages it threw out go back in the inbox and are looked at properly.
+async function wmRefile(r){
+  const codes = capCodes();
+  if(!codes || !CAPTURE_WHO.includes(r.who) || wmCardSeen) return;
+  const lr = doc(familyCol("capLog"), r.id), ir = inboxItem(r.itemId), pr = familyItem("purchases", "ap_" + r.itemId);
+  await withTimeout(FSX.runTransaction(db, async tx => {
+    const l = await tx.get(lr), p = await tx.get(pr);
+    if(!l.exists()) return;
+    if(!p.exists()) tx.set(ir, { k: codes[r.who], who: r.who, amt: r.amt, merchant: r.merchant, card: WM_CARD, at: r.tapRaw, src: "putback" });
+    tx.delete(lr);
+  }), A_TIMEOUT);
+}
+window.wmForTest = { read: wmRead, shop: wmShop, settle: wmSettle, traces: () => wmTraces(data.purchases, wh.log, false) };   // for tests
+
 // ----- new card names seen in a run: only one that a counted purchase uses is added to the Cards list
 function aNewCards(list, filed){
   for(const c of list){
@@ -14717,7 +15155,7 @@ const aDupPairKey = (a, b) => [a.id, b.id].sort().join("|");
 function aDupFind(from){
   const m = aDupMemo;
   if(!from && m && m.list === data.purchases && m.cards === cards) return m.out;
-  const list = (from || data.purchases).filter(p => aDupFree(p) && p.via === "inbox" && cleanPurchaseBucket(p) && bAmtC(p) > 0 && !String(p.merchant).startsWith("TEST - "))
+  const list = (from || data.purchases).filter(p => aDupFree(p) && p.via === "inbox" && !wmIs(p) && cleanPurchaseBucket(p) && bAmtC(p) > 0 && !String(p.merchant).startsWith("TEST - "))
     .sort((a, b) => (dateOf(a) - dateOf(b)) || (a.id < b.id ? -1 : 1));
   const real = new Set(aDupReal()), used = new Set(), out = [];
   const settled = p => p.possibleRepeat !== undefined && !p.needsReview;   // somebody already looked at its REPEAT? mark
@@ -14733,7 +15171,7 @@ function aDupFind(from){
   if(!from) aDupMemo = { list: data.purchases, cards, out };
   return out;
 }
-const aDupWhere = p => (p.card ? "card \u201c" + shortCard(p.card) + "\u201d" : "no card name") + ", in " + bucketName(cleanPurchaseBucket(p));
+const aDupWhere = p => (wmIs(p) ? "Wallet message" : p.card ? "card \u201c" + shortCard(p.card) + "\u201d" : "no card name") + ", in " + bucketName(cleanPurchaseBucket(p));
 const aDupRow = p => { const c = data.purchases.find(x => x.id === p.dupOf); return `<div class="aDupRow"><div><b>${esc(p.merchant || "Unknown shop")} ${money(p.amount)}</b>${c
     ? `Double of ${esc(c.merchant || "Unknown shop")} ${money(c.amount)}, ${esc(aTapText(dateOf(c)))} (${esc(aDupWhere(c))}). This copy: ${esc(aDupWhere(p))}.` : "The payment it was a double of is not here any more."}</div>
   <button type="button" class="tiny ghost" data-id="${esc(p.id)}" onclick="aDupUndo(this.dataset.id)" aria-label="Undo: count ${esc(p.merchant || "this")} again">Undo</button></div>`; };
@@ -14838,6 +15276,8 @@ function aRunBits(run, opts){
   if(run.burst) bits.push(run.filed.length + " payments arrived at once, please check them.");
   if(run.newHeld) bits.push(run.newHeld + (run.newHeld === 1 ? " payment needs" : " payments need") + " a look on Home, nothing was added for " + (run.newHeld === 1 ? "it." : "them."));
   if(run.hid) bits.push(run.hid === 1 ? "One tap came in twice. It is counted once." : run.hid + " doubles were hidden. Each tap is counted once.");
+  if(run.left) bits.push((run.left === 1 ? "1 late tap is" : run.left + " late taps are") + " in your list but not counted: you left out or deleted " + (run.left === 1 ? "that payment" : "those payments") + " before.");
+  if(run.wait && opts.manual) bits.push((run.wait === 1 ? "1 Wallet message" : run.wait + " Wallet messages") + " just came in. If no tap comes for " + (run.wait === 1 ? "it, it is" : "them, they are") + " added in a few minutes.");
   if(run.rejected) bits.push(run.rejected + (run.rejected === 1 ? " payment had" : " payments had") + " an impossible amount, so " + (run.rejected === 1 ? "it was" : "they were") + " not added (see the Apple Pay log).");
   if(run.failed) bits.push("Couldn't finish " + run.failed + (run.failed === 1 ? " payment" : " payments") + " yet, it will be tried again.");
   if(run.ignored && opts.manual) bits.push("Ignored " + run.ignored + " (card set to Ignore, see the Apple Pay log).");
@@ -14849,6 +15289,7 @@ function aShortBits(run, bits){
   const out = [], look = (run.newHeld || 0) + (run.rejected || 0), f = run.filed.length;
   if(run.burst) out.push(f + " payments arrived at once, please check them.");
   if(look) out.push(look + (f ? " more " : " ") + (look === 1 ? "needs" : "need") + " a look. See Apple Pay on Home.");
+  if(run.left) out.push(run.left + (run.left === 1 ? " late tap" : " late taps") + " not counted.");
   if(run.hid) out.push(run.hid === 1 ? "1 double hidden." : run.hid + " doubles hidden.");
   if(run.failed) out.push("Couldn't finish " + run.failed + " yet, will try again.");
   if(run.ignored && !look && !run.failed && !run.burst) out.push("Ignored " + run.ignored + ".");
@@ -14856,13 +15297,13 @@ function aShortBits(run, bits){
 }
 function aMergeRuns(a, b){
   if(!a) return b;
-  return { ...b, filed: a.filed.concat(b.filed), newHeld: a.newHeld + b.newHeld, hid: a.hid + b.hid, rejected: a.rejected + b.rejected,
+  return { ...b, filed: a.filed.concat(b.filed), newHeld: a.newHeld + b.newHeld, hid: a.hid + b.hid, left: (a.left || 0) + (b.left || 0), rejected: a.rejected + b.rejected,
     failed: a.failed + b.failed, ignored: a.ignored + b.ignored, burst: a.burst || b.burst };
 }
 function aRunToast(run, opts){
   opts = opts || {};
   if(!opts.manual && !toast.classList.contains("hidden")){        // a timer run never replaces a message (or an Undo) the person is looking at: it waits
-    const quiet = !run.filed.length && !run.newHeld && !run.hid && !run.rejected && !run.failed;
+    const quiet = !run.filed.length && !run.newHeld && !run.hid && !run.left && !run.rejected && !run.failed;
     if(quiet) return;
     aToastWait = aMergeRuns(aToastWait, run);
     if(!aToastTimer) aToastTimer = setInterval(() => {
@@ -14883,11 +15324,11 @@ function aShowRun(run, opts){
   const place = f => bucketName(f.bucket) + " · " + f.category;
   if(n === 1){
     const f = run.filed[0];
-    const lead = "Apple Pay · " + captureName(f.who) + ": " + money(f.amount) + " · " + brief(f.merchant) + " → " + place(f) + (f.why ? "\nMarked CHECK: " + f.why : "");
+    const lead = (f.msg ? WM_SAY : "Apple Pay") + " · " + captureName(f.who) + ": " + money(f.amount) + " · " + brief(f.merchant) + " → " + place(f) + (f.why ? "\nMarked CHECK: " + f.why : "");
     showUndo(lead + (bits.length ? "\n" + bits.join(" ") : ""), () => aUndoFiled(f.ref, f.refId, f.id, f.saved), bits.length || f.why ? 12000 : 8000);
   }else if(n > 1 || bits.length){
     const names = run.filed.slice(0, 3).map(f => brief(f.merchant) + " " + money(f.amount));
-    const lead = n > 1 && !run.burst ? n + " Apple Pay payments added: " + names.join(", ") + (n > 3 ? " and " + (n - 3) + " more." : ".") : "";
+    const lead = n > 1 && !run.burst ? n + (run.filed.some(f => f.msg) ? " payments added: " : " Apple Pay payments added: ") + names.join(", ") + (n > 3 ? " and " + (n - 3) + " more." : ".") : "";
     notifyLong([lead, bits.join(" ")].filter(Boolean).join("\n"));
     clearTimeout(toastTimer);                                            // notifyLong just set its own: left running it would hide the next message too early
     toastTimer = setTimeout(() => toast.classList.add("hidden"), 10000);
@@ -14972,7 +15413,8 @@ function aRenderExtra(){
   if(paused) h1.push(`<div class="aAlert aBad" role="alert"><span>Capture is paused: ${esc(paused)}. Tap to retry.</span><button type="button" class="tiny ghost" onclick="aRetrySync()">Retry</button></div>`);
   if(aChk.fail > aChk.ok) h1.push(`<div class="aAlert" role="alert">Couldn't check the inbox. Tap Check now.</div>`);
   if(aChk.ok) h2.push(`<div class="aLine">Last checked ${esc(agoText(aChk.ok))}</div>`);
-  const ign = aLogRecent("ignored").sort((a, b) => (b.tapMs || b.atMs) - (a.tapMs || a.atMs));
+  if(wmWaiting) h2.push(`<div class="aLine">${wmWaiting === 1 ? "1 Wallet message" : wmWaiting + " Wallet messages"} just came in. Added in a few minutes if no tap comes for ${wmWaiting === 1 ? "it" : "them"}.</div>`);
+  const ign = aLogRecent("ignored").filter(r => !wmName(r.card)).sort((a, b) => (b.tapMs || b.atMs) - (a.tapMs || a.atMs));
   if(ign.length){
     h2.push(`<div class="aLine aIgn"><b>${ign.length} payment${ign.length === 1 ? "" : "s"} ignored</b> (Ignore cards)</div>` + ign.slice(0, 3).map(r =>
       `<div class="aLine aIgnRow">${esc(r.merchant || "(no shop)")} · ${esc(aAmtText(r.amt))} · ${esc(r.card || "no card")} · ${esc(agoText(r.tapMs || r.atMs))}</div>`).join(""));
@@ -15204,7 +15646,7 @@ const mnSharedName = name => MN_SHARED.test(cardKey(name));
 // Entries: an Apple Pay purchase in Food or Spending whose card name may be the Main account card.
 function mnCanMove(p){
   if(!p || p.source !== "applepay" || !p.card || p.excluded || aDupHid(p) || !["food", "spending"].includes(cleanPurchaseBucket(p))) return false;
-  if(mnSharedName(p.card)) return true;
+  if(mnSharedName(p.card) || wmIs(p)) return true;                         // a Wallet message never says which card it was
   const c = findCard(p.card);
   return !!c && c.tag === MAINACC;
 }
@@ -15264,7 +15706,7 @@ function mnRenderPaid(){
   card.classList.toggle("hidden", !all.length);
   mainPaidList.innerHTML = !all.length ? "" : rows.map(e => itemRowHtml({
     excluded: e.excluded, tile: categoryChip(e.category, MAINACC), name: esc(e.merchant || "Unknown shop"), amount: bAmtCell(e), note: reviewNote(e) + mnBackHtml(e),
-    meta: excludedBadge(e) + "<span>" + esc(fmtDate(new Date(dateOf(e)))) + " · " + esc(e.category || "Other") + (e.card ? ` · <span title="${esc(e.card)}">${esc(shortCard(e.card))}</span>` : "") + "</span>",
+    meta: excludedBadge(e) + "<span>" + esc(fmtDate(new Date(dateOf(e)))) + " · " + esc(e.category || "Other") + (e.card ? ` · <span${wmIs(e) ? ' class="wmSrc"' : ""} title="${esc(wmIs(e) ? WM_SAY : e.card)}">${esc(shortCard(e.card))}</span>` : "") + "</span>",
     actions: excludeButton("purchases", e) + editButton("editPurchase", e.id) + deleteButton("purchases", e.id)
   })).join("") + `<div class="row totalRow"><span>Total paid with the card</span><strong>${signedMoney(mainPaidTotal())}</strong></div>`
     + (hid.length ? `<div class="olDay"><span>${hid.length === 1 ? "1 double" : hid.length + " doubles"} hidden</span></div><div class="olHid">` + hid.map(aDupRow).join("") + "</div>" : "");
@@ -15295,7 +15737,8 @@ function aLogItemHtml(r, withPut){
   const left = Math.max(0, Math.ceil((r.atMs + A_LOG_DAYS * 86400000 - Date.now()) / 86400000));
   return `<div class="inboxRow aLogRow">
       <div class="inboxTop">${esc(r.merchant || "(no shop name)")} · ${esc(aAmtText(r.amt))}</div>
-      <div class="small">${esc(r.card || "no card")} · ${esc(captureName(r.who))} · tapped ${esc(aTapText(r.tapMs, r.tapRaw))}</div>
+      <div class="small">${esc(r.card || "no card")} · ${esc(captureName(r.who))} · ${wmName(r.card) ? "came" : "tapped"} ${esc(aTapText(r.tapMs, r.tapRaw))}</div>
+      ${(r.kind === "msg" || r.kind === "nopay") && r.why ? `<div class="small">${esc(r.why)}</div>` : ""}
       ${r.kind === "dismissed" ? `<div class="small">Dismissed ${esc(agoText(r.atMs))}${r.why ? " · Held: " + esc(r.why) : ""} · kept ${left} more day${left === 1 ? "" : "s"}</div>` : ""}
       ${withPut ? `<div class="btnRow"><button type="button" class="tiny ghost" data-id="${esc(r.id)}" onclick="aPutBack(this.dataset.id)">Put back</button></div>` : ""}
     </div>`;
@@ -15308,10 +15751,13 @@ function aRenderLogScreen(){
   const dis = aLog.filter(r => r.kind === "dismissed" && r.atMs >= cut && !heldIds.has(r.itemId)).sort(byTap);
   const ign = aLog.filter(r => r.kind === "ignored" && r.atMs >= cut).sort(byTap);
   const thr = aLog.filter(r => r.kind === "thrown" && r.atMs >= cut).sort(byTap);
-  const sect = (title, sub, rows, put) => rows.length ? `<div class="card"><h3>${esc(title)}</h3><div class="small">${esc(sub)}</div>${rows.slice(0, 60).map(r => aLogItemHtml(r, put)).join("")}${rows.length > 60 ? `<div class="small" style="margin-top:8px">and ${rows.length - 60} more.</div>` : ""}</div>` : "";
+  const msg = aLog.filter(r => r.kind === "msg" && r.atMs >= cut).sort(byTap), nop = aLog.filter(r => r.kind === "nopay" && r.atMs >= cut).sort(byTap);
+  const sect = (title, sub, rows, put, top = 60) => rows.length ? `<div class="card"><h3>${esc(title)}</h3><div class="small">${esc(sub)}</div>${rows.slice(0, top).map(r => aLogItemHtml(r, put)).join("")}${rows.length > top ? `<div class="small" style="margin-top:8px">and ${rows.length - top} more.</div>` : ""}</div>` : "";
   const html = sect("Dismissed", "You dismissed these from Needs a look. Put one back to see it there again.", dis, true)
     + sect("Ignored cards", "Taps on a card set to Ignore. They were not added.", ign, false)
-    + sect("Not added: impossible amount", "These could not be real payments, so nothing was added.", thr, false);
+    + sect("Not added: impossible amount", "These could not be real payments, so nothing was added.", thr, false)
+    + sect("Wallet messages: counted once", "Each of these belongs to a payment the app already knew, so it was not added again.", msg, false, 12)
+    + sect("Wallet messages: not a payment", "Nothing was added for these.", nop, false, 12);
   const old = aOldReview().length;
   el.innerHTML = (html || `<div class="card"><div class="small listEmpty emptyState"><b>Nothing in the log.</b><span>Dismissed payments, ignored cards and impossible amounts show here for ${A_LOG_DAYS} days.</span></div></div>`)
     + (aLogErr ? `<div class="small badText" style="margin:8px 4px">Couldn't load the log: ${esc(aLogErr)}</div>` : "")
@@ -15330,7 +15776,7 @@ function aRenderOldScreen(){
   const rows = aOldReview();
   el.innerHTML = rows.length ? `<div class="card"><div class="small">These were added before this pay cycle and still have a mark (CHECK or REPEAT?). Clear the mark if it is fine, or edit it.</div><div class="dayRows">` + rows.slice(0, 100).map(e => itemRowHtml({
     excluded: e.excluded, tile: categoryChip(e.category, cleanPurchaseBucket(e)), name: esc(e.merchant || "Unknown shop"), amount: money(e.amount),
-    meta: reviewBadge(e, true) + esc(e.category || "Other") + " · " + esc(withYear(fmtDate(new Date(dateOf(e))), new Date(dateOf(e)))) + (e.card ? ` · <span title="${esc(e.card)}">${esc(shortCard(e.card))}</span>` : ""),
+    meta: reviewBadge(e, true) + esc(e.category || "Other") + " · " + esc(withYear(fmtDate(new Date(dateOf(e))), new Date(dateOf(e)))) + (e.card ? ` · <span${wmIs(e) ? ' class="wmSrc"' : ""} title="${esc(wmIs(e) ? WM_SAY : e.card)}">${esc(shortCard(e.card))}</span>` : ""),
     actions: `<button type="button" class="tiny ghost" data-id="${esc(e.id)}" onclick="aClearMark(this.dataset.id)">Clear mark</button><button type="button" class="tiny ghost" data-id="${esc(e.id)}" onclick="editPurchase(this.dataset.id)">Edit</button>`
   })).join("") + `</div>${rows.length > 100 ? `<div class="small" style="margin-top:8px">and ${rows.length - 100} more.</div>` : ""}</div>`
     : `<div class="card"><div class="small listEmpty emptyState"><b>Nothing older needs a look.</b><span>Every older purchase is clear.</span></div></div>`;
@@ -15358,7 +15804,7 @@ function olListRender(){
     ${st ? olSay(st) : !all.length ? `<div class="olMsg">Nothing was recorded in this cycle.</div>` : ""}
     ${days.map(d => `<div class="olDay"><span>${d.h}</span>${d.items.length > 1 ? `<span>${money(bSumC(counted(d.items)) / 100)}</span>` : ""}</div><div class="dayRows">` + d.items.map(p => itemRowHtml({
       excluded: p.excluded, tile: categoryChip(p.category, cleanPurchaseBucket(p)), name: esc(p.merchant || "Unknown shop"), amount: bAmtCell(p), note: reviewNote(p),
-      meta: excludedBadge(p) + esc(p.category || "Other") + (p.card ? ` · <span title="${esc(p.card)}">${esc(shortCard(p.card))}</span>` : ""),
+      meta: excludedBadge(p) + esc(p.category || "Other") + (p.card ? ` · <span title="${esc(wmIs(p) ? WM_SAY : p.card)}">${esc(shortCard(p.card))}</span>` : ""),
       actions: excludeButton("purchases", p) + editButton("editPurchase", p.id) + deleteButton("purchases", p.id) })).join("") + "</div>").join("")}
     ${hid.length && days.length ? `<div class="olDay"><span>${hid.length === 1 ? "1 double" : hid.length + " doubles"} hidden</span></div><div class="olHid">` + hid.map(aDupRow).join("") + "</div>" : ""}
     ${recapOffset <= -24 ? `<div class="olMsg">Older ones are in your spreadsheet.</div>` : ""}</div>`;
@@ -15592,7 +16038,7 @@ function bCardsEdit(fn){
       try{
         await withTimeout(FSX.runTransaction(db, async tx => {
           const s = await tx.get(ref);
-          const list = s.exists() && Array.isArray(s.data().list) ? s.data().list.map(c => ({ ...cardIn(c) })) : [];
+          const list = s.exists() && Array.isArray(s.data().list) ? cardsReal(s.data().list).map(c => ({ ...cardIn(c) })) : [];
           const out = fn(list);
           if(out) tx.set(ref, { list: out.map(cardOut) }, { merge: true });
         }), 9000);
@@ -15603,7 +16049,7 @@ function bCardsEdit(fn){
     let snap = null;
     try{ if(navigator.onLine) snap = await withTimeout(getDocFromServer(ref), 4000); }catch(e){}
     if(!snap) snap = await getDoc(ref);
-    const list = snap.exists() && Array.isArray(snap.data().list) ? snap.data().list.map(c => ({ ...cardIn(c) })) : [];
+    const list = snap.exists() && Array.isArray(snap.data().list) ? cardsReal(snap.data().list).map(c => ({ ...cardIn(c) })) : [];
     const out = fn(list);
     const saved = out ? fsSetDoc(ref, { list: out.map(cardOut) }, { merge: true }) : null;   // on this phone from here on; the promise waits for the server
     tried(out ? "Card change saved on this phone." : "");
@@ -20372,7 +20818,7 @@ function axGuardScreens(){
 const axNoneName = "Not sure who";
 { const o = insPeople; insPeople = function(t){ return o.apply(this, arguments).map(x => x.key === INS_NONE ? Object.assign({}, x, { name: axNoneName }) : x); }; }   // one wording everywhere (Where it went said "Not assigned")
 const axNm = k => k === INS_NONE ? axNoneName : (String(capNames()[k] || "").trim() || CAP_DEFAULT_NAMES[k] || "Someone");
-function axSource(p){ if(p && p.source === "balance") return "Balance check"; return p && (p.source === "applepay" || (typeof p.createdBy === "string" && p.createdBy.startsWith("inbox:"))) ? "Apple Pay" : "Added by hand"; }
+function axSource(p){ if(p && p.source === "balance") return "Balance check"; if(p && p.source === "applepay" && wmIs(p)) return WM_SAY; return p && (p.source === "applepay" || (typeof p.createdBy === "string" && p.createdBy.startsWith("inbox:"))) ? "Apple Pay" : "Added by hand"; }
 function axChipHtml(k){ return `<span class="axWho insP-${k}"><i class="whDot" aria-hidden="true"></i>${esc(axNm(k))}</span>`; }
 function axUnknown(list){ return list.filter(p => !insPurchaseWho(p) && Number.isFinite(bAmtC(p)) && bAmtC(p) !== 0); }
 
@@ -20770,7 +21216,8 @@ function bcResultHtml(r){
   if(r.kind === "more") return `<div class="card bcRes">${icon("gap")}<h3>The bank shows more</h3><p>The bank shows ${money(-r.gapC / 100)} more than I expected. Maybe a refund or a top-up.</p><p class="bcSub">Nothing was changed. I've saved this as your new starting point.</p>${done}</div>`;
   if(r.filed) return `<div class="card bcRes">${icon("ok")}<h3>Added.</h3><p>${money(r.gapC / 100)} is now in ${esc(a.name)} as unlisted spending. You can undo it for a few seconds.</p><p class="bcSub">If a late tap turns up, Home will ask if it was part of this.</p>${done}</div>`;
   const nh = (typeof inboxHeld !== "undefined" && Array.isArray(inboxHeld)) ? inboxHeld.length : 0;   // Apple Pay taps still waiting for a look are money I did hear about
-  const heldNote = nh ? `<p class="bcSub">${nh === 1 ? "1 Apple Pay tap is" : nh + " Apple Pay taps are"} still waiting under Needs a look. Some of this may be that. Sort it out first so nothing is counted twice.</p>` : "";
+  const nm = nh && inboxHeld.some(h => wmName(h.card));
+  const heldNote = nh ? `<p class="bcSub">${nm ? (nh === 1 ? "1 payment is" : nh + " payments are") : nh === 1 ? "1 Apple Pay tap is" : nh + " Apple Pay taps are"} still waiting under Needs a look. Some of this may be that. Sort it out first so nothing is counted twice.</p>` : "";
   const leftNote = r.leftN ? `<p class="bcSub" id="bcLeftNote">${r.leftN === 1 ? "1 entry" : r.leftN + " entries"} you left out (${money(r.leftC / 100)}) may be part of this. If so, tap Skip.</p>` : "";
   return `<div class="card bcRes">${icon("gap")}<h3>About ${money(r.gapC / 100)} is missing</h3><p>About ${money(r.gapC / 100)} left the ${esc(a.name)} account that I didn't see.</p>${heldNote}${leftNote}
     <button type="button" class="bcPrimary" onclick="bcFile()">Add it as unlisted spending</button>
